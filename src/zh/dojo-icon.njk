@@ -1,0 +1,10 @@
+---
+# 道场的备用图标：道场名第一个字，竹绿圆底（和页头左上角没有标识时的样子一致）
+pagination:
+  data: collections.dojos_zh
+  size: 1
+  alias: d
+permalink: "/zh/dojos/{{ d.fileSlug }}/icon.svg"
+eleventyExcludeFromCollections: true
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#f8f5ee"/><circle cx="256" cy="256" r="200" fill="#3b7a4f"/><text x="256" y="256" dy=".35em" text-anchor="middle" font-size="220" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-weight="600" fill="#ffffff">{{ d.data.title | first | escape }}</text></svg>

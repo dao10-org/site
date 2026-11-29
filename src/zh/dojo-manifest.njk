@@ -1,0 +1,35 @@
+---
+# 每个道场自动有一份自己的“添加到桌面”说明：图标用道场标识，名称用道场名，打开就进这个道场。
+# 道场还没有上传标识时，用道场名的第一个字做圆形图标：PNG 由 scripts/make-dojo-icons.py 生成，另有 icon.svg（dojo-icon.njk）兜底。
+pagination:
+  data: collections.dojos_zh
+  size: 1
+  alias: d
+permalink: "/zh/dojos/{{ d.fileSlug }}/manifest.webmanifest"
+eleventyExcludeFromCollections: true
+---
+{%- set base = "/zh/dojos/" + d.fileSlug + "/" -%}
+{%- set logoSize = d.data.logo | imgSize -%}
+{%- set pngIcon = "/assets/dojos/" + d.fileSlug + "/app-icon.png" -%}
+{%- set hasPng = pngIcon | imgSize -%}
+{
+  "id": {{ base | json | safe }},
+  "name": {{ d.data.title | json | safe }},
+  "short_name": {{ d.data.title | truncate(12, true, "") | json | safe }},
+  "description": {{ (d.data.subtitle or ("共道文明平台上的道场：" + d.data.title)) | json | safe }},
+  "lang": "zh-Hans",
+  "start_url": {{ base | json | safe }},
+  "scope": {{ base | json | safe }},
+  "display": "standalone",
+  "background_color": "#f8f5ee",
+  "theme_color": "#3b7a4f",
+  "icons": [
+    {%- if d.data.logo and logoSize %}
+    { "src": {{ d.data.logo | json | safe }}, "sizes": "{{ logoSize }}", "type": "image/{{ 'png' if d.data.logo.endsWith('.png') else 'jpeg' }}", "purpose": "any" },
+    {%- endif %}
+    {%- if hasPng %}
+    { "src": "{{ pngIcon }}", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    {%- endif %}
+    { "src": "{{ base }}icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

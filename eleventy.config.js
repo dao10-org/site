@@ -2,6 +2,7 @@
 // 内容全部是 src/ 下的 Markdown 文件；构建结果输出到 _site/（纯静态 HTML，可放到任何主机或镜像）。
 import { createHash } from "node:crypto";
 import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import markdownIt from "markdown-it";
 
@@ -73,6 +74,25 @@ export default function (eleventyConfig) {
       .sort((a, b) => validRecs(b).length - validRecs(a).length || b.date - a.date)
       .slice(0, n)
   );
+
+  // 图片的实际像素尺寸（"宽x高"），用于“添加到桌面”的图标说明；只认 PNG 和 JPEG，读不出时返回 ""
+  eleventyConfig.addFilter("imgSize", (src) => {
+    try {
+      const b = readFileSync(path.join("src", String(src || "").split("?")[0]));
+      if (b.readUInt32BE(0) === 0x89504e47) return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`;
+      if (b[0] === 0xff && b[1] === 0xd8) {
+        for (let i = 2; i + 9 < b.length; ) {
+          if (b[i] !== 0xff) { i++; continue; }
+          const m = b[i + 1];
+          if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc)
+            return `${b.readUInt16BE(i + 7)}x${b.readUInt16BE(i + 5)}`;
+          i += 2 + b.readUInt16BE(i + 2);
+        }
+      }
+    } catch {}
+    return "";
+  });
+  eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
 
   eleventyConfig.addFilter("head", (arr, n) => (arr || []).slice(0, n));
   // 取出某个字段的所有不同取值（保持先后顺序），例如共道推荐里出现过的平台

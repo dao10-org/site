@@ -1,0 +1,22 @@
+---
+# 主站的“添加到桌面”说明文件（PWA manifest）：手机或电脑把共道文明装成一个像 App 的图标
+permalink: /manifest.webmanifest
+eleventyExcludeFromCollections: true
+---
+{
+  "id": "/zh/",
+  "name": "共道文明",
+  "short_name": "共道文明",
+  "description": {{ site.tagline.zh | json | safe }},
+  "lang": "zh-Hans",
+  "start_url": "/zh/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f5ee",
+  "theme_color": "#3b7a4f",
+  "icons": [
+    { "src": "/assets/img/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

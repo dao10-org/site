@@ -306,3 +306,9 @@ button.btn:disabled { opacity: .5; cursor: not-allowed; }
 
 /* 带 hidden 属性的元素一律隐藏（.card 等设置了 display，会盖过浏览器默认的隐藏） */
 [hidden] { display: none !important; }
+
+/* 添加到桌面 */
+.app-line { margin: 0 0 6px; }
+.app-help { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin: 0 0 10px; color: var(--ink); }
+.app-help p { margin: 6px 0; }
+.app-help .note { color: var(--muted); font-size: 12.5px; }

@@ -266,4 +266,35 @@
         .catch(() => {});
     }
   }
+  // ---------- 添加到桌面（PWA） ----------
+  // 安卓 Chrome / Edge、电脑 Chrome / Edge：浏览器允许时，点按钮直接弹出系统的“安装”确认；
+  // 苹果手机、微信内置浏览器等不允许网页自己安装，就显示对应的操作步骤。
+  const appBtn = document.getElementById("app-install");
+  if (appBtn) {
+    const ua = navigator.userAgent;
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    const line = appBtn.closest(".app-line");
+    if (standalone) line.hidden = true; // 已经是从桌面图标打开的，不再显示
+    let deferred = null;
+    addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferred = e;
+    });
+    addEventListener("appinstalled", () => { line.hidden = true; help.hidden = true; });
+    const help = document.getElementById("app-help");
+    const isWx = /MicroMessenger/i.test(ua);
+    const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    help.querySelector(".app-wx").hidden = !isWx;
+    help.querySelector(".app-ios").hidden = !isIos && !isWx;
+    help.querySelector(".app-other").hidden = isIos && !isWx;
+    appBtn.addEventListener("click", async () => {
+      if (deferred && !isWx) {
+        deferred.prompt();
+        const r = await deferred.userChoice.catch(() => null);
+        deferred = null;
+        if (r && r.outcome === "accepted") return;
+      }
+      help.hidden = !help.hidden;
+    });
+  }
 })();

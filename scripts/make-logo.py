@@ -90,4 +90,8 @@ if __name__ == "__main__":
     png(800, bg=PAPER, pad=0.12).convert("RGB").save(out + "avatar-light.png")
     png(800, people=PAPER, core=RED, ring=PAPER, bg=GREEN, pad=0.12).convert("RGB").save(out + "avatar-green.png")
     png(512).save(out + "logo-512.png")
+    # “添加到桌面”（PWA）用的图标：普通版 + 安卓自适应版（maskable，四周留足安全区，系统可裁成圆形或方形）
+    png(192, bg=PAPER, pad=0.06).convert("RGB").save(out + "app-192.png")
+    png(512, bg=PAPER, pad=0.06).convert("RGB").save(out + "app-512.png")
+    png(512, bg=PAPER, pad=0.13).convert("RGB").save(out + "app-maskable-512.png")
     print("ok")

@@ -25,7 +25,21 @@
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" sizes="32x32">
+  {# “添加到桌面”：道场页面装的是这个道场自己（名称、图标、打开的地址都是道场的），其他页面装的是共道文明主站 #}
+  {%- set appDojo = (dojoSlug | dojo(collections.dojos_zh)) if dojoSlug else null -%}
+  {% if appDojo %}
+  <link rel="manifest" href="/zh/dojos/{{ dojoSlug }}/manifest.webmanifest">
+  {%- set appleIcon = "/assets/dojos/" + dojoSlug + "/app-icon-180.png" %}
+  {% if appDojo.data.logo %}<link rel="apple-touch-icon" href="{{ appDojo.data.logo }}">{% elif appleIcon | imgSize %}<link rel="apple-touch-icon" href="{{ appleIcon }}">{% endif %}
+  <meta name="apple-mobile-web-app-title" content="{{ appDojo.data.title | truncate(12, true, '') }}">
+  {% else %}
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="{{ site.name[lang] }}">
+  {% endif %}
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#3b7a4f">
   <link rel="stylesheet" href="/assets/css/style.css?v={{ v }}">
   {# 不加载任何第三方字体、统计或脚本：大陆可访问，也不泄露读者信息 #}
 </head>
@@ -92,6 +106,13 @@
       <p><strong>{{ dojoHome.data.title }}</strong> 是 <a href="/zh/">共道文明</a> 平台上的道场，已签署<a href="/zh/charter/">《共道宪章》</a>。道场内容由道场自己撰写和负责，不代表平台立场。 · <a href="/zh/dojos/">其他道场</a></p>
       {% endif %}
       {% if lang == 'zh' %}
+      <p class="app-line"><button type="button" class="tool-btn" id="app-install">📱 {{ "把本道场添加到桌面" if dojoHome else "把共道文明添加到桌面" }}</button></p>
+      <div class="app-help" id="app-help" hidden>
+        <p class="app-wx" hidden><strong>微信里不能添加。</strong>请点右上角「···」，选「在浏览器中打开」，再按下面的方法添加。</p>
+        <p class="app-ios" hidden><strong>苹果手机（Safari）：</strong>点屏幕下方的「分享」按钮 <span aria-hidden="true">⎙</span> → 往下找「添加到主屏幕」→ 点「添加」。</p>
+        <p class="app-other"><strong>安卓手机：</strong>在 Chrome 或 Edge 里打开，点右上角「⋮」菜单 → 「添加到主屏幕」或「安装应用」。<br><strong>电脑：</strong>在 Chrome 或 Edge 里打开，点地址栏右边的安装图标，或在菜单里选「安装」。</p>
+        <p class="note">添加以后，桌面上会出现{{ "这个道场" if dojoHome else "共道文明" }}的图标，点一下就打开，没有地址栏，用起来像一个 App。它就是这个网站本身：不用下载安装包，不读取通讯录或位置，网站更新后自动是最新内容。</p>
+      </div>
       <p>平台只提供渠道，不评判观点。内容默认以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 授权，欢迎转载、镜像、离线分发。</p>
       <p><a href="/zh/guide/">网站说明</a> · <a href="/zh/charter/">共道宪章</a> · <a href="/zh/transparency/">AI 审核透明度</a> · <a href="/zh/finance/">经费制度</a> · <a href="/zh/ledger/">公开账目</a> · <a href="/zh/about/">关于</a> · 举报违法内容：report@dao10.org</p>
       {% else %}

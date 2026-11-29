@@ -202,14 +202,25 @@ export async function moderate(env, title, text) {
 }
 
 async function askModel(env, content) {
+  // 模型（Qwen3）默认会先“思考”再回答；思考太长时，回答被截断，就得不到结论。
+  // 所以：用 /no_think 关掉思考、放宽长度；仍然没有明确结论时自动再问一次。
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const v = await askOnce(env, content);
+    if (v) return v;
+    console.error("AI unclear, attempt", attempt);
+  }
+  throw new HttpError(503, "AI 审核没有给出明确结果，请稍后再试（稿件没有保存）");
+}
+
+async function askOnce(env, content) {
   let out;
   try {
     const r = await env.AI.run(MODEL, {
       messages: [
         { role: "system", content: RULES },
-        { role: "user", content },
+        { role: "user", content: content + "\n/no_think" },
       ],
-      max_tokens: 300,
+      max_tokens: 1024,
       temperature: 0,
     });
     out = r.response ?? r.choices?.[0]?.message?.content ?? "";
@@ -218,15 +229,28 @@ async function askModel(env, content) {
     console.error("AI error", e.message);
     throw new HttpError(503, "AI 审核暂时不可用，请稍后再试（稿件没有保存）");
   }
-  const m = out.replace(/<think>[\s\S]*?<\/think>/g, "").match(/\{[\s\S]*\}/);
-  let v = null;
-  try {
-    v = m && JSON.parse(m[0]);
-  } catch {}
-  if (!v || !["publish", "reject"].includes(v.decision)) {
-    throw new HttpError(503, "AI 审核没有给出明确结果，请稍后再试（稿件没有保存）");
+  return parseVerdict(out);
+}
+
+// 从模型的回答里取出 {"decision": ..., "reason": ...}；取不出时返回 null
+export function parseVerdict(out) {
+  const text = String(out || "")
+    .replace(/<think>[\s\S]*?<\/think>/g, "")
+    .replace(/<think>[\s\S]*$/, ""); // 思考没写完就被截断的部分
+  // 逐个尝试花括号片段，避免理由里出现“{”“}”时整段解析失败
+  for (const m of text.match(/\{[^{}]*\}/g) || []) {
+    try {
+      const v = JSON.parse(m);
+      if (["publish", "reject"].includes(v.decision))
+        return { ok: v.decision === "publish", reason: String(v.reason || "").slice(0, 300) };
+    } catch {}
   }
-  return { ok: v.decision === "publish", reason: String(v.reason || "").slice(0, 300) };
+  const d = text.match(/"decision"\s*:\s*"(publish|reject)"/);
+  if (d) {
+    const r = text.match(/"reason"\s*:\s*"([^"]*)/);
+    return { ok: d[1] === "publish", reason: (r ? r[1] : "").slice(0, 300) };
+  }
+  return null;
 }
 
 export async function countStat(env, ok) {

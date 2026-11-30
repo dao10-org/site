@@ -39,3 +39,5 @@ order: 3
 | 遇到挫折时 | 自然爱我 · *Nature loves me.* | 安全感 |
 | 纠结选择时 | 顺道而行 · *Follow the Way.* | 清晰感 |
 | 感到孤独时 | 生命光辉 · *Life shines.* | 连接感 |
+
+日常里更细的用法——早晨、中午、晚上，以及失败、受伤、孤独时各用哪一句——见《[共生之道 · 日常十二句](/zh/library/twelve-daily-lines/)》。

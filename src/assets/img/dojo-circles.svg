@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+  <title id="t">道场的三个圈层：核心是共识，中间是交流，外圈是对话</title>
+  <desc id="d">最里面一圈是共识：人权是底线，共生是方向，这是唯一需要维护的部分。中间一圈是交流：读书会、茶座、公园、线上社群、小沙龙，形式自由生长。最外一圈是对话：与社会问题、与所在社会的制度、与不同信仰、与新来的人对话。</desc>
+  <style>
+    text { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
+    .lab { font-size: 22px; }
+    .out { font-size: 21px; fill: #3f4d44; }
+    .badge { font-size: 20px; fill: #8a9a8f; font-family: Georgia, serif; }
+    .h { font-size: 34px; font-weight: 700; fill: #2c5e3c; }
+    .s { font-size: 21px; }
+    .r { font-size: 18px; fill: #5e6b63; }
+  </style>
+  <rect width="1200" height="760" fill="#faf8f2"/>
+  <rect x="16" y="16" width="1168" height="728" fill="none" stroke="#d9dfd9" stroke-width="2"/>
+
+  <!-- 外圈：对话 -->
+  <circle cx="400" cy="380" r="330" fill="#f1f4ef" stroke="#3b7a4f" stroke-width="2" stroke-dasharray="10 9"/>
+  <!-- 中圈：交流 -->
+  <circle cx="400" cy="380" r="215" fill="#e3ece4" stroke="#3b7a4f" stroke-width="2" stroke-dasharray="3 7"/>
+  <!-- 核心：共识 -->
+  <circle cx="400" cy="380" r="100" fill="#faf8f2" stroke="#3b7a4f" stroke-width="3"/>
+  <circle cx="400" cy="380" r="88" fill="none" stroke="#a8432f" stroke-width="1.5"/>
+
+  <text x="400" y="104" text-anchor="middle" class="badge">③</text>
+  <text x="400" y="206" text-anchor="middle" class="badge">②</text>
+  <text x="400" y="330" text-anchor="middle" class="badge">①</text>
+
+  <text x="400" y="381" text-anchor="middle" style="font-size:46px;font-weight:700;fill:#2c5e3c">共识</text>
+  <text x="400" y="416" text-anchor="middle" style="font-size:18px;fill:#a8432f">人权是底线</text>
+  <text x="400" y="441" text-anchor="middle" style="font-size:18px;fill:#2c5e3c">共生是方向</text>
+
+  <!-- 中圈标签 -->
+  <text x="537" y="309" text-anchor="middle" class="lab">读书会</text>
+  <text x="537" y="467" text-anchor="middle" class="lab">茶座</text>
+  <text x="400" y="546" text-anchor="middle" class="lab">公园</text>
+  <text x="263" y="467" text-anchor="middle" class="lab">线上社群</text>
+  <text x="263" y="309" text-anchor="middle" class="lab">小沙龙</text>
+
+  <!-- 外圈标签 -->
+  <text x="600" y="190" text-anchor="middle" class="out">社会问题</text>
+  <text x="604" y="586" text-anchor="middle" class="out">所在社会的制度</text>
+  <text x="196" y="586" text-anchor="middle" class="out">不同信仰</text>
+  <text x="200" y="190" text-anchor="middle" class="out">新来的人</text>
+
+  <!-- 右侧说明 -->
+  <g transform="translate(800 150)">
+    <circle cx="16" cy="-10" r="14" fill="#faf8f2" stroke="#3b7a4f" stroke-width="3"/>
+    <text x="44" y="0" class="h">① 共识</text>
+    <text x="44" y="40" class="s">唯一需要维护的部分</text>
+    <text x="44" y="70" class="r">维护方向，不管人</text>
+  </g>
+  <g transform="translate(800 330)">
+    <circle cx="16" cy="-10" r="14" fill="#e3ece4" stroke="#3b7a4f" stroke-width="2" stroke-dasharray="3 5"/>
+    <text x="44" y="0" class="h">② 交流</text>
+    <text x="44" y="40" class="s">形式多样，自由生长</text>
+    <text x="44" y="70" class="r">认同共识，就可以存在</text>
+  </g>
+  <g transform="translate(800 510)">
+    <circle cx="16" cy="-10" r="14" fill="#f1f4ef" stroke="#3b7a4f" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="44" y="0" class="h">③ 对话</text>
+    <text x="44" y="40" class="s">对外的一扇窗</text>
+    <text x="44" y="70" class="r">让新人进得来，让外面看得见</text>
+  </g>
+</svg>

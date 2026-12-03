@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+title: Library
+permalink: /en/library/
+---
+<h1>Library</h1>
+<p class="lead">Articles published in English, newest first. Everything here may be freely copied and shared offline. Most of our writing is in Chinese: see the <a href="/zh/library/">Chinese library</a>.</p>
+<ul class="post-list">
+{% for p in collections.posts_en %}
+  <li>
+    <a class="post-title" href="{{ p.url }}">{{ p.data.title }}</a>
+    <span class="meta">{{ p.data.author or "Anonymous" }} · {{ p.date | ymd }}</span>
+    <span class="excerpt">{{ p.data.description }}</span>
+  </li>
+{% else %}
+  <li class="empty">No articles yet.</li>
+{% endfor %}
+</ul>

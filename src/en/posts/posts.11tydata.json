@@ -1,0 +1,1 @@
+{ "layout": "layouts/post-en.njk", "permalink": "/en/library/{{ page.fileSlug }}/", "license": "CC BY-SA 4.0" }

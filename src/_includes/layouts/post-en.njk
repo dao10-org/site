@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+---
+{% set d = dojo | dojo(collections.dojos_zh) %}
+<article class="prose post">
+  <p class="meta">
+    {% if d %}<a href="{{ d.url }}">{{ dojoName or d.data.title }}</a> · {% endif %}
+    {{ author or "Anonymous" }} · <time datetime="{{ page.date | ymd }}">{{ page.date | ymd }}</time>
+    {% if zh %} · <a href="{{ zh }}" lang="zh-Hans">中文原文</a>{% endif %}
+  </p>
+  <h1>{{ title }}</h1>
+  {% if subtitle %}<p class="subtitle">— {{ subtitle }}</p>{% endif %}
+  {% set ch = content | chapters %}
+  {% set chapters = ch.toc %}
+  {% if chapters.length >= 4 %}
+  <nav class="toc" aria-label="Contents">
+    <strong>Contents</strong>
+    <ol>{% for c in chapters %}<li><a href="#{{ c.id }}">{{ c.text }}</a></li>{% endfor %}</ol>
+  </nav>
+  {% endif %}
+  {{ ch.html | safe }}
+  {% include "partials/share.njk" %}
+  <footer class="post-foot">
+    <p>License: {{ license }} · Free to copy, mirror and share offline (please keep the attribution and source).</p>
+    <p class="disclaimer">Platform notice: publishing this content means only that AI review found nothing crossing the baselines of human rights and coexistence. It does not mean the platform endorses its views. For copyright or other concerns, contact <a href="mailto:report@dao10.org">report@dao10.org</a>.</p>
+  </footer>
+</article>

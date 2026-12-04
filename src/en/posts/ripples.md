@@ -6,7 +6,7 @@ dojo: gongsheng
 dojoName: 共生之道 · The Way of Symbiosis
 author: 共生之道 (The Way of Symbiosis)
 zh: /zh/library/ripples/
-description: The Way of Symbiosis puts this life first, so the first question it asks is what this life is made of. A person has two parts, the body and the mind — what people often call the soul lies within the mind. Mind and body together produce action, and action creates a life. At birth, a person is first of all a continuation of the parents' bodies; the mind is not inborn, but has to be gained from family, society and those who came before. Because humans can communicate, learn and share, a mind can draw on vast reaches of time and space. This is where human wisdom comes from, and it is the greatest difference between humans and animals. Once this is clear, so is the question of death — the body continues through descendants, and the mind through those who come after.
+description: The Way of Symbiosis puts this life first, so the first question it asks is what this life is made of. A person has two parts, the body and the mind — what people often call the soul lies within the mind. Mind and body together produce action, and action creates a life. At birth, a person is first of all a continuation of the parents' bodies; the mind is not inborn, but has to be gained from family, society and those who came before. Because humans can communicate, learn and share, a mind can draw on vast reaches of time and space. This is where human wisdom comes from, and it is the greatest difference between humans and animals. Once this is clear, so is the question of death — the body returns to nature, while the bloodline and influence a person leaves continue through descendants and those who come after. From birth to death we are bound up with others and with nature; symbiosis is simply how life is.
 ---
 The Way of Symbiosis **puts this life first**.
 
@@ -43,7 +43,9 @@ Neither part can be missing. Without the body, the mind cannot speak or act; wit
 
 A word said to your family today, a job done properly tomorrow, help given to a stranger the day after, or an outburst of anger, a lie, an escape… these actions pile up one by one, and become a person's life.
 
-Action also shapes the person in return: someone who exercises often grows stronger; someone who reads and thinks often grows broader in mind; someone who does good often grows softer at heart. **We produce our actions, and our actions shape us.**
+Action also shapes the person in return: someone who exercises often grows stronger; someone who reads and thinks often grows broader in mind; someone who does good often grows softer at heart. Action also changes a person's relationship with the world: someone who is honest and keeps their word finds more and more trust around them; someone who often deceives or hurts others finds less and less.
+
+**Through body and mind we act, and our actions in turn shape our body, our mind, and our relationship with the world.** It is a cycle that keeps turning and developing.
 
 Over fifty or eighty years, a person does good things and bad things; what they believed when young they may no longer believe in middle age. So **a person is not a fixed thing but a process.** As long as you are alive, you are still writing your life, and it is never too late to begin to change.
 
@@ -89,27 +91,49 @@ So what makes us human is not only having a human body, but that **we can take u
 
 Once birth is clear, so is death. They are two ends of the same principle.
 
-**The body will pass away.** This is a law of nature that no one can escape. The body returns to soil, water and air, back into Heaven and Earth.
+**The body will pass away.** This is a law of nature that no one can escape. The body stops its living activity and can no longer perceive, think and act as it did in life; its matter returns to soil, water and air, re-entering the cycles of nature, back into Heaven and Earth.
 
-**But the actions of a lifetime have already carried both body and mind forward:**
+As for whether a person's consciousness or soul continues to exist independently in some way after death, different religions, philosophies and faiths give different answers. The Way of Symbiosis respects these faiths, but does not treat any unproven claim as a conclusion everyone must accept.
+
+We start from a fact that anyone can see: **when bodily life ends, the influence a person left through their actions does not end with it. The actions of a lifetime have already carried both body and mind forward:**
 
 - **The body continues**: through the acts of bearing and raising children, a person passes their body on to their descendants — just as their own body was a continuation of their parents'.
-- **The mind continues**: the words a person spoke, what they wrote and what they did stay in other people's hearts and become part of other people's minds — just as their own mind was gained from those before them and from society.
+- **The mind continues**: the words a person spoke, what they wrote and what they did stay in other people's hearts, become part of other people's minds, and move others to new actions — just as their own mind was gained from those before them and from society.
+
+To be clear: what continues is the bloodline and the influence a person leaves behind — **not the original person, with their original consciousness, living on in the same way.** That is exactly why this life is so precious.
 
 ### The continuation fades, changes, and may break off
 
 Continuation is not exact copying:
 
 - **The body**: some people have children and grandchildren, and the line goes on; some have no descendants, and that line stops. Even when it goes on, each generation joins with other families: a grandchild carries only a quarter of a grandparent's blood, and further down it grows ever fainter, mingling with the bloodlines of countless families.
-- **The mind**: when one person's ideas pass to others, those others develop and improve them, or bend them out of shape. Some ideas last a long time; others, no longer fitting or no longer remembered, suddenly disappear.
+- **The mind**: when one person's ideas pass to others, those others develop and improve them, or criticise them, or bend them out of shape. Some ideas last a long time; others, no longer fitting or no longer remembered, suddenly disappear.
+- **The effects of actions**: someone a person helped may later help others; someone a person hurt may carry the wound onward. Deception destroys trust, violence leaves trauma in families, and harming the environment affects generations to come. Both good and bad are passed on.
+
+One more thing: **having children is one way of continuing, but it is not the measure of a person's worth.** People without children have lives just as complete and worth just as real; the children they cared for, the young people they taught and helped, carry their influence into the future too.
 
 ### Like the stars in the sky
 
 So what each person leaves behind is like the stars in the sky: some are as bright as **the moon**, like Laozi's *Dao De Jing*, which has lit up countless people for more than two thousand years; some are bright stars that light up a country or an age; most are **ordinary little stars** — a mother's words that light up her child, a teacher's words that light up a class, a friend's words that light up someone's hardest night.
 
-Stars are bright or dim, but **every one of them gives light**. When the continuation fades, it is not lost for nothing; it merges into humanity and into Heaven and Earth. This is what the Daoists call “returning to the root”: “All things flourish, and each returns to its root” (*Dao De Jing*, chapter 16).
+Stars are bright or dim, but **every one of them gives light**.
 
-## 4. Putting this life first: what it means for us today
+You can also picture a stone dropped into water: the stone sinks, and the ripples it makes spread outward ring by ring, mingle with other ripples, grow fainter, and finally can no longer be told apart.
+
+The influence a person leaves is like this: **it may fade, change its form, and in the end no one may be able to tell who left it; but the influence it had was real, and it has already entered other lives and later actions.** Someone who sincerely loved their family, did their work with care and helped others has truly taken part in this world, even if no one later remembers their name. In the end, it all merges into humanity and into Heaven and Earth. This is what the Daoists call “returning to the root”: “All things flourish, and each returns to its root” (*Dao De Jing*, chapter 16).
+
+## 4. Why symbiosis comes from life itself
+
+Looking at birth and death together, we see that a person is never isolated, not even at the start:
+
+- A person's **body** comes from their parents and is nourished by nature;
+- A person's **mind** comes from family, society and those who came before;
+- A person's **actions** affect themselves, and also other people and the world;
+- After death, a person's influence still enters other lives.
+
+Humanity has developed through exactly this web of connection and this handing-on from generation to generation. So **symbiosis is not a fine-sounding slogan we made up; it is how life already is.** All the Way of Symbiosis does is help people see this, and live in keeping with it.
+
+## 5. Putting this life first: what it means for us today
 
 Having spoken of birth and of death, we come back, in the end, to this life.
 
@@ -123,13 +147,17 @@ Having spoken of birth and of death, we come back, in the end, to this life.
 
 **Fifth, pass on what is good.** Your body was given by your parents; your mind was given by those before you and by society. Live this life well, then pass on a healthy body, good ideas and kind actions to your descendants and to those who come after. That is the simplest contribution any person can make to humanity. Even a little star has lit up the people around it.
 
+**Sixth, do not measure a life by descendants or fame.** Children, achievements and a name can all be part of a life, but none of them is the only measure. You do not have to be a great figure to live a life of care and worth.
+
+**Seventh, because we will die, live all the more seriously.** The body will not last forever, and your name may not be remembered. What has been done cannot be taken back, but tomorrow's actions can still be chosen. What matters is not chasing a name that never fades, but making the life you are creating now more genuine and more beneficial.
+
 ## In one paragraph
 
-> A life is made of body, mind and action: the body is the foundation of the mind, mind and body together produce action, and action creates a life. At birth, the body is a continuation of the parents, while the mind has to be learned from family, society and those who came before. Because humans can communicate, learn and share, wisdom accumulates from generation to generation — the greatest difference between humans and animals. After death, the body continues through descendants and the mind through those who come after; some shine like the moon, some are little stars. So put this life first: take care of the body, enrich the mind, create this life through action, and pass on what is good.
+> A life is made of body, mind and action: the body is the foundation of the mind, mind and body together produce action, and action creates a life. At birth, the body is a continuation of the parents, while the mind has to be learned from family, society and those who came before. Because humans can communicate, learn and share, wisdom accumulates from generation to generation — the greatest difference between humans and animals. After death, the body returns to nature, and the bloodline and influence a person leaves continue through descendants and those who come after; some shine like the moon, some are little stars. From birth to death we are bound up with others and with nature, so symbiosis is simply how life is. Put this life first: take care of the body, enrich the mind, create this life through action, and pass on what is good.
 
 ---
 
-**A note**: different cultures, philosophies and faiths understand the soul and the world after death in different ways. What this article offers is one view of the Way of Symbiosis, starting from facts that anyone can see. It does not ask anyone to give up their faith, nor does it deny any faith. People with or without a religious faith are equally welcome to use it.
+**A note**: different cultures, philosophies and faiths understand the soul and the world after death in different ways. What this article offers is one view of the Way of Symbiosis, starting from facts that anyone can see: the mind forms and develops on the basis of the body; whether the mind or soul can exist independently of the body, we leave open and decide for no one. It does not ask anyone to give up their faith, nor does it deny any faith. People with or without a religious faith are equally welcome to use it.
 
 This article is the view of the Way of Symbiosis (共生之道). It does not represent the Gongdao Commons platform or any other dojo. It is an English version of the Chinese original, [《肉体、思想与行为：人生是怎样构成的》](/zh/library/ripples/). Related (in English): [No One Should Fall Alone](/en/library/no-one-falls-alone/).
 

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-labelledby="t d">
+  <title id="t">共生之道 · 难处时的一句话</title>
+  <desc id="d">平时说熟的四句：天爱我；顺道而行；人会爱人；照顾好自己，祝福别人。最难的时刻：先活过今晚，决定留给明天；孩子是他们自己的生命；我撑不住了，请帮帮我。</desc>
+  <style>
+    text { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
+    .h { font-size: 64px; font-weight: 700; fill: #2c5e3c; }
+    .sub { font-size: 28px; fill: #5e6b63; }
+    .sec { font-size: 30px; font-weight: 700; fill: #a8432f; letter-spacing: 4px; }
+    .v { font-size: 50px; font-weight: 700; }
+    .en { font-size: 24px; fill: #6d7a72; font-family: Georgia, serif; font-style: italic; }
+    .w { font-size: 25px; fill: #3f4d44; }
+    .ft { font-size: 24px; fill: #5e6b63; }
+    .num { font-size: 26px; fill: #faf8f2; font-family: Georgia, serif; }
+  </style>
+  <rect width="1200" height="1500" fill="#faf8f2"/>
+  <rect x="24" y="24" width="1152" height="1452" fill="none" stroke="#3b7a4f" stroke-width="2"/>
+  <rect x="36" y="36" width="1128" height="1428" fill="none" stroke="#d9dfd9" stroke-width="1.5"/>
+
+  <text x="600" y="150" text-anchor="middle" class="h">难处时的一句话</text>
+  <text x="600" y="205" text-anchor="middle" class="sub">平时说熟，难时自然想起 · 共生之道</text>
+  <line x1="420" y1="245" x2="780" y2="245" stroke="#a8432f" stroke-width="2"/>
+
+  <text x="110" y="320" class="sec">平时说熟</text>
+
+  <g>
+    <circle cx="132" cy="397" r="22" fill="#3b7a4f"/><text x="132" y="406" text-anchor="middle" class="num">1</text>
+    <text x="180" y="414" class="v">天爱我</text>
+    <text x="420" y="398" class="w">觉得被世界抛弃时</text>
+    <text x="420" y="432" class="en">Heaven loves me.</text>
+  </g>
+  <g>
+    <circle cx="132" cy="507" r="22" fill="#3b7a4f"/><text x="132" y="516" text-anchor="middle" class="num">2</text>
+    <text x="180" y="524" class="v">顺道而行</text>
+    <text x="420" y="508" class="w">经济压力、纠纷、事情不顺时</text>
+    <text x="420" y="542" class="en">Follow the way.</text>
+  </g>
+  <g>
+    <circle cx="132" cy="617" r="22" fill="#3b7a4f"/><text x="132" y="626" text-anchor="middle" class="num">3</text>
+    <text x="180" y="634" class="v">人会爱人</text>
+    <text x="420" y="618" class="w">被人伤害、背叛时</text>
+    <text x="420" y="652" class="en">People love people.</text>
+  </g>
+  <g>
+    <circle cx="132" cy="727" r="22" fill="#3b7a4f"/><text x="132" y="736" text-anchor="middle" class="num">4</text>
+    <text x="180" y="744" class="v">照顾好自己，祝福别人</text>
+    <text x="180" y="790" class="w">每天早晚，和人相处时</text>
+    <text x="470" y="790" class="en">Care for yourself, bless others.</text>
+  </g>
+
+  <rect x="80" y="850" width="1040" height="470" rx="10" fill="#f3e9e4" stroke="#a8432f" stroke-width="1.5"/>
+  <text x="110" y="910" class="sec">最难的时刻</text>
+
+  <text x="110" y="995" class="v">先活过今晚，决定留给明天</text>
+  <text x="110" y="1035" class="w">痛苦是一场高烧，不在高烧时做决定</text>
+
+  <text x="110" y="1120" class="v">孩子是他们自己的生命</text>
+  <text x="110" y="1160" class="w">我的痛苦，不能替他们做决定</text>
+
+  <text x="110" y="1245" class="v">我撑不住了，请帮帮我</text>
+  <text x="110" y="1285" class="w">向人开口不是软弱，是顺应规律</text>
+
+  <text x="600" y="1385" text-anchor="middle" class="ft">澳大利亚：紧急 000 · Lifeline 13 11 14 · 免费口译 TIS 131 450</text>
+  <text x="600" y="1430" text-anchor="middle" class="ft">dao10.org</text>
+</svg>

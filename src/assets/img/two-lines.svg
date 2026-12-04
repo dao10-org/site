@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+  <title id="t">天塌下来的那一夜：两道防线</title>
+  <desc id="d">第一道防线在心里：平时说熟的几句短话，难时自然浮上来，例如天爱我、先活过今晚、孩子是他们自己的生命、我撑不住了请帮帮我。第二道防线在身边：说中文、彼此认识、住得近、出事时能上门的共生小群体；最初三天不让人独处，帮忙照看孩子、陪着办事。</desc>
+  <style>
+    text { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
+    .h { font-size: 36px; font-weight: 700; fill: #2c5e3c; }
+    .k { font-size: 30px; font-weight: 700; fill: #a8432f; }
+    .s { font-size: 23px; }
+    .r { font-size: 20px; fill: #5e6b63; }
+  </style>
+  <rect width="1200" height="700" fill="#faf8f2"/>
+  <rect x="16" y="16" width="1168" height="668" fill="none" stroke="#d9dfd9" stroke-width="2"/>
+  <text x="600" y="80" text-anchor="middle" class="h">天塌下来的那一夜，人需要两道防线</text>
+
+  <!-- 中心的人 -->
+  <circle cx="600" cy="390" r="215" fill="#f1f4ef" stroke="#3b7a4f" stroke-width="2" stroke-dasharray="10 9"/>
+  <circle cx="600" cy="390" r="120" fill="#e3ece4" stroke="#3b7a4f" stroke-width="3"/>
+  <circle cx="600" cy="360" r="20" fill="#3b7a4f"/>
+  <path d="M566 425 Q600 380 634 425 Z" fill="#3b7a4f"/>
+  <text x="600" y="470" text-anchor="middle" class="r">心里的话</text>
+  <text x="600" y="580" text-anchor="middle" class="r">身边的人</text>
+
+  <!-- 身边的人：外圈小圆点 -->
+  <g fill="#a8432f">
+    <circle cx="600" cy="175" r="11"/><circle cx="790" cy="290" r="11"/><circle cx="790" cy="490" r="11"/>
+    <circle cx="410" cy="290" r="11"/><circle cx="410" cy="490" r="11"/><circle cx="600" cy="605" r="11"/>
+  </g>
+
+  <!-- 左：第一道 -->
+  <text x="60" y="180" class="k">第一道 · 在心里</text>
+  <text x="60" y="225" class="s">平时说熟，难时自然浮上来</text>
+  <text x="60" y="280" class="s">· 天爱我</text>
+  <text x="60" y="320" class="s">· 先活过今晚，</text>
+  <text x="60" y="355" class="s">　决定留给明天</text>
+  <text x="60" y="395" class="s">· 孩子是他们</text>
+  <text x="60" y="430" class="s">　自己的生命</text>
+  <text x="60" y="470" class="s">· 我撑不住了，</text>
+  <text x="60" y="505" class="s">　请帮帮我</text>
+
+  <!-- 右：第二道 -->
+  <text x="850" y="180" class="k">第二道 · 在身边</text>
+  <text x="850" y="225" class="s">说中文、彼此认识、</text>
+  <text x="850" y="260" class="s">住得近、能上门</text>
+  <text x="850" y="315" class="s">· 头三天不让人独处</text>
+  <text x="850" y="355" class="s">· 帮忙照看孩子</text>
+  <text x="850" y="395" class="s">· 陪着一件件办事</text>
+  <text x="850" y="435" class="s">· 直接问，马上求助</text>
+  <text x="850" y="475" class="s">· “我明天十点过来”</text>
+
+  <text x="600" y="660" text-anchor="middle" class="r">一张宣传单接不住一个正在坠落的人 · 共生之道</text>
+</svg>

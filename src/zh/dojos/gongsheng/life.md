@@ -32,4 +32,4 @@ layerNext: { url: /zh/dojos/gongsheng/relations/, label: 第三层 · 人际之�
 
 **核心理念：珍爱生命，尊重自我，身心协调，持续成长。**
 
-详见总纲《[共生之道 · 第二章](/zh/library/the-way-of-symbiosis/#第二章)》。
+详见总纲《[共生之道 · 第二章](/zh/library/the-way-of-symbiosis/#第二章)》。共生之道怎样看待一个完整的人，以及肉体消逝以后人怎样延续，见《[石入水中](/zh/library/ripples/)》。

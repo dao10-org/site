@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+  <title id="t">石入水中：一个人的延续</title>
+  <desc id="d">中心是一个人：思想、肉体和灵魂合成行为。一圈圈涟漪向外扩散：说过的话、写下的文字；做过的事；影响过的人；子女和后代。最外圈融进整片湖水，也就是天地自然。</desc>
+  <style>
+    text { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
+    .h { font-size: 36px; font-weight: 700; fill: #2c5e3c; }
+    .c { font-size: 22px; font-weight: 700; fill: #faf8f2; }
+    .cs { font-size: 17px; fill: #faf8f2; }
+    .lab { font-size: 22px; fill: #24302a; }
+    .k { font-size: 26px; font-weight: 700; fill: #a8432f; }
+    .s { font-size: 21px; }
+    .r { font-size: 20px; fill: #5e6b63; }
+  </style>
+  <rect width="1200" height="760" fill="#faf8f2"/>
+  <rect x="16" y="16" width="1168" height="728" fill="none" stroke="#d9dfd9" stroke-width="2"/>
+  <text x="600" y="72" text-anchor="middle" class="h">石入水中</text>
+
+  <!-- 湖水 -->
+  <ellipse cx="440" cy="420" rx="400" ry="290" fill="#eef3ef"/>
+  <!-- 涟漪 -->
+  <g fill="none" stroke="#3b7a4f">
+    <ellipse cx="440" cy="420" rx="350" ry="250" stroke-width="1.2" stroke-opacity="0.35"/>
+    <ellipse cx="440" cy="420" rx="275" ry="196" stroke-width="1.6" stroke-opacity="0.5"/>
+    <ellipse cx="440" cy="420" rx="205" ry="146" stroke-width="2" stroke-opacity="0.65"/>
+    <ellipse cx="440" cy="420" rx="140" ry="100" stroke-width="2.5" stroke-opacity="0.85"/>
+  </g>
+  <!-- 石子：一个人 -->
+  <ellipse cx="440" cy="420" rx="80" ry="60" fill="#3b7a4f"/>
+  <text x="440" y="412" text-anchor="middle" class="c">一个人</text>
+  <text x="440" y="440" text-anchor="middle" class="cs">思想·肉体·灵魂</text>
+
+  <!-- 圈层标签 -->
+  <g>
+    <rect x="374" y="300" width="132" height="30" rx="15" fill="#faf8f2"/>
+    <text x="440" y="322" text-anchor="middle" class="lab">话语与文字</text>
+    <rect x="390" y="252" width="100" height="30" rx="15" fill="#faf8f2"/>
+    <text x="440" y="274" text-anchor="middle" class="lab">做过的事</text>
+    <rect x="368" y="204" width="144" height="30" rx="15" fill="#faf8f2"/>
+    <text x="440" y="226" text-anchor="middle" class="lab">影响过的人</text>
+    <rect x="368" y="155" width="144" height="30" rx="15" fill="#faf8f2"/>
+    <text x="440" y="177" text-anchor="middle" class="lab">子女与后代</text>
+    <text x="440" y="690" text-anchor="middle" class="r">最后融进整片湖水：天地自然</text>
+  </g>
+
+  <!-- 右侧说明 -->
+  <text x="880" y="170" class="k">活着：</text>
+  <text x="880" y="210" class="s">思想、肉体、灵魂</text>
+  <text x="880" y="242" class="s">合成行为，</text>
+  <text x="880" y="274" class="s">行为创造人生</text>
+
+  <text x="880" y="350" class="k">消逝以后：</text>
+  <text x="880" y="390" class="s">不是彻底寂灭，</text>
+  <text x="880" y="422" class="s">也不是原样永存，</text>
+  <text x="880" y="454" class="s">而是一圈圈涟漪</text>
+
+  <text x="880" y="530" class="k">所以：</text>
+  <text x="880" y="570" class="s">每个行为都算数，</text>
+  <text x="880" y="602" class="s">每个人都不会白活</text>
+
+  <text x="1150" y="720" text-anchor="end" class="r">共生之道</text>
+</svg>

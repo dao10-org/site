@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="t d">
+  <title id="t">What a human life is made of: body, mind and action</title>
+  <desc id="d">The body comes from the parents; the mind comes from family, society and those who came before. Body and mind together produce action, and action creates a life, which passes the body on to descendants and the mind on to those who come after. Humans communicate, learn and share, so wisdom accumulates; animals change mainly in body.</desc>
+  <style>
+    text { font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
+    .h { font-size: 34px; font-weight: 700; fill: #2c5e3c; }
+    .b { font-size: 26px; font-weight: 700; fill: #2c5e3c; }
+    .bw { font-size: 28px; font-weight: 700; fill: #faf8f2; }
+    .k { font-size: 22px; font-weight: 700; fill: #a8432f; }
+    .s { font-size: 20px; }
+    .r { font-size: 18px; fill: #5e6b63; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5e6b63"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" fill="#faf8f2"/>
+  <rect x="16" y="16" width="1168" height="688" fill="none" stroke="#d9dfd9" stroke-width="2"/>
+  <text x="600" y="68" text-anchor="middle" class="h">What a human life is made of</text>
+
+  <!-- 来处 -->
+  <text x="60" y="130" class="k">Comes from</text>
+  <text x="60" y="190" class="s">Parents</text>
+  <text x="60" y="216" class="r">body continues</text>
+  <text x="60" y="350" class="s">Family, society,</text>
+  <text x="60" y="376" class="r">those before us</text>
+  <text x="60" y="402" class="r">the mind is learned</text>
+
+  <!-- 肉体 / 思想 -->
+  <rect x="270" y="160" width="160" height="72" rx="8" fill="#e3ece4" stroke="#3b7a4f" stroke-width="2"/>
+  <text x="350" y="205" text-anchor="middle" class="b">Body</text>
+  <rect x="270" y="330" width="160" height="72" rx="8" fill="#f3e9e4" stroke="#a8432f" stroke-width="2"/>
+  <text x="350" y="375" text-anchor="middle" class="b" style="fill:#a8432f">Mind</text>
+  <text x="350" y="425" text-anchor="middle" class="r">(the soul lies within)</text>
+  <text x="362" y="276" class="r">foundation</text><text x="362" y="298" class="r">of the mind</text>
+  <path d="M350 236 L350 322" stroke="#5e6b63" stroke-width="2" marker-end="url(#a)"/>
+
+  <g stroke="#5e6b63" stroke-width="2.5" fill="none">
+    <path d="M175 196 L262 196" marker-end="url(#a)"/>
+    <path d="M232 384 L262 372" marker-end="url(#a)"/>
+    <path d="M434 200 Q500 230 540 270" marker-end="url(#a)"/>
+    <path d="M434 362 Q500 330 540 300" marker-end="url(#a)"/>
+  </g>
+
+  <!-- 行为 -> 人生 -->
+  <rect x="545" y="245" width="140" height="76" rx="38" fill="#e3ece4" stroke="#3b7a4f" stroke-width="2"/>
+  <text x="615" y="292" text-anchor="middle" class="b">Action</text>
+  <path d="M690 283 L752 283" stroke="#5e6b63" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="760" y="240" width="150" height="86" rx="8" fill="#3b7a4f"/>
+  <text x="835" y="293" text-anchor="middle" class="bw">A life</text>
+  <text x="835" y="355" text-anchor="middle" class="r">this life first</text>
+
+  <!-- 去处 -->
+  <text x="975" y="130" class="k">Passes on to</text>
+  <g stroke="#5e6b63" stroke-width="2.5" fill="none">
+    <path d="M912 262 Q950 210 970 200" marker-end="url(#a)"/>
+    <path d="M912 305 Q950 355 970 365" marker-end="url(#a)"/>
+  </g>
+  <text x="980" y="190" class="s">Descendants</text>
+  <text x="980" y="216" class="r">the body continues</text>
+  <text x="980" y="360" class="s">Those after us</text>
+  <text x="980" y="386" class="r">the mind continues</text>
+  <text x="980" y="412" class="r">some like the moon,</text>
+  <text x="980" y="436" class="r">some little stars</text>
+
+  <!-- 下方：人与动物 -->
+  <line x1="60" y1="480" x2="1140" y2="480" stroke="#d9dfd9" stroke-width="2"/>
+  <rect x="60" y="505" width="520" height="160" rx="8" fill="#e3ece4"/>
+  <text x="90" y="548" class="b">Humans</text>
+  <text x="90" y="590" class="s">communicate, learn and share</text>
+  <text x="90" y="622" class="s">wisdom builds up; 10,000 years transform the world</text>
+  <rect x="620" y="505" width="520" height="160" rx="8" fill="#f1f4ef" stroke="#d9dfd9" stroke-width="1.5"/>
+  <text x="650" y="548" class="b" style="fill:#5e6b63">Animals</text>
+  <text x="650" y="590" class="s" style="fill:#5e6b63">change mainly in body; little is passed on</text>
+  <text x="650" y="622" class="s" style="fill:#5e6b63">10,000 years make little difference</text>
+</svg>

@@ -129,6 +129,6 @@ description: 共生之道重在当生，首先要回答的是：这一生是怎�
 
 **说明**：关于灵魂和死后的世界，不同的文化、哲学和信仰有不同的理解（见《[从人类现实出发](/zh/library/from-human-reality/)》）。本文说的是共生之道从每个人都能看见的事实出发的一种看法，不要求任何人放弃自己的信仰，也不否定任何信仰。有信仰的人、没有信仰的人，都可以用。
 
-本文是共生之道的看法，不代表共道文明平台，也不代表其他道场。相关文章：《[生命之道](/zh/dojos/gongsheng/life/)》《[日常十二句](/zh/library/twelve-daily-lines/)》《[天塌下来的那一夜](/zh/library/when-the-sky-falls/)》《[难处时的一句话](/zh/library/words-for-hard-times/)》。
+本文是共生之道的看法，不代表共道文明平台，也不代表其他道场。相关文章：《[生命之道](/zh/dojos/gongsheng/life/)》《[日常十二句](/zh/library/twelve-daily-lines/)》《[天塌下来的那一夜](/zh/library/when-the-sky-falls/)》《[难处时的一句话](/zh/library/words-for-hard-times/)》。英文版：[Body, Mind and Action: What a Human Life Is Made Of](/en/library/ripples/)。
 
 *本文的初稿借助 AI 整理，由共生之道修改定稿。*

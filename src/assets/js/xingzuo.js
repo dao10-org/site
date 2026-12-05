@@ -231,7 +231,7 @@
         const sec = $("xz-mine");
         me.memberships.forEach((m) =>
           sec.querySelector("ul").appendChild(
-            el("li", {}, [el("a", { href: "/zh/xingzuo/" + m.code + "/", textContent: m.code + " " + m.name }), `（${m.star}${m.founder ? "，发起" : ""}）`])
+            el("li", {}, [el("a", { href: "/zh/dojos/gongsheng/xingzuo/" + m.code + "/", textContent: m.code + " " + m.name }), `（${m.star}${m.founder ? "，发起" : ""}）`])
           )
         );
         sec.hidden = false;

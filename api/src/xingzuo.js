@@ -140,7 +140,7 @@ export async function createXingzuo(request, body, env) {
     throw e;
   }
   const code = czCode(ins.seq);
-  return json({ status: "listed", code, url: `/zh/xingzuo/${code}/` });
+  return json({ status: "listed", code, url: `/zh/dojos/gongsheng/xingzuo/${code}/` });
 }
 
 // ---------------- 修改名称和介绍 ----------------

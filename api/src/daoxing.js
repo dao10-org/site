@@ -70,7 +70,7 @@ export async function saveDaoxing(request, body, env) {
     await githubCommit(env, { [filePath(entry.code)]: JSON.stringify(entry, null, 2) + "\n" }, `道星修改：${entry.code} ${d.name}`);
     const used = row.edit_day === day ? row.edit_count : 0;
     await env.DB.prepare("UPDATE daoxing SET name = ?, edit_day = ?, edit_count = ? WHERE seq = ?").bind(d.name, day, used + 1, row.seq).run();
-    return json({ status: "saved", code: entry.code, url: `/zh/daoxing/#${entry.code}` });
+    return json({ status: "saved", code: entry.code, url: `/zh/dojos/gongsheng/daoxing/#${entry.code}` });
   }
 
   // 新登记：先占一个编号，提交失败就把这一行标成 failed（编号跳过，不重复使用）
@@ -85,7 +85,7 @@ export async function saveDaoxing(request, body, env) {
     await env.DB.prepare("UPDATE daoxing SET status = 'failed' WHERE seq = ?").bind(ins.seq).run();
     throw e;
   }
-  return json({ status: "listed", code, url: `/zh/daoxing/#${code}` });
+  return json({ status: "listed", code, url: `/zh/dojos/gongsheng/daoxing/#${code}` });
 }
 
 // ---------------- 我能管理的道星 ----------------

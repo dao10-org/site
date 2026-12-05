@@ -12,6 +12,21 @@ export default function (eleventyConfig) {
   // ---- 静态资源 ----
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" }); // 短网址
+
+  // 中文加粗：**……。**后面紧跟文字时，Markdown 规则（左右“侧翼”判断）认不出结束的 **，读者会看到原样的星号。
+  // 只处理这种情况：加粗内容以中文标点开头或结尾，直接换成 <strong>；代码块里的不动。
+  const CJK_PUNCT = "。，、；：！？…—）」』”’《》〈〉（「『“‘【】";
+  const boldRe = new RegExp(String.raw`\*\*([^*\n]*?[${CJK_PUNCT}]|[${CJK_PUNCT}][^*\n]*?)\*\*`, "g");
+  eleventyConfig.addPreprocessor("cjk-bold", "md", (data, content) => {
+    let fence = false;
+    return content
+      .split("\n")
+      .map((line) => {
+        if (/^\s*```/.test(line)) fence = !fence;
+        return fence ? line : line.replace(boldRe, "<strong>$1</strong>");
+      })
+      .join("\n");
+  });
   // 简繁转换库（本地托管，不依赖任何第三方 CDN，大陆和海外都能加载）
   eleventyConfig.addPassthroughCopy({
     "node_modules/opencc-js/dist/umd/cn2t.js": "assets/vendor/opencc-cn2t.js",
@@ -34,7 +49,7 @@ export default function (eleventyConfig) {
   // 道场“二级网站”的分页：src/zh/dojos/<代号>/*.md，按 order 排序
   eleventyConfig.addCollection("dojopages_zh", (api) =>
     api
-      .getFilteredByGlob("src/zh/dojos/*/*.md")
+      .getFilteredByGlob("src/zh/dojos/*/*.{md,njk}")
       .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
   );
 

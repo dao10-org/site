@@ -1,17 +1,18 @@
 ---
-layout: layouts/base.njk
+layout: layouts/dojo-page.njk
+dojoSlug: gongsheng
+parent: stars
 title: 我的星座
-permalink: /zh/xingzuo/manage/
+permalink: /zh/dojos/gongsheng/xingzuo/manage/
 description: 发起星座，处理加入和连线的请求。
 eleventyExcludeFromCollections: true
 ---
 <div class="submit prose xz-manage">
-  <h1>我的星座</h1>
   <p class="lead">在这里发起星座，处理别人发来的加入和连线请求。申请加入某个星座、邀请别的道星、和别的道星连线，请到那个星座的页面去操作。</p>
 
-  <div id="rec-offline" class="notice" hidden><p>星座只能在主站 <a href="https://dao10.org/zh/xingzuo/manage/">dao10.org</a> 上管理。</p></div>
+  <div id="rec-offline" class="notice" hidden><p>星座只能在主站 <a href="https://dao10.org/zh/dojos/gongsheng/xingzuo/manage/">dao10.org</a> 上管理。</p></div>
   <div id="rec-guest" class="notice" hidden><p>请先<a href="/zh/account/">登录</a>。</p></div>
-  <div id="xz-nostar" class="notice" hidden><p>星座由道星组成。你还没有登记道星，请先<a href="/zh/daoxing/new/">登记道星</a>。</p></div>
+  <div id="xz-nostar" class="notice" hidden><p>星座由道星组成。你还没有登记道星，请先<a href="/zh/dojos/gongsheng/daoxing/new/">登记道星</a>。</p></div>
 
   <section id="xz-requests" hidden><h2>待处理的请求</h2><div></div></section>
   <section id="xz-mine" hidden><h2>我的道星所在的星座</h2><ul></ul></section>
@@ -37,6 +38,6 @@ eleventyExcludeFromCollections: true
 
   <div id="rec-result" hidden></div>
   <p id="rec-msg" class="acc-msg" role="status" aria-live="polite"></p>
-  <p><a href="/zh/xingzuo/">← 全部星座</a></p>
+  <p><a href="/zh/dojos/gongsheng/xingzuo/">← 全部星座</a></p>
 </div>
 <script src="/assets/js/xingzuo.js?v={{ v }}" defer></script>

@@ -105,7 +105,7 @@
       tools.textContent = "";
       tools.hidden = false;
       if (it.mine || d.admin) {
-        tools.appendChild(el("a", { className: "link-btn", href: "/zh/daoxing/new/?edit=" + it.code, textContent: "修改" }));
+        tools.appendChild(el("a", { className: "link-btn", href: "/zh/dojos/gongsheng/daoxing/new/?edit=" + it.code, textContent: "修改" }));
         const wd = el("button", { type: "button", className: "link-btn", textContent: "撤回" });
         twice(wd, "撤回", () => act({ code: it.code, action: "withdraw" }, card));
         tools.appendChild(wd);
@@ -216,11 +216,11 @@
     .then(async (d) => {
       if (!d.user) return ($("rec-guest").hidden = false);
       if (editCode) {
-        const list = await fetch("/zh/daoxing/list.json", { cache: "no-store" }).then((r) => r.json());
+        const list = await fetch("/zh/dojos/gongsheng/daoxing/list.json", { cache: "no-store" }).then((r) => r.json());
         const s = list.find((x) => x.code === editCode);
         if (!s) return say("没有找到道星 " + editCode + "。如果刚刚登记，请等 1–2 分钟网站更新后再来。", true);
         fill(s);
-        $("dx-title").textContent = "修改道星 " + editCode;
+        document.querySelector("h1").textContent = "修改道星 " + editCode;
         form.querySelector('button[type="submit"]').textContent = "保存修改";
       } else {
         addContact("邮箱", "");

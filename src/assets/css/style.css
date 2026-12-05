@@ -332,3 +332,4 @@ button.btn:disabled { opacity: .5; cursor: not-allowed; }
 .xz-row { margin: 10px 0; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .xz-row select, .xz-row input { font: 14px var(--sans); padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; }
 .xz-members small, .xz-links li { font-size: 14px; }
+.dojo-wide { max-width: 1100px; margin: 0 auto; }

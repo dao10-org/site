@@ -79,9 +79,9 @@ layout: layouts/base.njk
   {% if stars.length %}
   <section class="dojo-stars" id="stars">
     <h2>参考本道场道义的道星（{{ stars.length }}）</h2>
-    <p class="meta">道星是三到七人的自治小团体，自愿在平台登记。它们参考本道场的道义，但不归本道场管理，也没有师承关系。</p>
+    <p class="meta">道星是共生之道“<a href="/zh/dojos/gongsheng/stars/">道星修行</a>”里三到七人的自治小团体，自愿登记。它们参考本道场的道义，但不归本道场管理，也没有师承关系。</p>
     <ul>
-      {% for s in stars %}<li><a href="/zh/daoxing/#{{ s.code }}">{{ s.code }} {{ s.name }}</a> <small class="meta">{{ s.form | starForm }}{% if s.country %} · {{ s.country }}{% if s.city %} · {{ s.city }}{% endif %}{% endif %}</small></li>{% endfor %}
+      {% for s in stars %}<li><a href="/zh/dojos/gongsheng/daoxing/#{{ s.code }}">{{ s.code }} {{ s.name }}</a> <small class="meta">{{ s.form | starForm }}{% if s.country %} · {{ s.country }}{% if s.city %} · {{ s.city }}{% endif %}{% endif %}</small></li>{% endfor %}
     </ul>
   </section>
   {% endif %}

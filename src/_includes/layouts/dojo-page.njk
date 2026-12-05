@@ -9,7 +9,7 @@ layout: layouts/base.njk
     <p class="dojo-crumb"><a href="{{ home.url }}">{{ home.data.title }}</a> /{% for sp in collections.dojopages_zh %}{% if parent and sp.data.dojoSlug == slug and sp.fileSlug == parent %} <a href="{{ sp.url }}">{{ sp.data.navLabel or sp.data.title }}</a> /{% endif %}{% endfor %}</p>
     <h1>{{ title }}</h1>
   </header>
-  <section class="prose">
+  <section class="{{ 'dojo-wide' if wide else 'prose' }}">
     {{ content | safe }}
   </section>
   {% if layerPrev or layerNext %}

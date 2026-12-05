@@ -14,3 +14,9 @@
 # 共道推荐短网址
 /tuijian         /zh/recommend/   302
 /recommend       /zh/recommend/   302
+
+# 道星、星座移到共生之道道场下（2026-12-05）
+/zh/daoxing/*    /zh/dojos/gongsheng/daoxing/:splat   301
+/zh/daoxing      /zh/dojos/gongsheng/daoxing/   301
+/zh/xingzuo/*    /zh/dojos/gongsheng/xingzuo/:splat   301
+/zh/xingzuo      /zh/dojos/gongsheng/xingzuo/   301

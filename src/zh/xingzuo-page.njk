@@ -1,19 +1,20 @@
 ---
-layout: layouts/base.njk
+layout: layouts/dojo-page.njk
+dojoSlug: gongsheng
+parent: stars
+wide: true
 pagination:
   data: xingzuo
   size: 1
   alias: cz
-permalink: "/zh/xingzuo/{{ cz.code }}/"
+permalink: "/zh/dojos/gongsheng/xingzuo/{{ cz.code }}/"
 eleventyComputed:
   title: "{{ cz.code }} {{ cz.name }}"
   description: "{{ cz.intro }}"
 eleventyExcludeFromCollections: true
 ---
 <div class="recommend daoxing xz-page">
-  <p class="dojo-crumb"><a href="/zh/xingzuo/">← 全部星座</a></p>
-  <h1>{{ cz.name }}</h1>
-  <p class="meta"><span class="badge">{{ cz.code }}</span> {{ cz.members.length }} 个道星 · {{ cz.links.length }} 条连线 · 发起于 {{ cz.registered }}{% if cz.updated != cz.registered %} · 更新于 {{ cz.updated }}{% endif %}</p>
+  <p class="meta"><a href="/zh/dojos/gongsheng/xingzuo/">← 全部星座</a>　<span class="badge">{{ cz.code }}</span> {{ cz.members.length }} 个道星 · {{ cz.links.length }} 条连线 · 发起于 {{ cz.registered }}{% if cz.updated != cz.registered %} · 更新于 {{ cz.updated }}{% endif %}</p>
   <p class="lead">{{ cz.intro }}</p>
 
   {{ cz | starMap(daoxing) | safe }}
@@ -23,7 +24,7 @@ eleventyExcludeFromCollections: true
   <ul class="xz-members">
   {% for m in cz.members %}
     {%- set s = daoxing | findBy("code", m.star) -%}
-    <li><a href="/zh/daoxing/#{{ m.star }}">{{ m.star }} {{ s.name if s else "" }}</a>
+    <li><a href="/zh/dojos/gongsheng/daoxing/#{{ m.star }}">{{ m.star }} {{ s.name if s else "" }}</a>
       <small class="meta">{% if s %}{{ s.form | starForm }}{% if s.country %} · {{ s.country }}{% if s.city %} · {{ s.city }}{% endif %}{% endif %} · {% endif %}{% if m.star == cz.founder %}发起 · {% endif %}{{ m.joined }} 加入</small></li>
   {% endfor %}
   </ul>

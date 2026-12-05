@@ -10,7 +10,7 @@ description: 道星是三到七人的自治小团体，可以在线上，也可�
 
   <div class="notice rec-note">
     <p><strong>道星和道场不一样。</strong>“<a href="/zh/dojos/">道场</a>”提出一套道义，在平台上展示自己；道星是在生活里一起修习、互相照应的小团体。道星可以写上自己参考哪个道场的道义，但<strong>不归任何道场管，也没有师承</strong>，只因道义相合而走到一起。</p>
-    <p><strong>道星之间没有上下级。</strong>像水面的浮萍，几颗聚在一起，就成了一个“星座”，比如同一个城市里常常往来的几个道星；有的道星仍然独自发光，也很好。星座只是一个名字，没有中心，谁都不管谁，可以随时加入、离开。</p>
+    <p><strong>道星之间没有上下级。</strong>像水面的浮萍，几颗聚在一起，就成了一个“<a href="/zh/xingzuo/">星座</a>”，比如同一个城市里常常往来的几个道星；有的道星仍然独自发光，也很好。星座有名称和编号（C-0001……），内部是双方确认的连线，没有中心，谁都不管谁，可以随时加入、离开。</p>
     <p><strong>登记完全自愿。</strong>不登记的道星，一样是自由的道星。平台不审批道星的成立，不管理成员，不过问钱。登记的内容由登记人填写，AI 只按人权与共生的底线审核文字；平台不核实，也不为任何道星担保。线下见面时，请注意自己的安全。</p>
     <p>怎样建立一个道星，见《<a href="/zh/library/how-a-dojo-is-built/">三到七人：共生之道怎样建立一个道星</a>》（这是共生之道的做法，供参考）。</p>
     <p><a class="btn" href="/zh/daoxing/new/">登记道星</a></p>
@@ -22,15 +22,15 @@ description: 道星是三到七人的自治小团体，可以在线上，也可�
     {%- set countries = daoxing | uniqBy("country") -%}
     {% if countries.length %}<select data-k="country" aria-label="国家或地区"><option value="">全部国家和地区</option>{% for c in countries %}<option>{{ c }}</option>{% endfor %}</select>{% endif %}
     <select data-k="lang" aria-label="语言"><option value="">全部语言</option>{% for l in daoxingOptions.languages %}<option>{{ l }}</option>{% endfor %}</select>
-    {%- set stars = daoxing | uniqBy("constellation") -%}
-    {% if stars.length %}<select data-k="constellation" aria-label="星座"><option value="">全部星座</option>{% for c in stars %}<option>{{ c }}</option>{% endfor %}</select>{% endif %}
+    {% if xingzuo.length %}<select data-k="constellation" aria-label="星座"><option value="">全部星座</option>{% for c in xingzuo %}<option value="{{ c.code }}">{{ c.code }} {{ c.name }}</option>{% endfor %}</select>{% endif %}
   </div>
   {% endif %}
 
   {% if daoxing.length %}
   <div class="cards rec-cards">
   {% for s in daoxing %}
-    <article class="card rec dx" id="{{ s.code }}" data-code="{{ s.code }}" data-form="{{ s.form }}" data-country="{{ s.country }}" data-lang="|{{ s.languages | join('|') }}|" data-constellation="{{ s.constellation }}">
+    {%- set myCz = xingzuo | czOf(s.code) %}
+    <article class="card rec dx" id="{{ s.code }}" data-code="{{ s.code }}" data-form="{{ s.form }}" data-country="{{ s.country }}" data-lang="|{{ s.languages | join('|') }}|" data-constellation="|{% for c in myCz %}{{ c.code }}|{% endfor %}">
       <div class="rec-head">
         <span class="badge">{{ s.code }}</span>
         <span class="badge muted">{{ s.form | starForm }}</span>
@@ -38,7 +38,7 @@ description: 道星是三到七人的自治小团体，可以在线上，也可�
       </div>
       <strong>{{ s.name }}</strong>
       <p class="dx-where">{% if s.country %}{{ s.country }}{% if s.city %} · {{ s.city }}{% endif %}{% else %}不限地区{% endif %} · {{ s.languages | join("、") }}</p>
-      {% if s.constellation %}<p class="dx-meta">星座：{{ s.constellation }}</p>{% endif %}
+      {% if myCz.length %}<p class="dx-meta">星座：{% for c in myCz %}<a href="/zh/xingzuo/{{ c.code }}/">{{ c.code }} {{ c.name }}</a>{% if not loop.last %}、{% endif %}{% endfor %}</p>{% endif %}
       {%- set refs = s.dojos | dojoList(collections.dojos_zh) -%}
       {% if refs.length %}<p class="dx-meta">参考道义：{% for d in refs %}<a href="{{ d.url }}">{{ d.data.title }}</a>{% if not loop.last %}、{% endif %}{% endfor %}</p>{% endif %}
       <span>{{ s.intro }}</span>

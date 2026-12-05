@@ -1,7 +1,7 @@
 // 道星登记：三到七人的自治小团体，自愿在平台上公开自己，方便别人找到、加入、联系
 //
 // - 道星不是道场，不隶属于任何道场；可以写上“参考哪些道场的道义”，只是参考，没有师承
-// - 道星之间没有上下级。几个道星可以写同一个“星座”名字，只是一个标签，谁都不管谁
+// - 道星之间没有上下级。几个道星可以连成“星座”（见 xingzuo.js），线是双方确认的，谁都不管谁
 // - 登记要登录（以防垃圾信息），但页面上不显示登记人；AI 按两条底线审核文字
 // - 平台按登记顺序给编号 S-0001、S-0002……，撤回后编号不再重复使用
 // - 登记人可以修改、撤回；平台管理员可以移除（例如冒用他人名义、联系方式不是自己的）
@@ -9,6 +9,7 @@
 import { HttpError, json, requireUser, today } from "./index.js";
 import { moderate, countStat } from "./submit.js";
 import { gh, githubCommit } from "./dojo.js";
+import { dropStar } from "./xingzuo.js";
 
 const DIR = "src/_daoxing";
 const DAILY_NEW = 3; // 每个账号每天最多登记几个
@@ -53,7 +54,6 @@ export async function saveDaoxing(request, body, env) {
   const all = [
     `形式：${{ online: "线上", offline: "线下", both: "线上兼线下" }[d.form]}　国家/地区：${d.country || "不限"}　城市：${d.city || "—"}`,
     `语言：${d.languages.join("、")}`,
-    d.constellation && `星座：${d.constellation}`,
     d.dojos.length && `参考的道场：${d.dojos.join("、")}`,
     `介绍：${d.intro}`,
     `联系方式：\n${d.contacts.map((c) => `${c.label}：${c.value}`).join("\n")}`,
@@ -113,6 +113,7 @@ export async function daoxingAction(request, body, env) {
     await githubCommit(env, { [filePath(code)]: null }, action === "remove" ? `道星：平台移除 ${code} ${row.name}` : `道星：撤回 ${code} ${row.name}`);
   }
   await env.DB.prepare("UPDATE daoxing SET status = ? WHERE seq = ?").bind(action === "remove" ? "removed" : "withdrawn", row.seq).run();
+  await dropStar(env, row.seq); // 随之离开所有星座
   return json({ ok: true });
 }
 
@@ -146,7 +147,6 @@ function check(b) {
     city: text(b.city, "城市", 0, 30),
     languages,
     dojos,
-    constellation: text(b.constellation, "星座", 0, 20),
     open: b.open !== false, // 是否欢迎新人（满七人时可以关掉）
     intro: text(b.intro, "介绍", 10, 500),
     contacts,

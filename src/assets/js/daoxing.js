@@ -55,7 +55,7 @@
           (!want.form || c.dataset.form === want.form) &&
           (!want.country || c.dataset.country === want.country) &&
           (!want.lang || c.dataset.lang.includes("|" + want.lang + "|")) &&
-          (!want.constellation || c.dataset.constellation === want.constellation);
+          (!want.constellation || c.dataset.constellation.includes("|" + want.constellation + "|"));
         c.hidden = !ok;
         if (ok) shown++;
       });
@@ -147,7 +147,6 @@
     form.querySelectorAll('input[name="languages"]').forEach((x) => (x.checked = s.languages.includes(x.value)));
     form.langOther.value = s.languages.filter((l) => !known.includes(l)).join(" ");
     form.querySelectorAll('input[name="dojos"]').forEach((x) => (x.checked = (s.dojos || []).includes(x.value)));
-    form.constellation.value = s.constellation || "";
     form.intro.value = s.intro;
     form.open.checked = s.open !== false;
     box$.textContent = "";
@@ -189,7 +188,6 @@
         city: form.city.value,
         languages,
         dojos: [...form.querySelectorAll('input[name="dojos"]:checked')].map((x) => x.value),
-        constellation: form.constellation.value,
         intro: form.intro.value,
         contacts,
         open: form.open.checked,

@@ -55,6 +55,42 @@ export default function (eleventyConfig) {
   );
   // 道星的形式
   eleventyConfig.addFilter("starForm", (f) => ({ online: "线上", offline: "线下", both: "线上兼线下" })[f] || "");
+  // 某个道星所在的星座
+  eleventyConfig.addFilter("czOf", (czs, code) => (czs || []).filter((c) => c.members.some((m) => m.star === code)));
+  // 星座的星图（SVG）：道星均匀排成一圈，没有哪一颗在中心；双方确认的连线画成直线
+  eleventyConfig.addFilter("starMap", (cz, stars) => {
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    // 排列顺序：沿着连线走一遍（深度优先），相连的道星挨在一起，交叉少一些；没有连线的排在后面
+    const adj = {};
+    cz.links.forEach(([a, b]) => ((adj[a] ||= []).push(b), (adj[b] ||= []).push(a)));
+    const order = [], seen = new Set();
+    const walk = (c) => { if (seen.has(c)) return; seen.add(c); order.push(c); (adj[c] || []).forEach(walk); };
+    cz.members.forEach((m) => adj[m.star] && walk(m.star));
+    cz.members.forEach((m) => walk(m.star));
+    const ordered = order.map((c) => cz.members.find((m) => m.star === c)).filter(Boolean);
+    const n = ordered.length;
+    const W = 720, H = n <= 2 ? 300 : 520, R = n <= 2 ? 170 : Math.min(200, 60 + n * 14);
+    const pos = {};
+    ordered.forEach((m, i) => {
+      const t = n === 1 ? 0 : (-Math.PI / 2) + (2 * Math.PI * i) / n;
+      pos[m.star] = n === 1 ? [W / 2, H / 2] : n === 2 ? [W / 2 + (i ? R : -R), H / 2] : [W / 2 + R * Math.cos(t), H / 2 + R * Math.sin(t)];
+    });
+    const name = (code) => (stars || []).find((s) => s.code === code)?.name || "";
+    const lines = cz.links
+      .filter(([a, b]) => pos[a] && pos[b])
+      .map(([a, b]) => `<line x1="${pos[a][0].toFixed(1)}" y1="${pos[a][1].toFixed(1)}" x2="${pos[b][0].toFixed(1)}" y2="${pos[b][1].toFixed(1)}"/>`)
+      .join("");
+    const dots = cz.members
+      .map((m) => {
+        const [x, y] = pos[m.star];
+        const below = y >= H / 2 - 1;
+        const ty = below ? y + 30 : y - 44;
+        return `<a href="/zh/daoxing/#${m.star}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11"/><text x="${x.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle"><tspan class="sm-code">${m.star}</tspan><tspan x="${x.toFixed(1)}" dy="17">${esc(name(m.star))}</tspan></text></a>`;
+      })
+      .join("");
+    const alt = `星座 ${cz.code} ${cz.name} 的星图：${n} 个道星，${cz.links.length} 条连线`;
+    return `<svg class="star-map" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}"><g class="sm-lines">${lines}</g><g class="sm-dots">${dots}</g></svg>`;
+  });
   // 参考某个道场道义的道星
   eleventyConfig.addFilter("starsOf", (stars, slug) => (stars || []).filter((s) => (s.dojos || []).includes(slug)));
   // 某道场的一级分页（菜单第一层）。front matter 写 parent: <上级页面文件名> 的是下级页面，不在这里

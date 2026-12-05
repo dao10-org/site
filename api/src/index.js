@@ -12,6 +12,7 @@ import { getDojo, saveDojo, setMember, postMessage, messageAction, purgeOldMessa
 import { hit, getStats, purgeOldHits } from "./stats.js";
 import { recommend, myRecommends, recommendAction } from "./recommend.js";
 import { saveDaoxing, myDaoxing, daoxingAction } from "./daoxing.js";
+import { createXingzuo, editXingzuo, requestXingzuo, respondXingzuo, leaveXingzuo, unlinkXingzuo, removeXingzuo, myXingzuo } from "./xingzuo.js";
 
 const COOKIE = "gd_s";
 const SESSION_DAYS = 30;
@@ -46,6 +47,7 @@ async function route(request, env) {
   if (method === "GET" && path === "/api/stats") return getStats(request, url, env);
   if (method === "GET" && path === "/api/recommend/mine") return myRecommends(request, env);
   if (method === "GET" && path === "/api/daoxing/mine") return myDaoxing(request, env);
+  if (method === "GET" && path === "/api/xingzuo/mine") return myXingzuo(request, env);
   if (method !== "POST") throw new HttpError(404, "没有这个接口");
 
   checkOrigin(request, env);
@@ -95,6 +97,22 @@ async function route(request, env) {
       return saveDaoxing(request, body, env);
     case "/api/daoxing/action":
       return daoxingAction(request, body, env);
+    case "/api/xingzuo/create":
+      await limit(request, env, "xingzuo");
+      return createXingzuo(request, body, env);
+    case "/api/xingzuo/edit":
+      return editXingzuo(request, body, env);
+    case "/api/xingzuo/request":
+      await limit(request, env, "xingzuo");
+      return requestXingzuo(request, body, env);
+    case "/api/xingzuo/respond":
+      return respondXingzuo(request, body, env);
+    case "/api/xingzuo/leave":
+      return leaveXingzuo(request, body, env);
+    case "/api/xingzuo/unlink":
+      return unlinkXingzuo(request, body, env);
+    case "/api/xingzuo/remove":
+      return removeXingzuo(request, body, env);
     case "/api/hit":
       return hit(request, body, env);
     case "/api/withdraw-anon":

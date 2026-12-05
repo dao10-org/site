@@ -54,7 +54,7 @@ async function setup() {
 
 const STAR = {
   name: "敖德萨一星", form: "both", country: "乌克兰", city: "敖德萨", languages: ["English", "中文"],
-  dojos: ["gongsheng"], constellation: "黑海", intro: "每周日晚上线上小聚，每月一次在公园散步。",
+  dojos: ["gongsheng"], intro: "每周日晚上线上小聚，每月一次在公园散步。",
   contacts: [{ label: "邮箱", value: "star@example.org" }, { label: "Telegram", value: "" }], agree: true,
 };
 const entry = (code) => JSON.parse(Buffer.from(repo.get(`src/_daoxing/${code}.json`)).toString());
@@ -112,7 +112,7 @@ test("修改：只有登记人和平台管理员；保留登记日期", async ()
   const { a, b, boss } = await setup();
   await a("/api/daoxing", STAR);
   assert.equal((await b("/api/daoxing", { ...STAR, code: "S-0001", name: "抢来的" })).status, 403);
-  let r = await a("/api/daoxing", { ...STAR, code: "S-0001", open: false, constellation: "" });
+  let r = await a("/api/daoxing", { ...STAR, code: "S-0001", open: false });
   assert.equal(r.data.status, "saved");
   assert.equal(entry("S-0001").open, false);
   assert.equal(entry("S-0001").registered, entry("S-0001").updated);

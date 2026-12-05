@@ -15,7 +15,10 @@ eleventyExcludeFromCollections: true
 {%- endif -%}
 {%- endfor -%}
 {%- for s in daoxing -%}
-{"t":{{ (s.code + " " + s.name) | dump | safe }},"u":"/zh/daoxing/#{{ s.code }}","s":"","d":"道星","a":"","b":{{ (s.country + " " + s.city + " " + (s.languages | join(" ")) + " " + s.constellation + " " + s.intro) | dump | safe }}},
+{"t":{{ (s.code + " " + s.name) | dump | safe }},"u":"/zh/daoxing/#{{ s.code }}","s":"","d":"道星","a":"","b":{{ (s.country + " " + s.city + " " + (s.languages | join(" ")) + " " + s.intro) | dump | safe }}},
+{%- endfor -%}
+{%- for c in xingzuo -%}
+{"t":{{ (c.code + " " + c.name) | dump | safe }},"u":"/zh/xingzuo/{{ c.code }}/","s":"","d":"星座","a":"","b":{{ c.intro | dump | safe }}},
 {%- endfor -%}
 {%- for r in recommends -%}
 {"t":{{ r.name | dump | safe }},"u":"/zh/recommend/#r-{{ r.id }}","s":"","d":"共道推荐","a":"","b":{{ (r.platform + " " + r.account + " " + r.intro + " " + (r.tags | join(" "))) | dump | safe }}},

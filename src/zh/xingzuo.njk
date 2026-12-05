@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+title: 星座
+permalink: /zh/xingzuo/
+description: 几个道星连在一起，就成了一个星座。星座有名称和编号，内部是双方确认的连线，不是上下级。
+---
+<div class="recommend daoxing">
+  <h1>星座</h1>
+  <p class="lead">几个<a href="/zh/daoxing/">道星</a>连在一起，就成了一个星座。每个星座有名称和编号（C-0001、C-0002……）。目前共 {{ xingzuo.length }} 个。</p>
+  <div class="notice rec-note">
+    <p><strong>星座里没有上下级，只有连线。</strong>一颗道星可能连着三颗，其中一颗又连着两颗，也有的道星暂时没有连线。连线要双方确认，任何一方都可以随时断开。连得多只是联系多，不是上级。</p>
+    <p><strong>来去自由。</strong>道星可以申请加入（任何一个成员道星同意即可），也可以被邀请加入（自己同意）；随时可以离开。一个道星可以属于几个星座，也可以不属于任何星座。成员全部离开，星座就自然解散。</p>
+    <p><strong>发起的道星不管任何人。</strong>它只负责星座的名称和介绍；它离开以后，任何一个成员道星都可以修改。</p>
+    <p><a class="btn" href="/zh/xingzuo/manage/">我的星座 · 发起星座</a></p>
+  </div>
+
+  {% if xingzuo.length %}
+  <div class="cards rec-cards">
+  {% for c in xingzuo %}
+    <a class="card" href="/zh/xingzuo/{{ c.code }}/">
+      <div class="rec-head"><span class="badge">{{ c.code }}</span></div>
+      <strong>{{ c.name }}</strong>
+      <span>{{ c.intro }}</span>
+      <small>{{ c.members.length }} 个道星 · {{ c.links.length }} 条连线 · 发起于 {{ c.registered }}</small>
+    </a>
+  {% endfor %}
+  </div>
+  {% else %}
+  <p class="meta">还没有星座。已经登记了道星？可以<a href="/zh/xingzuo/manage/">发起第一个星座</a>。</p>
+  {% endif %}
+</div>

@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+title: 我的星座
+permalink: /zh/xingzuo/manage/
+description: 发起星座，处理加入和连线的请求。
+eleventyExcludeFromCollections: true
+---
+<div class="submit prose xz-manage">
+  <h1>我的星座</h1>
+  <p class="lead">在这里发起星座，处理别人发来的加入和连线请求。申请加入某个星座、邀请别的道星、和别的道星连线，请到那个星座的页面去操作。</p>
+
+  <div id="rec-offline" class="notice" hidden><p>星座只能在主站 <a href="https://dao10.org/zh/xingzuo/manage/">dao10.org</a> 上管理。</p></div>
+  <div id="rec-guest" class="notice" hidden><p>请先<a href="/zh/account/">登录</a>。</p></div>
+  <div id="xz-nostar" class="notice" hidden><p>星座由道星组成。你还没有登记道星，请先<a href="/zh/daoxing/new/">登记道星</a>。</p></div>
+
+  <section id="xz-requests" hidden><h2>待处理的请求</h2><div></div></section>
+  <section id="xz-mine" hidden><h2>我的道星所在的星座</h2><ul></ul></section>
+
+  <form id="xz-form" class="acc-form wide" hidden>
+    <h2>发起一个星座</h2>
+    <label>用哪个道星发起 <select name="star"></select></label>
+    <label>星座名称 <small>2–20 字，例如“黑海”“周日读书”</small><input name="name" maxlength="20" required></label>
+    <label>星座介绍 <small>10–500 字：哪些道星常常往来、一起做什么、欢迎什么样的道星加入</small>
+      <textarea name="intro" rows="4" maxlength="500" required></textarea></label>
+    <details class="howto">
+      <summary>须知</summary>
+      <ol>
+        <li>星座里没有上下级。发起的道星只负责名称和介绍，不能管理别的道星，也不能把谁赶出去；它离开以后，任何成员道星都可以修改名称和介绍。</li>
+        <li>别的道星申请加入时，任何一个成员道星同意即可；连线要双方确认，任何一方都可以随时断开。</li>
+        <li>星座的名称、介绍、成员和连线都会公开；待确认的请求不公开。AI 按人权与共生的底线审核名称和介绍。</li>
+        <li>每个账号每天最多发起 2 个星座。成员全部离开，星座就自然解散，编号不再使用。</li>
+      </ol>
+    </details>
+    <label class="check"><input type="checkbox" name="agree" required> 我已阅读须知</label>
+    <button class="btn" type="submit">发起星座</button>
+  </form>
+
+  <div id="rec-result" hidden></div>
+  <p id="rec-msg" class="acc-msg" role="status" aria-live="polite"></p>
+  <p><a href="/zh/xingzuo/">← 全部星座</a></p>
+</div>
+<script src="/assets/js/xingzuo.js?v={{ v }}" defer></script>

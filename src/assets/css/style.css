@@ -321,3 +321,14 @@ button.btn:disabled { opacity: .5; cursor: not-allowed; }
 .dx-contact .dx-value { flex: 1; min-width: 180px; }
 .dojo-stars ul { padding-left: 1.2em; }
 .dx-contacts dt { flex-basis: 5.5em; } .dx-contacts div { padding: 3px 0; }
+
+/* 星座 */
+.star-map { display: block; width: 100%; max-width: 720px; height: auto; margin: 18px auto 6px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.star-map .sm-lines line { stroke: var(--accent); stroke-width: 2; opacity: .55; }
+.star-map circle { fill: var(--accent); stroke: var(--card); stroke-width: 3; }
+.star-map text { font: 14px var(--sans); fill: var(--ink); }
+.star-map .sm-code { font-weight: 600; }
+.star-map a:hover circle { r: 14; }
+.xz-row { margin: 10px 0; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.xz-row select, .xz-row input { font: 14px var(--sans); padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; }
+.xz-members small, .xz-links li { font-size: 14px; }

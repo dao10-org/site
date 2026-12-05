@@ -40,8 +40,7 @@ eleventyExcludeFromCollections: true
 
     <fieldset class="radios">
       <legend>常用语言（可多选）</legend>
-      {% for l in daoxingOptions.languages %}<label class="check"><input type="checkbox" name="languages" value="{{ l }}"{% if loop.first %} checked{% endif %}> {{ l }}</label>{% endfor %}
-      <label class="check">其他：<input name="langOther" maxlength="20" size="12"></label>
+      {% for l in daoxingOptions.languages %}<label class="check"><input type="checkbox" name="languages" value="{{ l }}"{% if l == "English" %} checked{% endif %}> {{ l }}</label>{% endfor %}
     </fieldset>
 
     <fieldset class="radios">

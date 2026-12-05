@@ -143,9 +143,7 @@
     form.form.value = s.form;
     form.country.value = s.country || "";
     form.city.value = s.city || "";
-    const known = [...form.querySelectorAll('input[name="languages"]')].map((x) => x.value);
     form.querySelectorAll('input[name="languages"]').forEach((x) => (x.checked = s.languages.includes(x.value)));
-    form.langOther.value = s.languages.filter((l) => !known.includes(l)).join(" ");
     form.querySelectorAll('input[name="dojos"]').forEach((x) => (x.checked = (s.dojos || []).includes(x.value)));
     form.intro.value = s.intro;
     form.open.checked = s.open !== false;
@@ -168,7 +166,6 @@
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]');
     const languages = [...form.querySelectorAll('input[name="languages"]:checked')].map((x) => x.value);
-    form.langOther.value.split(/[,，、\s]+/).filter(Boolean).forEach((l) => languages.push(l));
     const contacts = [...box$.querySelectorAll(".dx-contact")]
       .map((r) => ({ label: r.querySelector(".dx-label").value.trim(), value: r.querySelector(".dx-value").value.trim() }))
       .filter((c) => c.value);

@@ -62,7 +62,7 @@ async function readProfile(env, slug) {
 }
 
 function emptyProfile(slug) {
-  return { title: slug, subtitle: "", kind: "", location: "", joined: today(), summary: "", intro: "", website: "", logo: "", images: [], contacts: [], relay: false, tags: [] };
+  return { code: "", title: slug, subtitle: "", kind: "", location: "", joined: today(), summary: "", intro: "", website: "", logo: "", images: [], contacts: [], relay: false, tags: [] };
 }
 
 // ---------------- 保存道场资料 ----------------
@@ -107,6 +107,7 @@ export async function saveDojo(request, body, env) {
   if (contacts.length > MAX_CONTACTS) throw new HttpError(400, `联系方式最多 ${MAX_CONTACTS} 项`);
 
   const profile = {
+    code: cur.profile.code || "", // 道场编号 D-0001，由平台开设道场时填写，道场自己不能改
     title: text(p.title, "名称", 1, 40),
     subtitle: text(p.subtitle, "副标题", 0, 120),
     kind: text(p.kind, "类型", 0, 12),

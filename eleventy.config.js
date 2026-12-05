@@ -49,6 +49,14 @@ export default function (eleventyConfig) {
     (dojos || []).find((d) => d.fileSlug === slug)
   );
 
+  // 道星参考的道场：代号列表 → 道场页面（不存在或草稿的跳过）
+  eleventyConfig.addFilter("dojoList", (slugs, dojos) =>
+    (slugs || []).map((s) => dojos.find((d) => d.fileSlug === s)).filter(Boolean)
+  );
+  // 道星的形式
+  eleventyConfig.addFilter("starForm", (f) => ({ online: "线上", offline: "线下", both: "线上兼线下" })[f] || "");
+  // 参考某个道场道义的道星
+  eleventyConfig.addFilter("starsOf", (stars, slug) => (stars || []).filter((s) => (s.dojos || []).includes(slug)));
   // 某道场的一级分页（菜单第一层）。front matter 写 parent: <上级页面文件名> 的是下级页面，不在这里
   eleventyConfig.addFilter("pagesOf", (pages, slug) =>
     (pages || []).filter((p) => p.data.dojoSlug === slug && p.data.inNav !== false && !p.data.parent)

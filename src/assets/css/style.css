@@ -312,3 +312,12 @@ button.btn:disabled { opacity: .5; cursor: not-allowed; }
 .app-help { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin: 0 0 10px; color: var(--ink); }
 .app-help p { margin: 6px 0; }
 .app-help .note { color: var(--muted); font-size: 12.5px; }
+
+/* 道星 */
+.dx-filter select { font: 14px var(--sans); padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.dx-where, .dx-meta { margin: 0; font-size: 14px; color: #57534a; }
+.dx-contacts { margin: 4px 0 0; font-size: 14px; }
+.dx-contact { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.dx-contact .dx-value { flex: 1; min-width: 180px; }
+.dojo-stars ul { padding-left: 1.2em; }
+.dx-contacts dt { flex-basis: 5.5em; } .dx-contacts div { padding: 3px 0; }

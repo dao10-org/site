@@ -11,6 +11,7 @@ import { submit, mySubmissions, withdraw, withdrawAnon, publishDue, purgeDue, st
 import { getDojo, saveDojo, setMember, postMessage, messageAction, purgeOldMessages } from "./dojo.js";
 import { hit, getStats, purgeOldHits } from "./stats.js";
 import { recommend, myRecommends, recommendAction } from "./recommend.js";
+import { saveDaoxing, myDaoxing, daoxingAction } from "./daoxing.js";
 
 const COOKIE = "gd_s";
 const SESSION_DAYS = 30;
@@ -44,6 +45,7 @@ async function route(request, env) {
   if (method === "GET" && path === "/api/dojo") return getDojo(request, url, env);
   if (method === "GET" && path === "/api/stats") return getStats(request, url, env);
   if (method === "GET" && path === "/api/recommend/mine") return myRecommends(request, env);
+  if (method === "GET" && path === "/api/daoxing/mine") return myDaoxing(request, env);
   if (method !== "POST") throw new HttpError(404, "没有这个接口");
 
   checkOrigin(request, env);
@@ -88,6 +90,11 @@ async function route(request, env) {
       return recommend(request, body, env);
     case "/api/recommend/action":
       return recommendAction(request, body, env);
+    case "/api/daoxing":
+      await limit(request, env, "daoxing");
+      return saveDaoxing(request, body, env);
+    case "/api/daoxing/action":
+      return daoxingAction(request, body, env);
     case "/api/hit":
       return hit(request, body, env);
     case "/api/withdraw-anon":
@@ -191,6 +198,7 @@ async function deleteAccount(request, body, env) {
     env.DB.prepare("DELETE FROM dojo_admins WHERE user_id = ?").bind(user.id),
     env.DB.prepare("UPDATE submissions SET user_id = NULL WHERE user_id = ?").bind(user.id), // 已发表文章保留
     env.DB.prepare("UPDATE recommends SET user_id = NULL WHERE user_id = ?").bind(user.id), // 推荐条目保留
+    env.DB.prepare("UPDATE daoxing SET user_id = NULL WHERE user_id = ?").bind(user.id), // 道星登记保留（以后只有平台管理员能改）
     env.DB.prepare("DELETE FROM users WHERE id = ?").bind(user.id),
   ]);
   return json({ ok: true }, 200, clearCookie());

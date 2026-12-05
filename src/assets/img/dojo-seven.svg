@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="t d">
-  <title id="t">一个道场：三到七人</title>
-  <desc id="d">左边是一个道场：七位正式成员围成一圈，彼此平等，没有中心；每位成员身后可以有家人一起参加聚会；圈外有两位附属成员或列席的人。右边是条件成熟后的拆分：九个人分成四人和五人两个道场，两个道场仍然彼此往来。</desc>
+  <title id="t">一个道星：三到七人</title>
+  <desc id="d">左边是一个道星：七位正式成员围成一圈，彼此平等，没有中心；每位成员身后可以有家人一起参加聚会；圈外有两位附属成员或列席的人。右边是条件成熟后的拆分：九个人分成四人和五人两个道星，两个道星仍然彼此往来。</desc>
   <style>
     text { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
     .h { font-size: 34px; font-weight: 700; fill: #2c5e3c; }
@@ -12,7 +12,7 @@
   <rect x="16" y="16" width="1168" height="688" fill="none" stroke="#d9dfd9" stroke-width="2"/>
   <text x="600" y="70" text-anchor="middle" class="h">三人可以成立，七人最好，多了就拆分</text>
 
-  <!-- 左：一个道场 -->
+  <!-- 左：一个道星 -->
   <circle cx="330" cy="370" r="200" fill="#f1f4ef" stroke="#3b7a4f" stroke-width="2" stroke-dasharray="10 9"/>
   <circle cx="330" cy="370" r="120" fill="none" stroke="#3b7a4f" stroke-width="2"/>
   <!-- 七位正式成员 (r=120, every 51.43deg from top) -->
@@ -53,7 +53,7 @@
   </g>
   <text x="690" y="420" text-anchor="middle" class="r">条件成熟</text>
 
-  <!-- 右：拆分成两个道场 -->
+  <!-- 右：拆分成两个道星 -->
   <circle cx="880" cy="290" r="90" fill="#f1f4ef" stroke="#3b7a4f" stroke-width="2"/>
   <g fill="#3b7a4f">
     <circle cx="880" cy="235" r="17"/><circle cx="935" cy="290" r="17"/>

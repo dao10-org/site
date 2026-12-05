@@ -4,14 +4,15 @@ title: 道场
 permalink: /zh/dojos/
 ---
 <h1>道场</h1>
-<p class="lead">“道场”可以是一个团体、一个学会，也可以是一个人。不问门派与师承，签署《共道宪章》即可入驻，所有道场使用同样的页面、享有同样的曝光规则。按入驻时间排列。</p>
+<p class="lead">“道场”可以是一个团体、一个学会，也可以是一个人。不问门派与师承，签署《共道宪章》即可入驻，所有道场使用同样的页面、享有同样的曝光规则。按入驻时间排列，平台按入驻顺序给每个道场一个编号（D-0001、D-0002……）。</p>
+<p class="meta">道场提出和展示道义；在生活里一起修习的三到七人小团体叫“<a href="/zh/daoxing/">道星</a>”，它们自愿登记，不隶属于任何道场。</p>
 <div class="cards">
 {% for d in collections.dojos_zh %}
   <a class="card{% if d.data.logo %} with-logo{% endif %}" href="{{ d.url }}">
     {% if d.data.logo %}<img class="card-logo" src="{{ d.data.logo }}" alt="" width="48" height="48" loading="lazy">{% endif %}
     <strong>{{ d.data.title }}</strong>
     <span>{{ d.data.summary }}</span>
-    <small>{% if d.data.kind %}{{ d.data.kind }} · {% endif %}{% if d.data.location %}{{ d.data.location }} · {% endif %}入驻于 {{ d.data.joined }} · 文章 {{ (collections.posts_zh | postsOf(d.fileSlug)).length }} 篇</small>
+    <small>{% if d.data.code %}{{ d.data.code }} · {% endif %}{% if d.data.kind %}{{ d.data.kind }} · {% endif %}{% if d.data.location %}{{ d.data.location }} · {% endif %}入驻于 {{ d.data.joined }} · 文章 {{ (collections.posts_zh | postsOf(d.fileSlug)).length }} 篇</small>
   </a>
 {% endfor %}
 </div>

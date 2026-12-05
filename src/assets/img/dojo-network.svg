@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="t d">
-  <title id="t">道场网络：没有中心，没有隶属，扎根在共同的基本约定上</title>
-  <desc id="d">几个大小不同的道场平等往来，没有哪一个是中心。有人自由加入，有人自由离开，也有人从一个道场里分出去，自建新的道场。所有道场都扎根在同一条基础上：人权是底线，共生是方向。</desc>
+  <title id="t">道星网络：没有中心，没有隶属，扎根在共同的基本约定上</title>
+  <desc id="d">几个大小不同的道星平等往来，没有哪一个是中心。有人自由加入，有人自由离开，也有人从一个道星里分出去，自建新的道星。所有道星都扎根在同一条基础上：人权是底线，共生是方向。</desc>
   <style>
     text { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
     .node { fill: #eef3ee; stroke: #3b7a4f; stroke-width: 3; }
@@ -21,7 +21,7 @@
   <rect x="16" y="16" width="1168" height="628" fill="none" stroke="#d9dfd9" stroke-width="2"/>
 
   <text x="60" y="70" style="font-size:26px;font-weight:700;fill:#2c5e3c">没有中心，没有隶属</text>
-  <text x="60" y="102" class="note">每个道场都平等，彼此往来，各自生长</text>
+  <text x="60" y="102" class="note">每个道星都平等，彼此往来，各自生长</text>
 
   <!-- 根：扎到共同约定上 -->
   <path class="root" d="M250 330 C250 420 250 470 250 540 M540 290 C540 400 560 470 560 540 M840 340 C840 430 820 480 820 540 M420 480 L420 540 M700 500 L700 540 M1000 470 L1000 540"/>
@@ -29,7 +29,7 @@
   <!-- 平等往来 -->
   <path class="link" d="M320 245 L450 215 M630 215 L765 250 M290 310 L370 385 M590 270 L660 395 M470 430 L635 445 M780 320 L730 385"/>
 
-  <!-- 道场 -->
+  <!-- 道星 -->
   <circle cx="250" cy="260" r="72" class="node"/>
   <circle cx="540" cy="190" r="96" class="node"/>
   <circle cx="840" cy="265" r="78" class="node"/>
@@ -57,9 +57,9 @@
   <path class="arrow" d="M198 312 L110 418"/>
   <text x="56" y="470" class="note">自由离开</text>
 
-  <!-- 自建新道场 -->
+  <!-- 自建新道星 -->
   <path class="arrow" d="M905 310 L965 385"/>
-  <text x="1000" y="345" text-anchor="middle" class="note">自建新道场</text>
+  <text x="1000" y="345" text-anchor="middle" class="note">自建新道星</text>
 
   <text x="640" y="320" text-anchor="middle" class="note" style="font-size:17px">平等往来</text>
 

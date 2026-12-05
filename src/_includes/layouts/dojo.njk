@@ -14,6 +14,7 @@ layout: layouts/base.njk
       <h1>{{ title }}</h1>
       {% if subtitle %}<p class="dojo-subtitle">{{ subtitle }}</p>{% endif %}
       <p class="meta">
+        {% if code %}<span class="badge">{{ code }}</span>{% endif %}
         <span class="badge">已签署共道宪章</span>
         {% if kind %}<span class="badge muted">{{ kind }}</span>{% endif %}
         {% if location %}<span class="badge muted">{{ location }}</span>{% endif %}
@@ -71,6 +72,17 @@ layout: layouts/base.njk
       <p class="relay-offline meta" hidden>留言只能在主站 <a href="https://dao10.org{{ page.url }}">dao10.org</a> 上发送。</p>
     </details>
     {% endif %}
+  </section>
+  {% endif %}
+
+  {% set stars = daoxing | starsOf(slug) %}
+  {% if stars.length %}
+  <section class="dojo-stars" id="stars">
+    <h2>参考本道场道义的道星（{{ stars.length }}）</h2>
+    <p class="meta">道星是三到七人的自治小团体，自愿在平台登记。它们参考本道场的道义，但不归本道场管理，也没有师承关系。</p>
+    <ul>
+      {% for s in stars %}<li><a href="/zh/daoxing/#{{ s.code }}">{{ s.code }} {{ s.name }}</a> <small class="meta">{{ s.form | starForm }}{% if s.country %} · {{ s.country }}{% if s.city %} · {{ s.city }}{% endif %}{% endif %}</small></li>{% endfor %}
+    </ul>
   </section>
   {% endif %}
 

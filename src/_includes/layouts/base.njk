@@ -29,6 +29,7 @@
   {%- set appDojo = (dojoSlug | dojo(collections.dojos_zh)) if dojoSlug else null -%}
   {% if appDojo %}
   <link rel="manifest" href="/zh/dojos/{{ dojoSlug }}/manifest.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="{{ appDojo.data.title }} · 新文章和公告" href="https://dao10.org/api/feed/{{ dojoSlug }}.xml">
   {%- set appleIcon = "/assets/dojos/" + dojoSlug + "/app-icon-180.png" %}
   {% if appDojo.data.logo %}<link rel="apple-touch-icon" href="{{ appDojo.data.logo }}">{% elif appleIcon | imgSize %}<link rel="apple-touch-icon" href="{{ appleIcon }}">{% endif %}
   <meta name="apple-mobile-web-app-title" content="{{ appDojo.data.title | truncate(12, true, '') }}">
@@ -62,6 +63,7 @@
       </a>
       <div class="tools">
         <button type="button" id="s2t-toggle" class="tool-btn" title="简体 / 繁體">繁</button>
+        <a class="tool-btn bell" id="bell-link" href="/zh/notices/" title="通知" hidden>通知<span class="bell-n" hidden></span></a>
         <a class="tool-btn" id="acc-link" href="/zh/account/" hidden>登录</a>
         <a class="tool-btn home-btn" href="/zh/" title="回到共道文明平台首页"><img class="home-logo" src="/assets/img/logo.svg" alt="" width="18" height="18"> {{ site.name.zh }} ↗</a>
       </div>
@@ -82,6 +84,7 @@
         {% if lang == 'zh' %}
         <button type="button" id="s2t-toggle" class="tool-btn" title="简体 / 繁體">繁</button>
         <a class="tool-btn" href="/en/">EN</a>
+        <a class="tool-btn bell" id="bell-link" href="/zh/notices/" title="通知" hidden>通知<span class="bell-n" hidden></span></a>
         <a class="tool-btn" id="acc-link" href="/zh/account/" hidden>登录</a>
         {% else %}
         <a class="tool-btn" href="/zh/">中文</a>

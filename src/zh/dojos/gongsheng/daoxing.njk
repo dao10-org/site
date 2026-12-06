@@ -33,7 +33,7 @@ description: 道星是三到七人的自治小团体，可以在线上，也可�
   <div class="cards rec-cards">
   {% for s in daoxing %}
     {%- set myCz = xingzuo | czOf(s.code) %}
-    <article class="card rec dx" id="{{ s.code }}" data-code="{{ s.code }}" data-form="{{ s.form }}" data-country="{{ s.country }}" data-lang="|{{ s.languages | join('|') }}|" data-constellation="|{% for c in myCz %}{{ c.code }}|{% endfor %}">
+    <article class="card rec dx" id="{{ s.code }}" data-code="{{ s.code }}" data-open="{{ 1 if s.open else 0 }}" data-form="{{ s.form }}" data-country="{{ s.country }}" data-lang="|{{ s.languages | join('|') }}|" data-constellation="|{% for c in myCz %}{{ c.code }}|{% endfor %}">
       <div class="rec-head">
         <span class="badge">{{ s.code }}</span>
         <span class="badge muted">{{ s.form | starForm }}</span>
@@ -53,6 +53,7 @@ description: 道星是三到七人的自治小团体，可以在线上，也可�
       </dl>
       <small>登记于 {{ s.registered }}{% if s.updated and s.updated != s.registered %} · 更新于 {{ s.updated }}{% endif %}</small>
       <div class="rec-tools" hidden></div>
+      <div class="dx-join" hidden></div>
     </article>
   {% endfor %}
   </div>

@@ -21,6 +21,18 @@ layout: layouts/base.njk
         入驻于 {{ joined }}
       </p>
       {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
+      {# 关注 / 加入：只在主站显示（需要账号后台） #}
+      <div class="dojo-follow" id="dojo-follow" data-slug="{{ slug }}" data-name="{{ title }}" hidden>
+        <button type="button" class="btn" id="df-follow">关注</button>
+        <button type="button" class="btn ghost" id="df-join">申请加入</button>
+        <span class="meta" id="df-state"></span>
+      </div>
+      <form class="join-box acc-form" id="df-join-form" hidden>
+        <p class="meta">加入后，你是{{ title }}的<strong>成员</strong>：可以把文章投到本道场，也能收到只给成员的公告。申请要等道场管理员同意。随时可以退出。谁加入了不会公开。</p>
+        <label>想对道场说的话 <small>可选，200 字以内</small> <input name="note" maxlength="200" autocomplete="off"></label>
+        <p><button class="btn" type="submit">提交申请</button> <button type="button" class="btn ghost" id="df-join-cancel">取消</button></p>
+      </form>
+      <p class="meta" id="df-msg" role="status" aria-live="polite"></p>
     </div>
   </header>
   <section class="prose">
@@ -85,6 +97,12 @@ layout: layouts/base.njk
     </ul>
   </section>
   {% endif %}
+
+  <section class="dojo-notices" id="notices">
+    <h2>公告</h2>
+    <div id="dn-list"><p class="meta" id="dn-empty">暂时没有公告。</p></div>
+    <p class="meta">点上面的“关注”，有新公告和新文章时会在页面右上角的“通知”里提醒你，也可以开启<a href="/zh/notices/">浏览器推送</a>。不想注册的话，可以用阅读器订阅本道场的订阅源：<code>https://dao10.org/api/feed/{{ slug }}.xml</code></p>
+  </section>
 
   {% include "partials/share.njk" %}
   <section id="posts">

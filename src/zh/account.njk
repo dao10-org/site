@@ -83,6 +83,15 @@ permalink: /zh/account/
     <p><button type="button" class="btn" id="acc-code-done" disabled>继续</button></p>
   </section>
 
+  {# ---------- 注册后：关注道场（可以跳过） ---------- #}
+  <section id="acc-welcome" hidden>
+    <h2>想关注哪些道场？</h2>
+    <p>关注以后，道场有新文章或公告时，页面右上角的“通知”会提醒你。<strong>可以跳过</strong>，以后在道场页面随时关注或取消。你关注了哪些道场，只有你自己看得到。</p>
+    <div id="acc-welcome-list" class="acc-form"></div>
+    <p><button type="button" class="btn" id="acc-welcome-ok">关注所选</button> <button type="button" class="btn ghost" id="acc-welcome-skip">跳过</button></p>
+    <p class="meta">想加入一个道场成为成员，或者加入一个道星（三到七人的小团体），请到它的页面点“申请加入”。</p>
+  </section>
+
   {# ---------- 已登录 ---------- #}
   <section id="acc-user" hidden>
     <p>你好，<strong id="acc-name"></strong>（用户名 <code id="acc-username"></code>，注册于 <span id="acc-since"></span>）</p>
@@ -92,6 +101,10 @@ permalink: /zh/account/
       <ul id="acc-dojo-list"></ul>
       <p class="meta">点“管理”可以修改道场介绍（文字、图片、标识、联系方式）、添加成员、查看站内留言。</p>
     </div>
+
+    <h2>我关注和加入的</h2>
+    <ul id="acc-rel" class="login-list"></ul>
+    <p class="meta"><a href="/zh/notices/">通知和接收方式</a>（站内通知、浏览器推送、订阅源）。想加入道场或<a href="/zh/dojos/gongsheng/daoxing/">道星</a>，请到它的页面点“申请加入”。这些关系只有你自己看得到。</p>
 
     <h2>我的投稿</h2>
     <p class="meta"><a class="btn" href="/zh/submit/">去投稿</a> 这里只列出署名文章；匿名文章和账号没有关联，不会出现在这里，撤回请到投稿页用管理密钥。</p>

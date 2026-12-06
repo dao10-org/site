@@ -66,9 +66,7 @@
 
   // ---------------- 列表页：登记人和平台管理员的操作 ----------------
   if (document.querySelector(".daoxing") && onMain) {
-    api("daoxing/mine")
-      .then(manage)
-      .catch(() => {}); // 没登录：什么都不显示
+    refresh(); // 没登录：什么都不显示
   }
 
   function twice(btn, label, run) {
@@ -95,6 +93,126 @@
     } catch (err) {
       say(err.offline ? "无法连接服务，请稍后再试" : err.message, true);
     }
+  }
+
+  // ---------------- 加入道星 ----------------
+  // 登录用户：申请加入 / 取消申请 / 退出；登记人：处理申请、移出成员
+  function joinTools(d) {
+    const stars = d.stars || {};
+    document.querySelectorAll(".dx[data-code]").forEach((card) => {
+      const code = card.dataset.code;
+      const box = card.querySelector(".dx-join");
+      if (!box) return;
+      box.textContent = "";
+      box.hidden = false;
+      const mine = stars[code];
+      if (mine) {
+        // 我是登记人
+        box.appendChild(el("p", { className: "dx-meta", textContent: "你是这个道星的登记人。" }));
+        if (mine.requests.length) {
+          box.appendChild(el("p", { className: "dx-meta" }, [el("strong", { textContent: "加入申请（" + mine.requests.length + "）" })]));
+          const ul = el("ul", { className: "req-list" });
+          for (const r of mine.requests) {
+            const li = el("li", {}, [el("strong", { textContent: r.displayName }), " · " + r.date + " "]);
+            for (const [label, accept] of [["同意", true], ["不同意", false]]) {
+              const b = el("button", { type: "button", className: "link-btn", textContent: label });
+              b.addEventListener("click", async () => {
+                b.disabled = true;
+                try {
+                  await api("join/respond", { kind: "star", target: code, username: r.username, accept });
+                  say(accept ? r.displayName + " 已加入 " + code : "已婉拒");
+                  refresh();
+                } catch (err) {
+                  say(err.message, true);
+                  b.disabled = false;
+                }
+              });
+              li.appendChild(b);
+            }
+            if (r.note) li.appendChild(el("span", { className: "req-note", textContent: "“" + r.note + "”" }));
+            ul.appendChild(li);
+          }
+          box.appendChild(ul);
+        }
+        const n = mine.members.length + 1;
+        const p = el("p", { className: "dx-meta", textContent: "在平台上的成员：你" + (mine.members.length ? "、" : "") });
+        mine.members.forEach((m, i) => {
+          p.appendChild(document.createTextNode(m.displayName + " "));
+          const rm = el("button", { type: "button", className: "link-btn", textContent: "移出" });
+          twice(rm, "移出", async () => {
+            try {
+              await api("join/remove", { target: code, username: m.username });
+              say("已移出");
+              refresh();
+            } catch (err) {
+              say(err.message, true);
+            }
+          });
+          p.appendChild(rm);
+          if (i < mine.members.length - 1) p.appendChild(document.createTextNode("、"));
+        });
+        p.appendChild(document.createTextNode("（共 " + n + " 人" + (n >= 7 ? "，已到七人，道星原则上不超过七人，可以考虑分出新的道星" : "") + "）"));
+        box.appendChild(p);
+        box.appendChild(el("p", { className: "dx-meta", textContent: "成员名单只有你看得到，不公开。" }));
+        return;
+      }
+      if ((d.joined || []).includes(code)) {
+        const quit = el("button", { type: "button", className: "link-btn", textContent: "退出" });
+        twice(quit, "退出", async () => {
+          try {
+            await api("join/leave", { kind: "star", target: code });
+            say("已退出 " + code);
+            refresh();
+          } catch (err) {
+            say(err.message, true);
+          }
+        });
+        box.appendChild(el("p", { className: "dx-meta" }, ["你是这个道星的成员。", quit]));
+        return;
+      }
+      if ((d.pending || []).includes(code)) {
+        const cancel = el("button", { type: "button", className: "link-btn", textContent: "取消申请" });
+        cancel.addEventListener("click", async () => {
+          try {
+            await api("join/cancel", { kind: "star", target: code });
+            say("已取消申请");
+            refresh();
+          } catch (err) {
+            say(err.message, true);
+          }
+        });
+        box.appendChild(el("p", { className: "dx-meta" }, ["已申请加入，等登记人同意。", cancel]));
+        return;
+      }
+      if (card.dataset.open !== "1") return (box.hidden = true);
+      const btn = el("button", { type: "button", className: "tool-btn small", textContent: "申请加入" });
+      const form = el("form", { className: "acc-form", hidden: true });
+      const input = el("input", { name: "note", maxLength: 200, placeholder: "想对他们说的话（可选）", autocomplete: "off" });
+      const submit = el("button", { type: "submit", className: "tool-btn small", textContent: "提交申请" });
+      form.append(input, submit);
+      btn.addEventListener("click", () => (form.hidden = !form.hidden));
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        submit.disabled = true;
+        try {
+          await api("join", { kind: "star", target: code, note: input.value });
+          say("已申请加入 " + code + "，登记人同意后会通知你。");
+          refresh();
+        } catch (err) {
+          say(err.message, true);
+          submit.disabled = false;
+        }
+      });
+      box.append(btn, form);
+    });
+  }
+  function refresh() {
+    return api("daoxing/mine")
+      .then((d) => {
+        manage(d);
+        joinTools(d);
+      })
+      .catch(() => {});
   }
 
   function manage(d) {

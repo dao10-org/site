@@ -245,15 +245,25 @@
 
   // ---------- 页头：显示登录状态（只在主站查询；镜像站、离线合集不发请求） ----------
   const accLink = document.getElementById("acc-link");
+  const bell = document.getElementById("bell-link");
   if (accLink) {
     const setUser = (u) => {
       accLink.hidden = false; // 账号服务可用时才显示入口
+      // 通知：未读的道场动态和提醒（“有人申请加入”也是一条提醒，所以不再另加待处理的申请数）
+      if (bell) {
+        bell.hidden = !u;
+        const n = u ? u.unread || 0 : 0;
+        const badge = bell.querySelector(".bell-n");
+        badge.hidden = !n;
+        badge.textContent = n > 99 ? "99+" : String(n);
+        bell.title = n ? `${n} 条新通知` : "通知";
+      }
       // 登录后显示“我的账号”，不显示显示名：显示名可能和平台或道场同名，容易看混
       accLink.textContent = u ? "我的账号" : "登录";
       accLink.title = u ? "已登录：" + u.displayName : "登录 / 注册";
     };
     document.addEventListener("gd-user", (e) => setUser(e.detail));
-    if (location.hostname === "dao10.org") {
+    if (location.hostname === "dao10.org" || location.hostname === "localhost") {
       fetch("/api/me", { credentials: "same-origin" })
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {

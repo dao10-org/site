@@ -1,0 +1,58 @@
+---
+layout: layouts/base.njk
+noHit: true
+title: 通知
+permalink: /zh/notices/
+eleventyExcludeFromCollections: true
+---
+<div class="account notices-page prose">
+  <h1>通知</h1>
+
+  <div id="nt-offline" class="notice" hidden><p>通知只在主站 <a href="https://dao10.org/zh/notices/">dao10.org</a> 上可用。</p></div>
+  <div id="nt-loading" class="meta">正在加载……</div>
+  <div id="nt-guest" class="notice" hidden>
+    <p>请先<a href="/zh/account/">登录</a>。登录后，可以在道场页面点“关注”，这个道场有新文章或公告时，会在这里提醒你。</p>
+    <p>不想注册也可以：每个道场页面的“公告”一栏下面都有<strong>订阅源</strong>地址，加到任何一个阅读器（例如 Feedly、Inoreader）里，就能收到这个道场的新文章和公开公告。</p>
+  </div>
+
+  <section id="nt-main" hidden>
+    <p id="nt-handle" class="notice" hidden></p>
+    <ul id="nt-list" class="notice-list"></ul>
+    <p id="nt-empty" class="meta" hidden>还没有通知。到<a href="/zh/dojos/">道场</a>页面点“关注”，道场有新文章或公告时就会出现在这里。</p>
+
+    <h2>我关注的道场</h2>
+    <ul id="nt-follows" class="login-list"></ul>
+    <p class="meta">只有你自己看得到你关注了哪些道场；道场只能看到关注的人数。想加入一个道场或道星，请到它的页面点“申请加入”。</p>
+
+    <h2>怎样收到通知</h2>
+    <p class="meta">三种方式收到的内容一样，可以同时用。</p>
+
+    <h3>1. 站内通知（已开启）</h3>
+    <p>登录后，页面右上角的“通知”会显示新消息的数量。不需要任何个人信息。</p>
+
+    <h3>2. 浏览器推送</h3>
+    <p>像 App 一样在手机或电脑上弹出提醒，点一下就打开。不需要邮箱，也不需要装 App。每台设备、每个浏览器要分别开启。</p>
+    <p id="nt-push-state" class="meta"></p>
+    <p>
+      <button type="button" class="btn" id="nt-push-on" hidden>在这个浏览器上开启推送</button>
+      <button type="button" class="btn ghost" id="nt-push-test" hidden>发一条测试</button>
+      <button type="button" class="btn ghost" id="nt-push-off" hidden>关闭这个浏览器的推送</button>
+    </p>
+    <details class="howto">
+      <summary>说明：苹果手机、微信、隐私</summary>
+      <p><strong>苹果手机、iPad：</strong>要先把本站“添加到主屏幕”（页面最下方有方法），再从主屏幕的图标打开，才能开启推送（需要 iOS 16.4 以上）。</p>
+      <p><strong>微信、QQ 里打开的网页</strong>不能开启推送，请用浏览器打开。</p>
+      <p><strong>隐私：</strong>推送要经过浏览器厂商的推送服务（谷歌、苹果、微软、Mozilla）转交。我们只保存浏览器给的推送地址，通知内容是加密的，推送服务看不到。关闭推送或注销账号，推送地址立即删除。</p>
+    </details>
+
+    <h3>3. 订阅源（RSS / Atom）</h3>
+    <p>不需要登录。把下面的地址加到任何一个阅读器（例如 Feedly、Inoreader、NetNewsWire）里，就能收到这个道场的新文章和公开公告。</p>
+    <ul id="nt-feeds" class="login-list"></ul>
+  </section>
+
+  <p id="nt-msg" class="acc-msg" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="dojo-names">{
+  {%- for d in collections.dojos_zh -%}{{ d.fileSlug | dump | safe }}:{{ d.data.title | dump | safe }}{% if not loop.last %},{% endif %}{%- endfor -%}
+}</script>
+<script src="/assets/js/notices.js?v={{ v }}" defer></script>

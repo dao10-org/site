@@ -10,6 +10,7 @@ import { HttpError, json, requireUser, today } from "./index.js";
 import { moderate, countStat } from "./submit.js";
 import { gh, githubCommit } from "./dojo.js";
 import { dropStar } from "./xingzuo.js";
+import { starCommunity, dropStarMembers } from "./community.js";
 
 const DIR = "src/_daoxing";
 const DAILY_NEW = 3; // 每个账号每天最多登记几个
@@ -95,7 +96,8 @@ export async function myDaoxing(request, env) {
   const { results } = admin
     ? await env.DB.prepare("SELECT seq, name, status, created_at AS date, user_id = ? AS mine FROM daoxing WHERE status = 'listed' ORDER BY seq").bind(user.id).all()
     : await env.DB.prepare("SELECT seq, name, status, created_at AS date, 1 AS mine FROM daoxing WHERE user_id = ? AND status = 'listed' ORDER BY seq").bind(user.id).all();
-  return json({ admin, items: results.map(({ seq, ...r }) => ({ code: codeOf(seq), ...r, mine: !!r.mine })) });
+  const mine = results.filter((r) => r.mine).map((r) => r.seq);
+  return json({ admin, items: results.map(({ seq, ...r }) => ({ code: codeOf(seq), ...r, mine: !!r.mine })), ...(await starCommunity(env, mine, user.id)) });
 }
 
 // ---------------- 撤回 / 移除 ----------------
@@ -114,6 +116,7 @@ export async function daoxingAction(request, body, env) {
   }
   await env.DB.prepare("UPDATE daoxing SET status = ? WHERE seq = ?").bind(action === "remove" ? "removed" : "withdrawn", row.seq).run();
   await dropStar(env, row.seq); // 随之离开所有星座
+  await dropStarMembers(env, row.seq); // 成员关系和加入申请一并清掉
   return json({ ok: true });
 }
 

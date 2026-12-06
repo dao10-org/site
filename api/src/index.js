@@ -14,6 +14,8 @@ import { hit, getStats, purgeOldHits } from "./stats.js";
 import { recommend, myRecommends, recommendAction } from "./recommend.js";
 import { saveDaoxing, myDaoxing, daoxingAction } from "./daoxing.js";
 import { configuredProviders, oauthStart, oauthCallback, oauthRegister, oauthUnlink, linkedProviders } from "./oauth.js";
+import { relations, follow, followMany, joinRequest, joinCancel, leave, joinRespond, starRemoveMember, postNotice, deleteNotice, publicNotices, notifications, notificationsSeen, atomFeed, communityCron } from "./community.js";
+import { pushKey, pushSubscribe, pushUnsubscribe, pushTest } from "./push.js";
 import { createXingzuo, editXingzuo, requestXingzuo, respondXingzuo, leaveXingzuo, unlinkXingzuo, removeXingzuo, myXingzuo } from "./xingzuo.js";
 
 const COOKIE = "gd_s";
@@ -21,9 +23,9 @@ const SESSION_DAYS = 30;
 const PBKDF2_ITER = 100000; // Workers 允许的上限
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
-      return await route(request, env);
+      return await route(request, env, ctx);
     } catch (e) {
       if (e instanceof HttpError) return json({ error: e.message }, e.status);
       console.error(e);
@@ -32,12 +34,12 @@ export default {
   },
   // 定时任务（每 30 分钟）：发布到期的匿名稿件
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(Promise.all([publishDue(env), purgeDue(env), purgeOldMessages(env), purgeOldHits(env)]));
+    ctx.waitUntil(Promise.all([publishDue(env), purgeDue(env), purgeOldMessages(env), purgeOldHits(env), communityCron(env)]));
   },
 };
 
 // ---------------- 路由 ----------------
-async function route(request, env) {
+async function route(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "");
   const method = request.method;
@@ -50,6 +52,11 @@ async function route(request, env) {
   if (method === "GET" && path === "/api/recommend/mine") return myRecommends(request, env);
   if (method === "GET" && path === "/api/daoxing/mine") return myDaoxing(request, env);
   if (method === "GET" && path === "/api/xingzuo/mine") return myXingzuo(request, env);
+  if (method === "GET" && path === "/api/notifications") return notifications(request, env);
+  if (method === "GET" && path === "/api/notices") return publicNotices(url, env);
+  if (method === "GET" && path === "/api/push/key") return pushKey(env);
+  const feed = path.match(/^\/api\/feed\/([a-z0-9-]{2,40})\.xml$/);
+  if (method === "GET" && feed) return atomFeed(url, env, feed[1]);
   const oa = path.match(/^\/api\/auth\/([a-z]+)\/(start|callback)$/);
   if (method === "GET" && oa) return oa[2] === "start" ? oauthStart(request, url, env, oa[1]) : oauthCallback(request, url, env, oa[1]);
   if (method !== "POST") throw new HttpError(404, "没有这个接口");
@@ -74,6 +81,36 @@ async function route(request, env) {
       return oauthRegister(request, body, env);
     case "/api/oauth/unlink":
       return oauthUnlink(request, body, env);
+    case "/api/follow":
+      await limit(request, env, "follow");
+      return follow(request, body, env);
+    case "/api/follow/many":
+      return followMany(request, body, env);
+    case "/api/join":
+      await limit(request, env, "join");
+      return joinRequest(request, body, env);
+    case "/api/join/cancel":
+      return joinCancel(request, body, env);
+    case "/api/join/leave":
+      return leave(request, body, env);
+    case "/api/join/respond":
+      return joinRespond(request, body, env);
+    case "/api/join/remove":
+      return starRemoveMember(request, body, env);
+    case "/api/notice":
+      await limit(request, env, "notice");
+      return postNotice(request, body, env, ctx);
+    case "/api/notice/delete":
+      return deleteNotice(request, body, env);
+    case "/api/notifications/seen":
+      return notificationsSeen(request, env);
+    case "/api/push/subscribe":
+      return pushSubscribe(request, body, env);
+    case "/api/push/unsubscribe":
+      return pushUnsubscribe(request, body, env);
+    case "/api/push/test":
+      await limit(request, env, "push");
+      return pushTest(request, body, env);
     case "/api/logout":
       return logout(request, env);
     case "/api/password":
@@ -135,7 +172,8 @@ async function route(request, env) {
 // ---------------- 接口 ----------------
 async function me(request, env) {
   const user = await currentUser(request, env);
-  return json({ user: user ? await publicUser(user, env) : null, providers: configuredProviders(env) });
+  const out = user ? { ...(await publicUser(user, env)), ...(await relations(user, env)) } : null;
+  return json({ user: out, providers: configuredProviders(env) });
 }
 
 async function register(body, env) {
@@ -235,6 +273,12 @@ async function deleteAccount(request, body, env) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id),
     env.DB.prepare("DELETE FROM oauth_links WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("DELETE FROM follows WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("DELETE FROM join_requests WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("DELETE FROM star_members WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("DELETE FROM push_subs WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("DELETE FROM push_queue WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("DELETE FROM user_notes WHERE user_id = ?").bind(user.id),
     env.DB.prepare("DELETE FROM dojo_admins WHERE user_id = ?").bind(user.id),
     env.DB.prepare("UPDATE submissions SET user_id = NULL WHERE user_id = ?").bind(user.id), // 已发表文章保留
     env.DB.prepare("UPDATE recommends SET user_id = NULL WHERE user_id = ?").bind(user.id), // 推荐条目保留

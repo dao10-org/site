@@ -18,7 +18,8 @@ eleventyExcludeFromCollections: true
     <p class="meta"><a id="da-view" href="#">查看道场页面 →</a></p>
     <div class="tabs" role="tablist">
       <button type="button" class="tab" data-tab="profile" aria-selected="true">道场介绍</button>
-      <button type="button" class="tab" data-tab="members" aria-selected="false">成员</button>
+      <button type="button" class="tab" data-tab="members" aria-selected="false">成员 <span id="da-req-n"></span></button>
+      <button type="button" class="tab" data-tab="notices" aria-selected="false">公告</button>
       <button type="button" class="tab" data-tab="messages" aria-selected="false">留言 <span id="da-unread"></span></button>
       <button type="button" class="tab" data-tab="stats" aria-selected="false">访问统计</button>
     </div>
@@ -88,7 +89,14 @@ eleventyExcludeFromCollections: true
 
     {# ---------- 成员 ---------- #}
     <div data-pane="members" hidden>
-      <p class="meta"><strong>成员</strong>可以把文章投到本道场；<strong>管理员</strong>还可以修改道场介绍、管理成员、看留言。成员名单不会公开显示。</p>
+      <p class="meta">关注本道场的有 <strong id="da-followers">0</strong> 人。关注是读者自己点的，只为收到新文章和公告的提醒；为了保护读者，这里只显示人数，不显示是谁。</p>
+      <div id="da-requests-box" hidden>
+        <h2>加入申请</h2>
+        <p class="meta">读者在道场页面点“申请加入”。同意后，对方成为本道场的<strong>成员</strong>；不论同意还是不同意，对方都会收到通知。</p>
+        <ul id="da-requests" class="req-list"></ul>
+      </div>
+      <h2>成员</h2>
+      <p class="meta"><strong>成员</strong>可以把文章投到本道场，能收到只给成员的公告；<strong>管理员</strong>还可以修改道场介绍、管理成员、发公告、看留言。成员名单不会公开显示。</p>
       <ul id="da-members" class="post-list"></ul>
       <h2>添加成员</h2>
       <form id="da-add" class="acc-form">
@@ -99,6 +107,21 @@ eleventyExcludeFromCollections: true
         </label>
         <button class="btn" type="submit">添加</button>
       </form>
+    </div>
+
+    {# ---------- 公告 ---------- #}
+    <div data-pane="notices" hidden>
+      <p class="meta">公告会出现在道场页面的“公告”一栏和订阅源里，并提醒所有关注者和成员（站内通知和浏览器推送）。也可以只发给成员，这样不公开。发布前 AI 按两条底线审核。每天最多 5 条。</p>
+      <form id="da-notice" class="acc-form wide">
+        <label>标题 <small>2–60 字，例如“本周六下午咖啡馆聚会”</small> <input name="title" maxlength="60" required></label>
+        <label>内容 <small>可选，2000 字以内</small> <textarea name="body" rows="5" maxlength="2000" class="short"></textarea></label>
+        <label>发给
+          <select name="audience"><option value="all">所有关注者和成员（公开）</option><option value="members">只给成员（不公开）</option></select>
+        </label>
+        <button class="btn" type="submit">发布</button>
+      </form>
+      <h2>已发布的公告</h2>
+      <ul id="da-notices" class="post-list"></ul>
     </div>
 
     {# ---------- 留言 ---------- #}

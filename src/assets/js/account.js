@@ -41,7 +41,7 @@
   const announce = (u) => document.dispatchEvent(new CustomEvent("gd-user", { detail: u }));
 
   function show(id) {
-    ["acc-loading", "acc-guest", "acc-oauth-new", "acc-code", "acc-user"].forEach((x) => ($(x).hidden = x !== id));
+    ["acc-loading", "acc-guest", "acc-oauth-new", "acc-welcome", "acc-code", "acc-user"].forEach((x) => ($(x).hidden = x !== id));
   }
 
   function showUser(u) {
@@ -66,6 +66,7 @@
     $("acc-dojos").hidden = !u.dojos.length;
     $("acc-site-stats").hidden = u.role !== "admin";
     showLogins(u);
+    showRelations(u);
     // 没有密码的账号（用谷歌/微软注册）：第一次设置密码不需要原密码；注销时输入用户名确认
     const hasPw = u.hasPassword !== false;
     $("acc-pw-title").textContent = hasPw ? "修改密码" : "设置密码（备用）";
@@ -79,6 +80,90 @@
     loadSubs();
     announce(u);
   }
+
+  // 我关注和加入的道场、道星
+  function showRelations(u) {
+    const ul = $("acc-rel");
+    ul.textContent = "";
+    const li = (text, href, tail, act) => {
+      const item = document.createElement("li");
+      const span = document.createElement("span");
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = text;
+      span.append(a, tail ? " · " + tail : "");
+      item.appendChild(span);
+      if (act) item.appendChild(act);
+      ul.appendChild(item);
+    };
+    const dojoUrl = (s) => "/zh/dojos/" + encodeURIComponent(s) + "/";
+    const adminOf = u.dojos || [];
+    (u.memberOf || []).forEach((s) => li(dojoNames[s] || s, dojoUrl(s), adminOf.includes(s) ? "道场管理员" : "道场成员"));
+    (u.follows || []).filter((s) => !(u.memberOf || []).includes(s)).forEach((s) => li(dojoNames[s] || s, dojoUrl(s), "关注"));
+    (u.stars || []).forEach((s) => li(s.code + " " + s.name, "/zh/dojos/gongsheng/daoxing/#" + s.code, "道星成员"));
+    (u.pending || []).forEach((p) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tool-btn small";
+      b.textContent = "取消申请";
+      b.addEventListener("click", async () => {
+        b.disabled = true;
+        try {
+          await api("join/cancel", p);
+          u.pending = u.pending.filter((x) => x !== p);
+          showRelations(u);
+          say("已取消申请");
+        } catch (err) {
+          say(err.message, true);
+          b.disabled = false;
+        }
+      });
+      const isStar = p.kind === "star";
+      li(isStar ? "道星 " + p.target : dojoNames[p.target] || p.target, isStar ? "/zh/dojos/gongsheng/daoxing/#" + p.target : dojoUrl(p.target), "已申请加入，等待同意", b);
+    });
+    if (!ul.children.length) {
+      const item = document.createElement("li");
+      item.className = "empty";
+      item.textContent = "还没有关注或加入任何道场。";
+      ul.appendChild(item);
+    }
+  }
+
+  // 注册后：关注哪些道场（可以跳过）
+  let welcomeUser = null;
+  function welcome(u) {
+    const slugs = Object.keys(dojoNames);
+    if (!slugs.length) return showUser(u);
+    welcomeUser = u;
+    const box = $("acc-welcome-list");
+    box.textContent = "";
+    slugs.forEach((s) => {
+      const label = document.createElement("label");
+      label.className = "check";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.value = s;
+      label.append(cb, " " + dojoNames[s]);
+      box.appendChild(label);
+    });
+    show("acc-welcome");
+    announce(u);
+  }
+  $("acc-welcome-skip").addEventListener("click", () => welcomeUser && showUser(welcomeUser));
+  $("acc-welcome-ok").addEventListener("click", async (e) => {
+    const slugs = [...document.querySelectorAll("#acc-welcome-list input:checked")].map((c) => c.value);
+    e.target.disabled = true;
+    try {
+      if (slugs.length) await api("follow/many", { slugs });
+      const d = await api("me");
+      showUser(d.user);
+      say(slugs.length ? "已关注" + slugs.map((s) => dojoNames[s]).join("、") : "");
+    } catch (err) {
+      say(err.message, true);
+    } finally {
+      e.target.disabled = false;
+    }
+  });
 
   // 已绑定的谷歌/微软登录
   function showLogins(u) {
@@ -184,6 +269,7 @@
     }
   }
 
+  let freshAccount = false; // 刚注册：保存好恢复码后，进入“关注道场”一步
   function showCode(code, user) {
     $("acc-code-value").textContent = code;
     $("acc-code-ok").checked = false;
@@ -211,6 +297,7 @@
       if (v.password !== v.password2) throw new Error("两次输入的密码不一样");
       delete v.password2;
       const d = await api("register", v);
+      freshAccount = true;
       showCode(d.recoveryCode, d.user);
     },
     async recover(v) {
@@ -232,7 +319,7 @@
     },
     async oauthRegister(v) {
       const d = await api("oauth/register", v);
-      showUser(d.user);
+      welcome(d.user);
       say("注册完成，已登录");
     },
     async delete(v) {
@@ -260,7 +347,13 @@
   );
 
   $("acc-code-ok").addEventListener("change", (e) => ($("acc-code-done").disabled = !e.target.checked));
-  $("acc-code-done").addEventListener("click", () => pendingUser && showUser(pendingUser));
+  $("acc-code-done").addEventListener("click", () => {
+    if (!pendingUser) return;
+    if (freshAccount) {
+      freshAccount = false;
+      welcome(pendingUser);
+    } else showUser(pendingUser);
+  });
   $("acc-code-copy").addEventListener("click", () =>
     navigator.clipboard.writeText($("acc-code-value").textContent).then(
       () => say("已复制"),

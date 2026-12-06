@@ -7,6 +7,7 @@
 // - 站内留言不记录留言人的 IP 或账号，时间只记到日期，180 天后自动删除。
 import { HttpError, json, requireUser, randomId, today } from "./index.js";
 import { moderate, countStat } from "./submit.js";
+import { dojoCommunity } from "./community.js";
 
 const REPO = "dao10-org/site";
 const BRANCH = "main";
@@ -28,7 +29,7 @@ function checkSlug(v) {
   return s;
 }
 
-async function requireDojoAdmin(request, env, slugIn) {
+export async function requireDojoAdmin(request, env, slugIn) {
   const user = await requireUser(request, env);
   const slug = checkSlug(slugIn);
   const row = await env.DB.prepare("SELECT role FROM dojo_admins WHERE dojo_slug = ? AND user_id = ?").bind(slug, user.id).first();
@@ -50,7 +51,7 @@ export async function getDojo(request, url, env) {
   )
     .bind(slug)
     .all();
-  return json({ slug, profile: cur.profile, version: cur.sha, members, messages });
+  return json({ slug, profile: cur.profile, version: cur.sha, members, messages, ...(await dojoCommunity(env, slug)) });
 }
 
 async function readProfile(env, slug) {

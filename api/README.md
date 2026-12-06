@@ -34,6 +34,14 @@ Cloudflare Worker + D1 数据库，只处理 `dao10.org/api/*`。主站和所有
 2. 证书和密码 → 新客户端密码（最长 24 个月，**到期前要换**，否则微软登录会失效）
 3. 设为机密：`MICROSOFT_CLIENT_ID`（“应用程序(客户端) ID”）和 `MICROSOFT_CLIENT_SECRET`（密码的“值”）
 
+## 关注、加入、公告、通知（`src/community.js`、`src/push.js`，迁移 0010）
+
+- 一个账号，人人平等；和道场、道星的关系：关注（自己点，只有本人看得到，道场只看到人数）、成员（申请 + 同意，随时退出）、管理员（已有）
+- 道场成员沿用 `dojo_admins.role = 'member'`；道星成员在 `star_members`，由道星登记人同意
+- 通知内容：道场名下的新文章（定时任务读网站的 `/zh/updates.json` 发现，第一次只记录不通知）和道场公告（AI 审核，可只给成员）
+- 三种收法：站内通知（页头“通知”）、浏览器推送（Web Push，VAPID 密钥由后台自动生成存在 `site_meta`，不需要设置机密）、订阅源 `/api/feed/<道场代号>.xml`
+- 网站根目录的 `/sw.js` 只处理推送和点击通知，不缓存网页
+
 ## 测试（不需要 Cloudflare）
 
 ```

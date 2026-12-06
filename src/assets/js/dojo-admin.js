@@ -305,6 +305,93 @@
     }
   });
 
+  // ---------------- 加入申请 ----------------
+  function renderRequests(list) {
+    const ul = $("da-requests");
+    ul.textContent = "";
+    $("da-requests-box").hidden = !list.length;
+    $("da-req-n").textContent = list.length ? "（" + list.length + " 个申请）" : "";
+    list.forEach((r) => {
+      const act = (text, accept) => {
+        const b = el("button", { type: "button", className: "tool-btn small", textContent: text });
+        b.addEventListener("click", async () => {
+          b.disabled = true;
+          try {
+            await api("join/respond", { kind: "dojo", target: slug, username: r.username, accept });
+            await reload();
+            say(accept ? "已同意，" + r.displayName + " 成为本道场的成员" : "已婉拒");
+          } catch (err) {
+            say(err.message, true);
+            b.disabled = false;
+          }
+        });
+        return b;
+      };
+      ul.append(
+        el(
+          "li",
+          {},
+          el("strong", { textContent: r.displayName }),
+          el("span", { className: "meta", textContent: " 用户名 " + r.username + " · " + r.date + " " }),
+          act("同意", true),
+          act("不同意", false),
+          r.note ? el("span", { className: "req-note", textContent: "“" + r.note + "”" }) : null
+        )
+      );
+    });
+  }
+
+  // ---------------- 公告 ----------------
+  function renderNotices(list) {
+    const ul = $("da-notices");
+    ul.textContent = "";
+    if (!list.length) ul.append(el("li", { className: "empty", textContent: "还没有发过公告" }));
+    list.forEach((n) => {
+      const del = el("button", { type: "button", className: "tool-btn small", textContent: "删除" });
+      del.addEventListener("click", async () => {
+        if (del.dataset.sure !== "1") {
+          del.dataset.sure = "1";
+          del.textContent = "确定删除？再点一次";
+          return;
+        }
+        try {
+          await api("notice/delete", { slug, id: n.id });
+          await reload();
+          say("已删除");
+        } catch (err) {
+          say(err.message, true);
+        }
+      });
+      ul.append(
+        el(
+          "li",
+          {},
+          el("span", { className: "post-title", textContent: n.title }),
+          el("span", { className: "meta" }, new Date(n.time).toISOString().slice(0, 10) + (n.audience === "members" ? " · 只给成员 " : " · 公开 "), del),
+          n.body ? el("p", { className: "da-msg-body", textContent: n.body }) : null
+        )
+      );
+    });
+  }
+  $("da-notice").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const btn = f.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    say("正在审核并发布……");
+    try {
+      const r = await api("notice", { slug, title: f.elements.title.value, body: f.elements.body.value, audience: f.elements.audience.value });
+      if (r.status === "rejected") return say("没有发布：" + (r.reason || "越过了底线"), true);
+      f.reset();
+      await reload();
+      say("已发布，并已提醒关注者和成员");
+    } catch (err) {
+      say(err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   // ---------------- 留言 ----------------
   let messages = [];
   function renderMessages() {
@@ -371,6 +458,9 @@
   async function reload() {
     const d = await api("dojo?slug=" + encodeURIComponent(slug));
     renderMembers(d.members);
+    renderRequests(d.requests || []);
+    renderNotices(d.notices || []);
+    $("da-followers").textContent = d.followers || 0;
     messages = d.messages;
     renderMessages();
     return d;
@@ -400,6 +490,9 @@
       $("da-title").textContent = d.profile.title || names[slug] || slug;
       $("da-view").href = "/zh/dojos/" + encodeURIComponent(slug) + "/";
       only("da-main");
+      // 从“有人申请加入”的通知点进来：直接打开成员页
+      const tab = document.querySelector('.dojo-admin .tab[data-tab="' + location.hash.slice(1) + '"]');
+      if (tab) tab.click();
     } catch (err) {
       only("da-main");
       $("da-main").hidden = true;

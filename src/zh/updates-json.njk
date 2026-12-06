@@ -1,0 +1,17 @@
+---
+permalink: /zh/updates.json
+eleventyExcludeFromCollections: true
+---
+{#- 给账号后台的定时任务用：发现道场名下的新文章，通知关注者。只列最近 100 篇有道场的文章，以及道场名称表 -#}
+{"dojos":{
+{%- for d in collections.dojos_zh -%}{{ d.fileSlug | dump | safe }}:{{ d.data.title | dump | safe }}{% if not loop.last %},{% endif %}{%- endfor -%}
+},"posts":[
+{%- set ns = { n: 0 } -%}
+{%- for p in collections.posts_zh -%}
+{%- set pd = p.data.dojo | dojo(collections.dojos_zh) -%}
+{%- if pd and ns.n < 100 -%}{%- if ns.n > 0 %},{% endif -%}
+{"u":"{{ p.url }}","t":{{ p.data.title | dump | safe }},"s":{{ p.data.dojo | dump | safe }},"d":"{{ p.date.toISOString() }}"}
+{%- set ns = { n: ns.n + 1 } -%}
+{%- endif -%}
+{%- endfor -%}
+]}

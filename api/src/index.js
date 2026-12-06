@@ -6,12 +6,14 @@
 // - 密码只存 PBKDF2 哈希；登录令牌和恢复码只存 SHA-256 哈希
 // - 注册时间只记到日期
 // - 用户可以随时自行注销，账号数据立即删除
+// - 谷歌/微软登录只申请 openid：不拿邮箱、姓名，对方给的编号也只存哈希（见 oauth.js）
 
 import { submit, mySubmissions, withdraw, withdrawAnon, publishDue, purgeDue, stats } from "./submit.js";
 import { getDojo, saveDojo, setMember, postMessage, messageAction, purgeOldMessages } from "./dojo.js";
 import { hit, getStats, purgeOldHits } from "./stats.js";
 import { recommend, myRecommends, recommendAction } from "./recommend.js";
 import { saveDaoxing, myDaoxing, daoxingAction } from "./daoxing.js";
+import { configuredProviders, oauthStart, oauthCallback, oauthRegister, oauthUnlink, linkedProviders } from "./oauth.js";
 import { createXingzuo, editXingzuo, requestXingzuo, respondXingzuo, leaveXingzuo, unlinkXingzuo, removeXingzuo, myXingzuo } from "./xingzuo.js";
 
 const COOKIE = "gd_s";
@@ -48,6 +50,8 @@ async function route(request, env) {
   if (method === "GET" && path === "/api/recommend/mine") return myRecommends(request, env);
   if (method === "GET" && path === "/api/daoxing/mine") return myDaoxing(request, env);
   if (method === "GET" && path === "/api/xingzuo/mine") return myXingzuo(request, env);
+  const oa = path.match(/^\/api\/auth\/([a-z]+)\/(start|callback)$/);
+  if (method === "GET" && oa) return oa[2] === "start" ? oauthStart(request, url, env, oa[1]) : oauthCallback(request, url, env, oa[1]);
   if (method !== "POST") throw new HttpError(404, "没有这个接口");
 
   checkOrigin(request, env);
@@ -65,6 +69,11 @@ async function route(request, env) {
     case "/api/recover":
       await limit(request, env, "recover");
       return recover(body, env);
+    case "/api/oauth/register":
+      await limit(request, env, "register");
+      return oauthRegister(request, body, env);
+    case "/api/oauth/unlink":
+      return oauthUnlink(request, body, env);
     case "/api/logout":
       return logout(request, env);
     case "/api/password":
@@ -126,7 +135,7 @@ async function route(request, env) {
 // ---------------- 接口 ----------------
 async function me(request, env) {
   const user = await currentUser(request, env);
-  return json({ user: user ? await publicUser(user, env) : null });
+  return json({ user: user ? await publicUser(user, env) : null, providers: configuredProviders(env) });
 }
 
 async function register(body, env) {
@@ -191,8 +200,16 @@ async function logout(request, env) {
 
 async function changePassword(request, body, env) {
   const user = await requireUser(request, env);
-  if (!(await verifyPassword(String(body.oldPassword || ""), user.pw_hash))) throw new HttpError(401, "原密码不对");
   const password = checkPassword(body.newPassword);
+  if (!user.pw_hash) {
+    // 用谷歌/微软注册的账号第一次设置密码：同时发一个恢复码，以后可以不靠第三方账号登录和找回
+    const recoveryCode = newRecoveryCode();
+    await env.DB.prepare("UPDATE users SET pw_hash = ?, recovery_hash = ? WHERE id = ?")
+      .bind(await hashPassword(password), await sha256(normRecovery(recoveryCode)), user.id)
+      .run();
+    return json({ ok: true, recoveryCode, user: await publicUser({ ...user, pw_hash: "set" }, env) });
+  }
+  if (!(await verifyPassword(String(body.oldPassword || ""), user.pw_hash))) throw new HttpError(401, "原密码不对");
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET pw_hash = ? WHERE id = ?").bind(await hashPassword(password), user.id),
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id), // 其他设备下线
@@ -210,9 +227,14 @@ async function updateProfile(request, body, env) {
 
 async function deleteAccount(request, body, env) {
   const user = await requireUser(request, env);
-  if (!(await verifyPassword(String(body.password || ""), user.pw_hash))) throw new HttpError(401, "密码不对");
+  if (user.pw_hash) {
+    if (!(await verifyPassword(String(body.password || ""), user.pw_hash))) throw new HttpError(401, "密码不对");
+  } else if (String(body.confirm || "").trim().toLowerCase() !== user.username) {
+    throw new HttpError(401, "请输入你的用户名确认");
+  }
   await env.DB.batch([
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("DELETE FROM oauth_links WHERE user_id = ?").bind(user.id),
     env.DB.prepare("DELETE FROM dojo_admins WHERE user_id = ?").bind(user.id),
     env.DB.prepare("UPDATE submissions SET user_id = NULL WHERE user_id = ?").bind(user.id), // 已发表文章保留
     env.DB.prepare("UPDATE recommends SET user_id = NULL WHERE user_id = ?").bind(user.id), // 推荐条目保留
@@ -223,7 +245,7 @@ async function deleteAccount(request, body, env) {
 }
 
 // ---------------- 会话 ----------------
-async function createSession(userId, env) {
+export async function createSession(userId, env) {
   const token = randomId(32);
   const expires = Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400;
   await env.DB.batch([
@@ -247,7 +269,7 @@ function readCookie(request) {
   return m ? m[1] : null;
 }
 
-async function currentUser(request, env) {
+export async function currentUser(request, env) {
   const token = readCookie(request);
   if (!token) return null;
   return env.DB.prepare(
@@ -263,7 +285,7 @@ export async function requireUser(request, env) {
   return user;
 }
 
-async function publicUser(u, env) {
+export async function publicUser(u, env) {
   const { results } = await env.DB.prepare("SELECT dojo_slug, role FROM dojo_admins WHERE user_id = ? ORDER BY dojo_slug")
     .bind(u.id)
     .all();
@@ -274,11 +296,13 @@ async function publicUser(u, env) {
     dojos: results.filter((r) => r.role !== "member").map((r) => r.dojo_slug), // 管理的道场
     memberOf: results.map((r) => r.dojo_slug), // 可以投稿的道场（管理员 + 成员）
     since: u.created_at,
+    hasPassword: !!u.pw_hash, // 用谷歌/微软注册、还没设密码的账号为 false
+    logins: await linkedProviders(u.id, env), // 已绑定的第三方登录
   };
 }
 
 // ---------------- 校验 ----------------
-function checkUsername(v) {
+export function checkUsername(v) {
   const s = String(v || "").trim().toLowerCase();
   if (!/^[a-z0-9_]{3,24}$/.test(s)) throw new HttpError(400, "用户名只能用 3–24 位英文小写字母、数字或下划线");
   return s;
@@ -288,7 +312,7 @@ function checkPassword(v) {
   if (s.length < 8 || s.length > 200) throw new HttpError(400, "密码至少 8 位");
   return s;
 }
-function checkDisplayName(v) {
+export function checkDisplayName(v) {
   const s = String(v || "").replace(/\s+/g, " ").trim();
   if (s.length < 1 || s.length > 30) throw new HttpError(400, "显示名需要 1–30 个字");
   if (/[<>]/.test(s)) throw new HttpError(400, "显示名不能包含 < 或 >");
@@ -316,7 +340,7 @@ async function readJson(request, max = 10000) {
   }
 }
 
-async function limit(request, env, action) {
+export async function limit(request, env, action) {
   if (!env.AUTH_LIMIT) return;
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const { success } = await env.AUTH_LIMIT.limit({ key: `${action}:${ip}` });
@@ -345,7 +369,7 @@ export async function sha256(s) {
   return b64(await crypto.subtle.digest("SHA-256", enc.encode(String(s))));
 }
 
-function safeEqual(a, b) {
+export function safeEqual(a, b) {
   a = String(a);
   b = String(b);
   let diff = a.length ^ b.length;
@@ -382,6 +406,7 @@ export function json(data, status = 200, cookie) {
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
   };
-  if (cookie) headers["Set-Cookie"] = cookie;
-  return new Response(JSON.stringify(data), { status, headers });
+  const h = new Headers(headers);
+  for (const c of [].concat(cookie || [])) h.append("Set-Cookie", c);
+  return new Response(JSON.stringify(data), { status, headers: h });
 }

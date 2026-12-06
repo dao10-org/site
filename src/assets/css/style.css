@@ -158,6 +158,15 @@ code { background: #efeadf; border-radius: 4px; padding: 1px 5px; font-size: .9e
 .danger { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 10px; }
 .danger summary { cursor: pointer; color: var(--accent-2); font: 15px var(--sans); }
 .btn.danger-btn { background: var(--accent-2); border-color: var(--accent-2); }
+.oauth-box { margin: 18px 0 6px; }
+.oauth-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.oauth-btns .btn { margin: 0; background: var(--card); color: var(--ink); border-color: var(--line); }
+.oauth-btns .btn:hover { border-color: var(--accent); }
+.bad-note { color: var(--accent-2); }
+.or-line { margin: 18px 0 0; text-align: center; border-top: 1px solid var(--line); padding-top: 8px; }
+.login-list { list-style: none; padding: 0; font: 15px var(--sans); }
+.login-list li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.login-list li span { flex: 1; }
 button.btn:disabled { opacity: .5; cursor: not-allowed; }
 
 /* ---- 长文：副标题、目录 ---- */

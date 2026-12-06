@@ -16,6 +16,15 @@ permalink: /zh/account/
 
   {# ---------- 未登录 ---------- #}
   <section id="acc-guest" hidden>
+    <div id="acc-oauth" class="oauth-box" hidden>
+      <p class="oauth-btns">
+        <a class="btn oauth-btn" data-p="google" href="/api/auth/google/start" hidden>用谷歌账号登录</a>
+        <a class="btn oauth-btn" data-p="microsoft" href="/api/auth/microsoft/start" hidden>用微软账号登录</a>
+      </p>
+      <p class="meta">第一次用会请你选一个用户名，自动注册。我们只从谷歌/微软拿到一个<strong>匿名编号</strong>，用来认出“还是你”，<strong>不拿</strong>邮箱、姓名和头像。</p>
+      <p id="acc-inapp" class="meta bad-note" hidden>你现在是在微信、QQ 等 App 里打开的网页，谷歌和微软不允许在这里登录。请点右上角“…”，选“在浏览器中打开”，或用下面的用户名密码登录。</p>
+      <p class="meta or-line">或者用用户名和密码</p>
+    </div>
     <div class="tabs" role="tablist">
       <button type="button" class="tab" data-tab="login" aria-selected="true">登录</button>
       <button type="button" class="tab" data-tab="register" aria-selected="false">注册</button>
@@ -49,6 +58,21 @@ permalink: /zh/account/
     </form>
   </section>
 
+  {# ---------- 第一次用谷歌/微软登录：选用户名 ---------- #}
+  <section id="acc-oauth-new" hidden>
+    <h2>欢迎！还差一步</h2>
+    <p>你已经通过<span id="acc-oauth-pname">第三方</span>账号确认了身份。请选一个用户名和显示名，完成注册。</p>
+    <form class="acc-form" data-form="oauthRegister">
+      <label>用户名 <small>3–24 位英文字母、数字或下划线，不公开</small>
+        <input name="username" autocomplete="username" pattern="[a-zA-Z0-9_]{3,24}" required></label>
+      <label>显示名 <small>发表文章、评论时显示的署名，中英文都可以，以后可以改</small>
+        <input name="displayName" maxlength="30" required></label>
+      <p class="meta">以后点同一个按钮就能直接登录，不需要密码。也可以在账号页另外设置一个密码作为备用。</p>
+      <button class="btn" type="submit">完成注册</button>
+    </form>
+    <p><a href="/zh/account/">取消</a></p>
+  </section>
+
   {# ---------- 新恢复码（只显示一次） ---------- #}
   <section id="acc-code" class="notice" hidden>
     <h2>请保存你的恢复码</h2>
@@ -80,12 +104,19 @@ permalink: /zh/account/
       <button class="btn" type="submit">保存</button>
     </form>
 
-    <h2>修改密码</h2>
+    <div id="acc-logins-box" hidden>
+      <h2>谷歌 / 微软登录</h2>
+      <p class="meta">绑定后，可以直接点“用谷歌账号登录”进入这个账号。我们只保存一个匿名编号的哈希，不保存邮箱和姓名。</p>
+      <ul id="acc-logins" class="login-list"></ul>
+    </div>
+
+    <h2 id="acc-pw-title">修改密码</h2>
     <form class="acc-form" data-form="password">
-      <label>原密码 <input name="oldPassword" type="password" autocomplete="current-password" required></label>
+      <p class="meta" id="acc-pw-none" hidden>你是用谷歌/微软账号注册的，还没有密码。设置一个密码后，就能用用户名和密码登录，还会得到一个恢复码。这样即使哪天用不了谷歌/微软账号，也能进入本站账号。</p>
+      <label id="acc-pw-old">原密码 <input name="oldPassword" type="password" autocomplete="current-password" required></label>
       <label>新密码 <input name="newPassword" type="password" autocomplete="new-password" minlength="8" required></label>
-      <p class="meta">修改后，其他设备上的登录会全部退出。</p>
-      <button class="btn" type="submit">修改密码</button>
+      <p class="meta" id="acc-pw-note">修改后，其他设备上的登录会全部退出。</p>
+      <button class="btn" type="submit" id="acc-pw-btn">修改密码</button>
     </form>
 
     <p><button type="button" class="btn ghost" id="acc-logout">退出登录</button></p>
@@ -94,7 +125,8 @@ permalink: /zh/account/
       <summary>注销账号</summary>
       <p>账号、登录记录和道场管理权限会<strong>立即永久删除</strong>，无法恢复。已经公开发表的文章不受影响（文章署的是显示名，不和账号关联）。</p>
       <form class="acc-form" data-form="delete">
-        <label>输入密码确认 <input name="password" type="password" autocomplete="current-password" required></label>
+        <label id="acc-del-pw">输入密码确认 <input name="password" type="password" autocomplete="current-password" required></label>
+        <label id="acc-del-confirm" hidden>输入你的用户名确认 <input name="confirm" autocomplete="off" required disabled></label>
         <button class="btn danger-btn" type="submit">永久注销</button>
       </form>
     </details>

@@ -10,6 +10,17 @@
   let pendingUser = null;
   const namesEl = $("dojo-names");
   const dojoNames = namesEl ? JSON.parse(namesEl.textContent || "{}") : {}; // 保存好恢复码后再显示的用户
+  const PNAME = { google: "谷歌", microsoft: "微软" };
+  let providers = []; // 后台已开通的第三方登录
+  // 微信、QQ、微博等 App 内置浏览器：谷歌和微软都不允许在里面登录
+  const inApp = /MicroMessenger|QQ\/|MQQBrowser.*QQ|Weibo|DingTalk|Lark|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent);
+
+  // 显示/隐藏一个表单项；隐藏时禁用，免得必填校验挡住提交
+  function field(id, on) {
+    const el = $(id);
+    el.hidden = !on;
+    el.querySelectorAll("input").forEach((i) => (i.disabled = !on));
+  }
 
   async function api(path, body) {
     const init = body
@@ -30,7 +41,7 @@
   const announce = (u) => document.dispatchEvent(new CustomEvent("gd-user", { detail: u }));
 
   function show(id) {
-    ["acc-loading", "acc-guest", "acc-code", "acc-user"].forEach((x) => ($(x).hidden = x !== id));
+    ["acc-loading", "acc-guest", "acc-oauth-new", "acc-code", "acc-user"].forEach((x) => ($(x).hidden = x !== id));
   }
 
   function showUser(u) {
@@ -54,9 +65,70 @@
     });
     $("acc-dojos").hidden = !u.dojos.length;
     $("acc-site-stats").hidden = u.role !== "admin";
+    showLogins(u);
+    // 没有密码的账号（用谷歌/微软注册）：第一次设置密码不需要原密码；注销时输入用户名确认
+    const hasPw = u.hasPassword !== false;
+    $("acc-pw-title").textContent = hasPw ? "修改密码" : "设置密码（备用）";
+    $("acc-pw-btn").textContent = hasPw ? "修改密码" : "设置密码";
+    $("acc-pw-none").hidden = hasPw;
+    $("acc-pw-note").hidden = !hasPw;
+    field("acc-pw-old", hasPw);
+    field("acc-del-pw", hasPw);
+    field("acc-del-confirm", !hasPw);
     show("acc-user");
     loadSubs();
     announce(u);
+  }
+
+  // 已绑定的谷歌/微软登录
+  function showLogins(u) {
+    const logins = u.logins || [];
+    const list = $("acc-logins");
+    list.textContent = "";
+    const names = providers.concat(logins.filter((p) => providers.indexOf(p) < 0));
+    names.forEach((p) => {
+      const li = document.createElement("li");
+      const label = document.createElement("span");
+      const linked = logins.indexOf(p) >= 0;
+      label.textContent = (PNAME[p] || p) + "账号：" + (linked ? "已绑定" : "未绑定");
+      li.appendChild(label);
+      if (linked) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tool-btn small";
+        b.textContent = "解除绑定";
+        b.addEventListener("click", async () => {
+          if (b.dataset.sure !== "1") {
+            b.dataset.sure = "1";
+            b.textContent = "确定解除？再点一次";
+            return;
+          }
+          b.disabled = true;
+          try {
+            showUser((await api("oauth/unlink", { provider: p })).user);
+            say("已解除" + (PNAME[p] || p) + "账号绑定");
+          } catch (err) {
+            say(err.message, true);
+            b.disabled = false;
+          }
+        });
+        li.appendChild(b);
+      } else if (providers.indexOf(p) >= 0) {
+        const a = document.createElement("a");
+        a.className = "tool-btn small";
+        a.href = "/api/auth/" + p + "/start?mode=link";
+        a.textContent = "绑定";
+        li.appendChild(a);
+      }
+      list.appendChild(li);
+    });
+    $("acc-logins-box").hidden = !names.length;
+  }
+
+  function showProviders() {
+    document.querySelectorAll(".oauth-btn").forEach((a) => (a.hidden = providers.indexOf(a.dataset.p) < 0));
+    $("acc-oauth").hidden = !providers.length;
+    $("acc-inapp").hidden = !inApp;
   }
 
   // 我的投稿（署名文章）
@@ -151,9 +223,17 @@
       say("已保存");
     },
     async password(v, f) {
-      await api("password", v);
+      const d = await api("password", v);
       f.reset();
-      say("密码已修改，其他设备已退出登录");
+      if (d.recoveryCode) {
+        showCode(d.recoveryCode, d.user);
+        say("密码已设置。以后也可以用用户名和密码登录。");
+      } else say("密码已修改，其他设备已退出登录");
+    },
+    async oauthRegister(v) {
+      const d = await api("oauth/register", v);
+      showUser(d.user);
+      say("注册完成，已登录");
     },
     async delete(v) {
       await api("delete-account", v);
@@ -196,8 +276,32 @@
     announce(null);
   });
 
+  // 从谷歌/微软跳回来时，地址里带着结果
+  const params = new URLSearchParams(location.search);
+  const oauth = params.get("oauth");
+  const pn = PNAME[params.get("p")] || "第三方";
+  const OAUTH_MSG = {
+    ok: ["已登录"],
+    linked: ["已绑定" + pn + "账号，以后可以直接用它登录"],
+    taken: ["这个" + pn + "账号已经绑定了另一个本站账号。请先用它登录那个账号解除绑定", true],
+    already: ["你已经绑定过一个" + pn + "账号。要换一个，请先解除原来的绑定", true],
+    cancel: ["已取消登录", true],
+    expired: ["登录超时或已失效，请再试一次", true],
+    error: ["登录没有成功，请稍后再试，或用用户名和密码登录", true],
+  };
+  if (oauth) history.replaceState(null, "", location.pathname);
+
   api("me")
-    .then((d) => (d.user ? showUser(d.user) : show("acc-guest")))
+    .then((d) => {
+      providers = d.providers || [];
+      showProviders();
+      if (d.user) showUser(d.user);
+      else if (oauth === "new") {
+        $("acc-oauth-pname").textContent = pn;
+        show("acc-oauth-new");
+      } else show("acc-guest");
+      if (OAUTH_MSG[oauth]) say(OAUTH_MSG[oauth][0], OAUTH_MSG[oauth][1]);
+    })
     .catch(() => {
       $("acc-loading").hidden = true;
       $("acc-offline").hidden = false;

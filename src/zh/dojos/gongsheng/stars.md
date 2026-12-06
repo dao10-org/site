@@ -26,4 +26,4 @@ order: 4
 1. 和两三位朋友一起，读一读《[三到七人：共生之道怎样建立一个道星](/zh/library/how-a-dojo-is-built/)》和《[道星是容器，不是围墙](/zh/library/open-dojos/)》（文末附有道星基本约定）。
 2. 定一个节律，例如每天一句《[日常十二句](/zh/library/twelve-daily-lines/)》、每周一次小聚（见《[五个节律](/zh/library/five-rhythms/)》），也可以从本道场的[每日修习](/zh/dojos/gongsheng/practice/)开始。
 3. 愿意的话，[登记道星](/zh/dojos/gongsheng/daoxing/new/)，得到一个编号。
-4. 和常常往来的道星一起，[发起或加入一个星座](/zh/dojos/gongsheng/xingzuo/manage/)，互相连线。
+4. 和常常往来的道星一起，[发起或加入一个星座](/zh/dojos/gongsheng/xingzuo/manage/)，互相连线。星座一起办活动、找场地、用钱的时候，请先读《[星座不建庙](/zh/library/constellation-without-temples/)》。

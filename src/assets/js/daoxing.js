@@ -67,6 +67,22 @@
   // ---------------- 列表页：登记人和平台管理员的操作 ----------------
   if (document.querySelector(".daoxing") && onMain) {
     refresh(); // 没登录：什么都不显示
+    sizes();
+  }
+
+  // 人数（公开，只有人数）：不足三人显示“筹备中”
+  function sizes() {
+    api("daoxing/status")
+      .then((d) => {
+        for (const [code, s] of Object.entries(d.stars || {})) {
+          const b = document.querySelector('.dx[data-code="' + code + '"] .dx-size');
+          if (!b) continue;
+          b.textContent = s.forming ? "筹备中 · " + s.members + " 人" : s.members + " 人";
+          b.classList.toggle("muted", !!s.forming);
+          b.hidden = false;
+        }
+      })
+      .catch(() => {});
   }
 
   function twice(btn, label, run) {
@@ -262,7 +278,6 @@
     form.country.value = s.country || "";
     form.city.value = s.city || "";
     form.querySelectorAll('input[name="languages"]').forEach((x) => (x.checked = s.languages.includes(x.value)));
-    form.querySelectorAll('input[name="dojos"]').forEach((x) => (x.checked = (s.dojos || []).includes(x.value)));
     form.intro.value = s.intro;
     form.open.checked = s.open !== false;
     box$.textContent = "";
@@ -302,7 +317,7 @@
         country: form.country.value,
         city: form.city.value,
         languages,
-        dojos: [...form.querySelectorAll('input[name="dojos"]:checked')].map((x) => x.value),
+        xingzuo: (!editCode && form.xingzuo && form.xingzuo.value) || undefined,
         intro: form.intro.value,
         contacts,
         open: form.open.checked,
@@ -319,6 +334,10 @@
         box("ok", editCode ? "已保存修改" : "已登记，编号 " + d.code, [
           p("网站正在更新，大约 1–2 分钟后可以看到："),
           a(d.url, "查看这个道星"),
+          ...(d.xingzuo
+            ? [p(d.xingzuo.error ? "申请加入星座 " + d.xingzuo.code + " 没有成功：" + d.xingzuo.error : "已申请加入星座 " + d.xingzuo.code + "，等星座里的道星同意。")]
+            : []),
+          p("成员不足三人时，道星显示为“筹备中”。请邀请成员在平台上申请加入你们的道星。"),
           p("以后可以在“道星”页面修改或撤回（登录后，卡片下方会出现按钮）。"),
         ]);
       }
@@ -339,6 +358,7 @@
         if (!s) return say("没有找到道星 " + editCode + "。如果刚刚登记，请等 1–2 分钟网站更新后再来。", true);
         fill(s);
         document.querySelector("h1").textContent = "修改道星 " + editCode;
+        if ($("dx-cz")) $("dx-cz").hidden = true; // 星座在星座页面管理
         form.querySelector('button[type="submit"]').textContent = "保存修改";
       } else {
         addContact("邮箱", "");

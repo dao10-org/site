@@ -1,6 +1,9 @@
 // 道星登记：三到七人的自治小团体，自愿在平台上公开自己，方便别人找到、加入、联系
 //
-// - 道星不是道场，不隶属于任何道场；可以写上“参考哪些道场的道义”，只是参考，没有师承
+// - 道星是共生之道道场的道星（其他道场用不用“道星”这种形式，由它们自己决定）。
+//   道场只输出道义、文字、技术和方法，不管理道星的财务、人员和财物
+// - 登记时可以顺便申请加入一个星座（可选）；星座里任何一个道星同意后才加入
+// - 成员不足三人（登记人 + 在平台上加入的成员）时，道星处于“筹备中”；满三人才算成星
 // - 道星之间没有上下级。几个道星可以连成“星座”（见 xingzuo.js），线是双方确认的，谁都不管谁
 // - 登记要登录（以防垃圾信息），但页面上不显示登记人；AI 按两条底线审核文字
 // - 平台按登记顺序给编号 S-0001、S-0002……，撤回后编号不再重复使用
@@ -9,7 +12,7 @@
 import { HttpError, json, requireUser, today } from "./index.js";
 import { moderate, countStat } from "./submit.js";
 import { gh, githubCommit } from "./dojo.js";
-import { dropStar } from "./xingzuo.js";
+import { dropStar, checkXingzuo, joinOnRegister } from "./xingzuo.js";
 import { starCommunity, dropStarMembers } from "./community.js";
 
 const DIR = "src/_daoxing";
@@ -17,6 +20,7 @@ const DAILY_NEW = 3; // 每个账号每天最多登记几个
 const DAILY_EDITS = 5; // 每个道星每天最多修改几次
 const MAX_ACTIVE = 10; // 每个账号最多同时登记几个
 const FORMS = ["online", "offline", "both"]; // 线上 / 线下 / 线上兼线下
+export const MIN_MEMBERS = 3; // 不足三人：筹备中
 
 export const codeOf = (seq) => `S-${String(seq).padStart(4, "0")}`;
 const seqOf = (code) => {
@@ -50,12 +54,13 @@ export async function saveDaoxing(request, body, env) {
   }
 
   const d = check(body);
+  // 登记时顺便申请加入的星座（可选，只在新登记时）；先检查，免得编号白占
+  const cz = !row && body.xingzuo ? await checkXingzuo(env, body.xingzuo) : null;
 
   // AI 审核（只看文字）
   const all = [
     `形式：${{ online: "线上", offline: "线下", both: "线上兼线下" }[d.form]}　国家/地区：${d.country || "不限"}　城市：${d.city || "—"}`,
     `语言：${d.languages.join("、")}`,
-    d.dojos.length && `参考的道场：${d.dojos.join("、")}`,
     `介绍：${d.intro}`,
     `联系方式：\n${d.contacts.map((c) => `${c.label}：${c.value}`).join("\n")}`,
   ]
@@ -86,7 +91,27 @@ export async function saveDaoxing(request, body, env) {
     await env.DB.prepare("UPDATE daoxing SET status = 'failed' WHERE seq = ?").bind(ins.seq).run();
     throw e;
   }
-  return json({ status: "listed", code, url: `/zh/dojos/gongsheng/daoxing/#${code}` });
+  let xingzuo = null;
+  if (cz) {
+    try {
+      xingzuo = await joinOnRegister(env, cz, ins.seq);
+    } catch (e) {
+      xingzuo = { code: cz, error: e.message };
+    }
+  }
+  return json({ status: "listed", code, url: `/zh/dojos/gongsheng/daoxing/#${code}`, xingzuo });
+}
+
+// ---------------- 各道星的人数（公开，只有人数，不含名单） ----------------
+// 人数 = 登记人 + 在平台上加入的成员；不足三人显示“筹备中”
+export async function daoxingStatus(env) {
+  const { results } = await env.DB.prepare(
+    `SELECT d.seq, (CASE WHEN d.user_id IS NULL THEN 0 ELSE 1 END) + (SELECT COUNT(*) FROM star_members m WHERE m.seq = d.seq) AS n
+     FROM daoxing d WHERE d.status = 'listed'`
+  ).all();
+  const stars = {};
+  for (const r of results) stars[codeOf(r.seq)] = { members: r.n, forming: r.n < MIN_MEMBERS };
+  return json({ min: MIN_MEMBERS, stars });
 }
 
 // ---------------- 我能管理的道星 ----------------
@@ -135,8 +160,6 @@ function check(b) {
   if (form !== "online" && !country) throw new HttpError(400, "有线下聚会的道星，请填写所在的国家或地区");
   const languages = list(b.languages, "语言", 20, 6);
   if (!languages.length) throw new HttpError(400, "请至少选择一种常用语言");
-  const dojos = [...new Set((Array.isArray(b.dojos) ? b.dojos : []).map(String))];
-  if (dojos.length > 6 || dojos.some((s) => !/^[a-z0-9-]{2,40}$/.test(s))) throw new HttpError(400, "参考的道场不对");
   const contacts = (Array.isArray(b.contacts) ? b.contacts : [])
     .map((c) => ({ label: text(c && c.label, "联系方式名称", 0, 20), value: text(c && c.value, "联系方式", 0, 200) }))
     .filter((c) => c.value);
@@ -149,7 +172,6 @@ function check(b) {
     country,
     city: text(b.city, "城市", 0, 30),
     languages,
-    dojos,
     open: b.open !== false, // 是否欢迎新人（满七人时可以关掉）
     intro: text(b.intro, "介绍", 10, 500),
     contacts,

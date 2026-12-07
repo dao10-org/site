@@ -8,14 +8,15 @@ description: 自愿登记一个道星（三到七人的自治小团体），平�
 eleventyExcludeFromCollections: true
 ---
 <div class="submit prose">
-  <p class="lead">道星是三到七人的自治小团体，可以在线上，也可以在线下。登记以后，平台按顺序给一个编号（例如 S-0001），想加入的人、想合作的道星就能找到你们。</p>
+  <p class="lead">道星是共生之道三到七人的自治小团体，可以在线上，也可以在线下。登记以后，平台按顺序给一个编号（例如 S-0001），想加入的人、想合作的道星就能找到你们。</p>
 
   <details class="howto">
     <summary>登记须知（请先阅读）</summary>
     <ol>
       <li><strong>完全自愿</strong>：不登记的道星，一样是自由的道星。平台不审批、不管理成员、不过问钱，也不为任何道星担保。</li>
-      <li><strong>不隶属任何道场</strong>：可以写上你们参考哪个道场的道义，但这只是参考，不代表归那个道场管，也不代表那个道场认可你们。</li>
-      <li><strong>星座</strong>：登记以后，可以发起<a href="/zh/dojos/gongsheng/xingzuo/">星座</a>，或者申请加入别人的星座，和其他道星连线。星座没有中心，没有上下级。</li>
+      <li><strong>共生之道的道星</strong>：在这里登记的，都是共生之道道场的道星。道场只提供道义、文字、技术和方法，不管理道星的钱、成员和财物。</li>
+      <li><strong>三人成星</strong>：三位同道的道友，才是一个道星最基本的样子。成员（登记人加上在平台上加入的成员）不足三人时，道星显示为“筹备中”。</li>
+      <li><strong>星座</strong>：登记时可以选择申请加入一个<a href="/zh/dojos/gongsheng/xingzuo/">星座</a>，也可以不选，以后再发起或加入。加入星座要星座里的道星同意。星座没有中心，没有上下级。</li>
       <li><strong>公开的联系方式</strong>：至少留一种，会公开显示在网页上。请只填你们愿意公开、并且属于你们自己的联系方式，不要写成员的真实姓名、住址或个人手机号。</li>
       <li><strong>审核</strong>：AI 按人权与共生的底线审核你填写的文字，通过即登记。页面上不显示是哪个账号登记的。</li>
       <li><strong>修改和撤回</strong>：登录后，在“道星”页面你们的卡片下方可以修改或撤回。撤回后编号不再使用。冒用他人名义、留别人联系方式的，平台会移除。</li>
@@ -44,10 +45,10 @@ eleventyExcludeFromCollections: true
       {% for l in daoxingOptions.languages %}<label class="check"><input type="checkbox" name="languages" value="{{ l }}"{% if l == "English" %} checked{% endif %}> {{ l }}</label>{% endfor %}
     </fieldset>
 
-    <fieldset class="radios">
-      <legend>参考哪个道场的道义（可选，可多选）</legend>
-      {% for d in collections.dojos_zh %}<label class="check"><input type="checkbox" name="dojos" value="{{ d.fileSlug }}"> {{ d.data.title }}{% if d.data.code %} <small class="meta">{{ d.data.code }}</small>{% endif %}</label>{% endfor %}
-    </fieldset>
+    {% if xingzuo.length %}
+    <label id="dx-cz">申请加入星座 <small>可选，可以留空。星座里的道星同意后才加入</small>
+      <select name="xingzuo"><option value="">暂不加入</option>{% for c in xingzuo %}<option value="{{ c.code }}">{{ c.code }} {{ c.name }}</option>{% endfor %}</select></label>
+    {% endif %}
 
     <label>介绍 <small>10–500 字：你们是谁、怎样聚、多久聚一次、欢迎什么样的人</small>
       <textarea name="intro" rows="5" maxlength="500" required></textarea></label>

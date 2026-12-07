@@ -12,7 +12,7 @@ import { submit, mySubmissions, withdraw, withdrawAnon, publishDue, purgeDue, st
 import { getDojo, saveDojo, setMember, postMessage, messageAction, purgeOldMessages } from "./dojo.js";
 import { hit, getStats, purgeOldHits } from "./stats.js";
 import { recommend, myRecommends, recommendAction } from "./recommend.js";
-import { saveDaoxing, myDaoxing, daoxingAction } from "./daoxing.js";
+import { saveDaoxing, myDaoxing, daoxingAction, daoxingStatus } from "./daoxing.js";
 import { configuredProviders, oauthStart, oauthCallback, oauthRegister, oauthUnlink, linkedProviders } from "./oauth.js";
 import { relations, follow, followMany, joinRequest, joinCancel, leave, joinRespond, starRemoveMember, postNotice, deleteNotice, publicNotices, notifications, notificationsSeen, atomFeed, communityCron } from "./community.js";
 import { pushKey, pushSubscribe, pushUnsubscribe, pushTest } from "./push.js";
@@ -51,6 +51,7 @@ async function route(request, env, ctx) {
   if (method === "GET" && path === "/api/stats") return getStats(request, url, env);
   if (method === "GET" && path === "/api/recommend/mine") return myRecommends(request, env);
   if (method === "GET" && path === "/api/daoxing/mine") return myDaoxing(request, env);
+  if (method === "GET" && path === "/api/daoxing/status") return daoxingStatus(env);
   if (method === "GET" && path === "/api/xingzuo/mine") return myXingzuo(request, env);
   if (method === "GET" && path === "/api/notifications") return notifications(request, env);
   if (method === "GET" && path === "/api/notices") return publicNotices(url, env);

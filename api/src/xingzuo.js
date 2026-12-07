@@ -167,6 +167,22 @@ export async function editXingzuo(request, body, env) {
   return json({ status: "saved" });
 }
 
+// ---------------- 道星登记时顺便申请加入（daoxing.js 调用） ----------------
+// 先检查星座在不在（登记之前），登记成功后再发出申请；仍要星座里的道星同意
+export async function checkXingzuo(env, code) {
+  return czCode((await getCz(env, code)).seq);
+}
+export async function joinOnRegister(env, code, star) {
+  const cz = await getCz(env, code);
+  const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM xingzuo_requests WHERE cz = ?").bind(cz.seq).first();
+  if (n >= MAX_PENDING) throw new HttpError(429, "这个星座待确认的请求太多了，请以后在星座页面再申请");
+  const id = randomId(12);
+  await env.DB.prepare("INSERT INTO xingzuo_requests (id, cz, kind, from_star, to_star, created_at) VALUES (?, ?, 'join', ?, NULL, ?)")
+    .bind(id, cz.seq, star, today())
+    .run();
+  return { code: czCode(cz.seq), status: "pending" };
+}
+
 // ---------------- 请求：申请加入 / 邀请加入 / 连线 ----------------
 export async function requestXingzuo(request, body, env) {
   const user = await requireUser(request, env);

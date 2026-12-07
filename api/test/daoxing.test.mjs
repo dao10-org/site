@@ -54,7 +54,7 @@ async function setup() {
 
 const STAR = {
   name: "敖德萨一星", form: "both", country: "乌克兰", city: "敖德萨", languages: ["English", "中文"],
-  dojos: ["gongsheng"], intro: "每周日晚上线上小聚，每月一次在公园散步。",
+  intro: "每周日晚上线上小聚，每月一次在公园散步。",
   contacts: [{ label: "邮箱", value: "star@example.org" }, { label: "Telegram", value: "" }], agree: true,
 };
 const entry = (code) => JSON.parse(Buffer.from(repo.get(`src/_daoxing/${code}.json`)).toString());
@@ -85,7 +85,7 @@ test("校验：线下要写国家、至少一种语言和联系方式、须知�
   assert.equal((await a("/api/daoxing", { ...STAR, contacts: [] })).status, 400);
   assert.equal((await a("/api/daoxing", { ...STAR, form: "temple" })).status, 400);
   assert.equal((await a("/api/daoxing", { ...STAR, agree: false })).status, 400);
-  assert.equal((await a("/api/daoxing", { ...STAR, dojos: ["../x"] })).status, 400);
+  assert.equal((await a("/api/daoxing", { ...STAR, xingzuo: "C-0099" })).status, 404, "星座不存在：不登记");
   assert.equal((await a("/api/daoxing", { ...STAR, contacts: [{ label: "网站", value: "javascript:alert(1)" }] })).status, 400);
   assert.equal(commits, 0);
 });
@@ -158,4 +158,41 @@ test("注销账号后，道星保留，登记人一栏清空", async () => {
   await a("/api/delete-account", { password: "password1" });
   assert.ok(repo.has("src/_daoxing/S-0001.json"));
   assert.equal(env.DB.raw.prepare("SELECT user_id FROM daoxing").get().user_id, null);
+});
+
+test("不再记录“参考哪个道场”：道星都是共生之道的道星", async () => {
+  const { a } = await setup();
+  await a("/api/daoxing", { ...STAR, dojos: ["gongsheng", "other"] });
+  assert.equal(entry("S-0001").dojos, undefined);
+});
+
+test("登记时可以顺便申请加入一个星座，要星座里的道星同意", async () => {
+  const { env, a, b } = await setup();
+  await a("/api/daoxing", STAR);
+  const c = await a("/api/xingzuo/create", { star: "S-0001", name: "敖德萨星座", intro: "敖德萨的几个道星常常往来。", agree: true });
+  assert.equal(c.status, 200, JSON.stringify(c.data));
+  const r = await b("/api/daoxing", { ...STAR, name: "第二星", xingzuo: "C-0001" });
+  assert.equal(r.data.code, "S-0002");
+  assert.deepEqual(r.data.xingzuo, { code: "C-0001", status: "pending" });
+  const req = env.DB.raw.prepare("SELECT kind, from_star, to_star FROM xingzuo_requests").all();
+  assert.deepEqual(req.map((x) => ({ ...x })), [{ kind: "join", from_star: 2, to_star: null }]);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM xingzuo_members WHERE star = 2").get().n, 0, "还没加入");
+  // 修改时不处理星座
+  await b("/api/daoxing", { ...STAR, code: "S-0002", name: "第二星", xingzuo: "C-0001" });
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM xingzuo_requests").get().n, 1);
+});
+
+test("人数：登记人 + 平台上的成员；不足三人是“筹备中”", async () => {
+  const { env, a, b, boss } = await setup();
+  await a("/api/daoxing", STAR);
+  let s = (await client(env)("/api/daoxing/status")).data;
+  assert.equal(s.min, 3);
+  assert.deepEqual(s.stars["S-0001"], { members: 1, forming: true });
+  for (const [who, name] of [[b, "bob"], [boss, "boss"]]) {
+    await who("/api/join", { kind: "star", target: "S-0001" });
+    await a("/api/join/respond", { kind: "star", target: "S-0001", username: name, accept: true });
+  }
+  s = (await client(env)("/api/daoxing/status")).data;
+  assert.deepEqual(s.stars["S-0001"], { members: 3, forming: false });
+  assert.ok(!JSON.stringify(s).includes("bob"), "不公开名单");
 });

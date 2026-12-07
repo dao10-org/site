@@ -107,7 +107,8 @@ export default function (eleventyConfig) {
     return `<svg class="star-map" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}"><g class="sm-lines">${lines}</g><g class="sm-dots">${dots}</g></svg>`;
   });
   // 参考某个道场道义的道星
-  eleventyConfig.addFilter("starsOf", (stars, slug) => (stars || []).filter((s) => (s.dojos || []).includes(slug)));
+  // 道星都是共生之道的道星（其他道场用不用道星这种形式，由它们自己决定）
+  eleventyConfig.addFilter("starsOf", (stars, slug) => (slug === "gongsheng" ? stars || [] : []));
   // 某道场的一级分页（菜单第一层）。front matter 写 parent: <上级页面文件名> 的是下级页面，不在这里
   eleventyConfig.addFilter("pagesOf", (pages, slug) =>
     (pages || []).filter((p) => p.data.dojoSlug === slug && p.data.inNav !== false && !p.data.parent)

@@ -155,6 +155,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
 
   eleventyConfig.addFilter("head", (arr, n) => (arr || []).slice(0, n));
+  // 标签：统计所有文章用到的标签和篇数，多的在前
+  eleventyConfig.addFilter("topicCounts", (posts) => {
+    const m = new Map();
+    for (const p of posts || []) for (const t of p.data.topics || []) m.set(t, (m.get(t) || 0) + 1);
+    return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh")).map(([name, n]) => ({ name, n }));
+  });
   // 取出某个字段的所有不同取值（保持先后顺序），例如共道推荐里出现过的平台
   eleventyConfig.addFilter("uniqBy", (arr, key) => [...new Set((arr || []).map((x) => x[key]).filter(Boolean))]);
   eleventyConfig.addFilter("findBy", (arr, key, value) => (arr || []).find((x) => x[key] === value));

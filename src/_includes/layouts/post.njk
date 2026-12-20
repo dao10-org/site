@@ -10,6 +10,7 @@ layout: layouts/base.njk
   </p>
   <h1>{{ title }}</h1>
   {% if subtitle %}<p class="subtitle">——{{ subtitle }}</p>{% endif %}
+  {% if topics %}<p class="topics">{% for t in topics %}<a class="topic" href="/zh/library/?t={{ t | urlencode }}">{{ t }}</a>{% endfor %}</p>{% endif %}
   {% if link %}{% set x = link | ext(linkKind) %}
   <a class="ext-card" href="{{ x.url }}" target="_blank" rel="noopener nofollow">
     <small>{{ x.kind }} · 发布在 {{ x.platform }}</small>

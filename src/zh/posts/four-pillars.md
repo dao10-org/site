@@ -5,6 +5,7 @@ date: 2026-11-27T16:00:00Z
 dojo: gongsheng
 author: 共生之道
 description: 道家思想走进自由社会之后，在与科学、法治、身心医学的相遇中，逐渐形成一种新的框架：以自然规律为根基，以人权为底线，以灵肉平衡为日常落脚点，以透明治理为制度保障，以共生为方向。这是共生之道的一种设想。
+topics: [海外, 人权, 自然]
 ---
 <p><img src="/assets/img/four-pillars.svg" alt="四根支柱：自然规律、人权底线、灵肉平衡、透明治理，围绕中心“共生”" width="1200" height="720" style="width:100%;height:auto"></p>
 

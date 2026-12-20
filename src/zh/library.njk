@@ -4,5 +4,27 @@ title: 文库
 permalink: /zh/library/
 ---
 <h1>文库</h1>
-<p class="lead">平台上所有公开发表的文章，按时间排列。全部内容可自由转载与离线分发。</p>
+<p class="lead">平台上所有公开发表的文章，按时间排列。全部内容可自由转载与离线分发。点一个标签，只看这一类文章。</p>
+{% set tc = collections.posts_zh | topicCounts %}
+<nav class="topic-bar" aria-label="标签">
+  <a class="topic on" href="/zh/library/" data-t="">全部</a>{% for t in tc %}<a class="topic" href="/zh/library/?t={{ t.name | urlencode }}" data-t="{{ t.name }}">{{ t.name }} <small>{{ t.n }}</small></a>{% endfor %}
+</nav>
+<p class="meta" id="topic-note" hidden></p>
 {% set list = collections.posts_zh %}{% include "partials/post-list.njk" %}
+<script>
+(function () {
+  var t = new URLSearchParams(location.search).get("t");
+  if (!t) return;
+  var n = 0;
+  document.querySelectorAll(".post-list > li[data-topics]").forEach(function (li) {
+    var on = li.dataset.topics.split("|").indexOf(t) >= 0;
+    li.hidden = !on; if (on) n++;
+  });
+  document.querySelectorAll(".topic-bar .topic").forEach(function (a) {
+    a.classList.toggle("on", a.dataset.t === t);
+  });
+  var note = document.getElementById("topic-note");
+  note.textContent = "标签“" + t + "”：" + n + " 篇。";
+  note.hidden = false;
+})();
+</script>

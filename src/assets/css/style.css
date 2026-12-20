@@ -364,3 +364,13 @@ button.btn:disabled { opacity: .5; cursor: not-allowed; }
 .req-list { list-style: none; padding: 0; font: 15px var(--sans); }
 .req-list li { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .req-list .req-note { display: block; color: var(--muted); font-size: 13.5px; }
+
+/* 标签 */
+.topics { display: block; margin: 4px 0 2px; }
+.topic { display: inline-block; font-size: 12.5px; color: var(--accent); background: #f1f5ef; border: 1px solid #dce7d9; border-radius: 999px; padding: 0 9px; margin: 0 5px 5px 0; text-decoration: none; }
+.topic:hover { background: #e4f0e6; }
+.topic small { color: var(--muted); }
+.topic.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.topic.on small { color: #e8efe6; }
+.topic-bar { margin: 6px 0 14px; }
+.post .topics { margin-top: -4px; }

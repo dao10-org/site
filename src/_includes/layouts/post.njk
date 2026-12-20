@@ -28,6 +28,13 @@ layout: layouts/base.njk
   </nav>
   {% endif %}
   {{ ch.html | safe }}
+  {% set cites = collections.posts_zh | citedBy(page.url) %}
+  {% if cites.length %}
+  <aside class="cited-by">
+    <strong>提到本文的文章</strong>
+    <ul>{% for c in cites %}<li><a href="{{ c.u }}">{{ c.t }}</a></li>{% endfor %}</ul>
+  </aside>
+  {% endif %}
   {% include "partials/share.njk" %}
   <footer class="post-foot">
     {% set others = recommendedBy | others(dojo) %}

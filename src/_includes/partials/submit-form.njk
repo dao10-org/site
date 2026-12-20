@@ -1,6 +1,6 @@
 <div class="submit prose">
   <h1>投稿</h1>
-  <p class="lead">任何人都可以投稿：道场的管理员和成员可以投到自己的道场，其他人以个人名义投稿。只要不越过<strong>人权</strong>与<strong>共生</strong>的底线，经 AI 审核后即可发表。平台不评判观点。</p>
+  <p class="lead">任何人都可以投稿：道场的管理员和成员可以投到自己的道场，其他人以个人名义投稿。只要不越过<strong>人权</strong>与<strong>共生</strong>的底线，经 AI 审核后即可发表。平台不评判观点。欢迎署名投稿，也欢迎匿名投稿。</p>
 
   <details class="howto">
     <summary>投稿须知（请先阅读）</summary>
@@ -10,7 +10,8 @@
       <li><strong>版权</strong>：请只投你自己写的，或已获得作者授权的文章。如涉及侵犯版权等问题，相关方可联系 <a href="mailto:report@dao10.org">report@dao10.org</a>，经 AI 判定后，必要时下架或删除。</li>
       <li><strong>授权</strong>：版权归作者。发表时选择一种开放授权（默认 CC BY-SA 4.0），允许他人转载、镜像、离线分发。</li>
       <li><strong>署名发表</strong>：显示你的显示名，发表后立即出现在网站上（约 1–2 分钟）。可以在“<a href="/zh/account/">账号</a>”页的“我的投稿”里撤回。</li>
-      <li><strong>匿名发表</strong>：署名为“匿名作者”。平台不保存“谁发了哪篇”，文章在 24 小时内的随机时间发布，让发布时间对不上投稿时间。撤回只能凭投稿后显示的<strong>管理密钥</strong>。</li>
+      <li><strong>匿名发表</strong>：署名为“匿名作者”。平台不保存“谁发了哪篇”，文章在 24 小时内的随机时间发布，让发布时间对不上投稿时间。撤回只能凭投稿后显示的<strong>管理密钥</strong>。凭这个密钥，也可以在本页下方的“匿名作者页”看到文章被打开了多少次、哪些道场推荐了它、哪些文章提到了它。这些只有拿着密钥的你能看到。</li>
+      <li><strong>匿名与道义</strong>：匿名文章可以被阅读、引用和推荐。各道场形成道义另有自己的规则，例如共生之道规定提出道义要署名，匿名文章不进入它的道义提案流程。</li>
       <li><strong>额度</strong>：每个账号每天最多 5 篇。</li>
     </ol>
   </details>
@@ -53,9 +54,16 @@
 
   <div id="sub-result" hidden></div>
 
-  <details class="howto">
-    <summary>撤回匿名文章</summary>
+  <details class="howto" id="anon-author-box">
+    <summary>匿名作者页：查看或撤回自己的匿名文章</summary>
+    <p class="meta">输入投稿时得到的管理密钥，可以看到这篇文章被打开的次数、哪些道场推荐了它、哪些文章提到了它。平台仍然不知道你是谁；这些信息也只有拿着密钥的人能看到。</p>
+    <form id="anon-author" class="acc-form">
+      <label>管理密钥 <input name="key" autocomplete="off" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" required></label>
+      <button class="btn" type="submit">查看</button>
+    </form>
+    <div id="anon-author-result" class="anon-author" hidden></div>
     <form id="anon-withdraw" class="acc-form">
+      <p class="meta">撤回后文章会从网站上删除，不能恢复。</p>
       <label>管理密钥 <input name="key" autocomplete="off" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" required></label>
       <button class="btn ghost" type="submit">撤回</button>
     </form>

@@ -8,7 +8,7 @@
 // - 用户可以随时自行注销，账号数据立即删除
 // - 谷歌/微软登录只申请 openid：不拿邮箱、姓名，对方给的编号也只存哈希（见 oauth.js）
 
-import { submit, mySubmissions, withdraw, withdrawAnon, publishDue, purgeDue, stats } from "./submit.js";
+import { submit, mySubmissions, withdraw, withdrawAnon, anonAuthor, publishDue, purgeDue, stats } from "./submit.js";
 import { getDojo, saveDojo, setMember, postMessage, messageAction, purgeOldMessages } from "./dojo.js";
 import { hit, getStats, purgeOldHits } from "./stats.js";
 import { recommend, myRecommends, recommendAction } from "./recommend.js";
@@ -165,6 +165,9 @@ async function route(request, env, ctx) {
     case "/api/withdraw-anon":
       await limit(request, env, "withdraw");
       return withdrawAnon(body, env);
+    case "/api/anon-author":
+      await limit(request, env, "withdraw");
+      return anonAuthor(body, env);
     default:
       throw new HttpError(404, "没有这个接口");
   }

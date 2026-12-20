@@ -155,6 +155,28 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
 
   eleventyConfig.addFilter("head", (arr, n) => (arr || []).slice(0, n));
+  // 反向链接：哪些文章提到了某篇文章（扫描正文里的 /zh/library/<slug>/ 链接）
+  let citeCache = null, citeKey = null;
+  const citeMap = (posts) => {
+    if (citeKey === posts && citeCache) return citeCache;
+    const m = new Map();
+    for (const p of posts || []) {
+      let raw = "";
+      try { raw = readFileSync(p.inputPath, "utf8"); } catch {}
+      const seen = new Set();
+      for (const x of raw.matchAll(/\/zh\/library\/([A-Za-z0-9._~-]+)\//g)) {
+        const u = `/zh/library/${x[1]}/`;
+        if (u === p.url || seen.has(u)) continue;
+        seen.add(u);
+        if (!m.has(u)) m.set(u, []);
+        m.get(u).push({ t: p.data.title, u: p.url });
+      }
+    }
+    citeKey = posts; citeCache = m;
+    return m;
+  };
+  eleventyConfig.addFilter("citedBy", (posts, url) => citeMap(posts).get(url) || []);
+
   // 标签：统计所有文章用到的标签和篇数，多的在前
   eleventyConfig.addFilter("topicCounts", (posts) => {
     const m = new Map();

@@ -80,6 +80,14 @@ test("匿名投稿：不记录作者，定时发布，凭管理密钥撤回", as
   await new Promise((r) => setTimeout(r, 50));
   assert.equal(repo.size, 1);
   assert.equal(env.DB.raw.prepare("SELECT file FROM submissions").get().file, null, "发布后清除暂存内容");
+  // 作者页：凭密钥看打开次数
+  assert.equal((await c("/api/anon-author", { key: "wrong" })).status, 404);
+  env.DB.raw.prepare("INSERT INTO page_hits (day, path, dojo, n) VALUES (?, ?, '', 3)").run(new Date().toISOString().slice(0, 10), r.data.url);
+  const au = await c("/api/anon-author", { key: r.data.manageKey });
+  assert.equal(au.status, 200);
+  assert.equal(au.data.status, "published");
+  assert.deepEqual(au.data.hits, { d7: 3, d30: 3, all: 3 });
+  assert.equal(au.data.user, undefined);
   assert.equal((await c("/api/withdraw-anon", { key: "wrong" })).status, 404);
   assert.equal((await c("/api/withdraw-anon", { key: r.data.manageKey.toLowerCase() })).status, 200);
   assert.equal(repo.size, 0);

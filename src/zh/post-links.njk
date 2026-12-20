@@ -1,0 +1,13 @@
+---
+permalink: /zh/post-links.json
+eleventyExcludeFromCollections: true
+---
+{#- 每篇文章：哪些道场推荐了它、哪些文章提到了它（给匿名作者页用） -#}
+{
+{%- for p in collections.posts_zh -%}
+{%- set recs = p | validRecs -%}
+{%- set names = [] -%}
+{%- for r in recs -%}{%- set rd = r | dojo(collections.dojos_zh) -%}{%- set names = (names.push(rd.data.title if rd else r), names) -%}{%- endfor -%}
+{{ p.url | dump | safe }}:{"r":{{ names | dump | safe }},"c":{{ collections.posts_zh | citedBy(p.url) | dump | safe }}}{% if not loop.last %},{% endif %}
+{%- endfor -%}
+}

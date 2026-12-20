@@ -108,6 +108,20 @@ export async function withdrawAnon(body, env) {
   return json({ ok: true, title: row.title });
 }
 
+// 匿名作者页：凭管理密钥查看自己这篇文章的情况（平台仍然不知道作者是谁）
+// 只返回这一篇文章的标题、状态和打开次数；不返回任何读者信息
+export async function anonAuthor(body, env) {
+  const hash = await sha256(normKey(body.key));
+  const row = await env.DB.prepare("SELECT * FROM submissions WHERE manage_hash = ?").bind(hash).first();
+  if (!row || row.status === "withdrawn") throw new HttpError(404, "管理密钥不对，或文章已经撤回");
+  const path = row.url.endsWith("/") ? row.url : row.url + "/";
+  const day = (n) => new Date(Date.now() - (n - 1) * 86400000).toISOString().slice(0, 10);
+  const sum = async (since) =>
+    (await env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM page_hits WHERE path = ? AND day >= ?").bind(path, since).first()).n;
+  const [d7, d30, all] = await Promise.all([sum(day(7)), sum(day(30)), sum("0000")]);
+  return json({ title: row.title, url: row.url, status: row.status, publishAt: row.publish_at, hits: { d7, d30, all } });
+}
+
 async function removeSubmission(env, row) {
   const wasPublished = row.status === "published";
   if (wasPublished) await githubDelete(env, row.path, "作者撤回投稿");

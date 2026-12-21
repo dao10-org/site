@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="t d">
+  <title id="t">个人、道星、道义：三个环怎样相连</title>
+  <desc id="d">左边是道星之环：三到七位同道，每个人有自己的修行之环，围成一圈，彼此平等，在道星里分享、探讨、实践、反馈。右边是道义之环：个人的发现和感悟先写成草稿或释义，在道星里讨论，全体一致才成为道星道义；愿意的话再向上提出星座道义、道场道义或七律，经过慧星这套公开的炼制过程（人工智能归类、合并、润色，合格道星投票，全程记录），最后回到每个人、每个道星的生活里去检验。上方的箭头表示把困惑和体会带出来，下方的箭头表示把道义带回生活。底部说明：道星之间以连线相连成星座，交流经验，按项目一起做事。</desc>
+  <style>
+    text { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
+    .h { font-size: 34px; font-weight: 700; fill: #2c5e3c; }
+    .k { font-size: 25px; font-weight: 700; fill: #a8432f; }
+    .s { font-size: 23px; font-weight: 700; }
+    .m { font-size: 21px; }
+    .r { font-size: 18px; fill: #5e6b63; }
+    .n { font-size: 22px; font-weight: 700; fill: #faf8f2; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3b7a4f"/>
+    </marker>
+    <marker id="ar2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a8432f"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="820" fill="#faf8f2"/>
+  <rect x="16" y="16" width="1168" height="788" fill="none" stroke="#d9dfd9" stroke-width="2"/>
+  <text x="600.0" y="70" text-anchor="middle" class="h">个人、道星、道义：三个环怎样相连</text>
+  <circle cx="300" cy="410" r="175" fill="#f1f4ef" stroke="#3b7a4f" stroke-width="2" stroke-dasharray="10 9"/>
+  <circle cx="300.0" cy="235.0" r="34" fill="#faf8f2" stroke="#3b7a4f" stroke-width="2.5"/>
+  <path d="M317.0 205.6 A34 34 0 0 1 333.5 240.9" fill="none" stroke="#3b7a4f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <circle cx="300.0" cy="235.0" r="10" fill="#3b7a4f"/>
+  <circle cx="451.6" cy="322.5" r="34" fill="#faf8f2" stroke="#3b7a4f" stroke-width="2.5"/>
+  <path d="M468.6 293.1 A34 34 0 0 1 485.0 328.4" fill="none" stroke="#3b7a4f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <circle cx="451.6" cy="322.5" r="10" fill="#3b7a4f"/>
+  <circle cx="451.6" cy="497.5" r="34" fill="#faf8f2" stroke="#3b7a4f" stroke-width="2.5"/>
+  <path d="M468.6 468.1 A34 34 0 0 1 485.0 503.4" fill="none" stroke="#3b7a4f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <circle cx="451.6" cy="497.5" r="10" fill="#3b7a4f"/>
+  <circle cx="300.0" cy="585.0" r="34" fill="#faf8f2" stroke="#3b7a4f" stroke-width="2.5"/>
+  <path d="M317.0 555.6 A34 34 0 0 1 333.5 590.9" fill="none" stroke="#3b7a4f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <circle cx="300.0" cy="585.0" r="10" fill="#3b7a4f"/>
+  <circle cx="148.4" cy="497.5" r="34" fill="#faf8f2" stroke="#3b7a4f" stroke-width="2.5"/>
+  <path d="M165.4 468.1 A34 34 0 0 1 181.9 503.4" fill="none" stroke="#3b7a4f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <circle cx="148.4" cy="497.5" r="10" fill="#3b7a4f"/>
+  <circle cx="148.4" cy="322.5" r="34" fill="#faf8f2" stroke="#3b7a4f" stroke-width="2.5"/>
+  <path d="M165.4 293.1 A34 34 0 0 1 181.9 328.4" fill="none" stroke="#3b7a4f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <circle cx="148.4" cy="322.5" r="10" fill="#3b7a4f"/>
+  <text x="300" y="380" text-anchor="middle" class="s">道星之环</text>
+  <text x="300" y="412" text-anchor="middle" class="r">三到七位同道</text>
+  <text x="300" y="440" text-anchor="middle" class="m">分享 · 探讨</text>
+  <text x="300" y="468" text-anchor="middle" class="m">实践 · 反馈</text>
+  <text x="240" y="665" text-anchor="middle" class="r">每个小环，是一个人自己的修行之环</text>
+  <text x="240" y="691" text-anchor="middle" class="r">道星不替任何人修行</text>
+  <rect x="640" y="130" width="500" height="92" rx="12" fill="#ffffff" stroke="#3b7a4f" stroke-width="2.5"/>
+  <text x="890.0" y="168" text-anchor="middle" class="s">个人的发现和感悟</text>
+  <text x="890.0" y="200" text-anchor="middle" class="r">写成草稿、体会或释义</text>
+  <rect x="640" y="262" width="500" height="92" rx="12" fill="#ffffff" stroke="#3b7a4f" stroke-width="2.5"/>
+  <text x="890.0" y="300" text-anchor="middle" class="s">道星讨论，全体一致</text>
+  <text x="890.0" y="332" text-anchor="middle" class="r">成为道星道义，本道星就可以用</text>
+  <rect x="640" y="394" width="500" height="92" rx="12" fill="#ffffff" stroke="#3b7a4f" stroke-width="2.5"/>
+  <text x="890.0" y="432" text-anchor="middle" class="s">愿意的，向上提出</text>
+  <text x="890.0" y="464" text-anchor="middle" class="r">星座道义 · 道场道义 · 七律</text>
+  <rect x="640" y="526" width="500" height="92" rx="12" fill="#ffffff" stroke="#a8432f" stroke-width="2.5"/>
+  <text x="890.0" y="564" text-anchor="middle" class="s">慧星：公开的炼制过程</text>
+  <text x="890.0" y="596" text-anchor="middle" class="r">AI 归类合并润色 · 合格道星投票 · 全程记录</text>
+  <path d="M890.0 226 L890.0 258" stroke="#3b7a4f" stroke-width="3" marker-end="url(#ar)"/>
+  <path d="M890.0 358 L890.0 390" stroke="#3b7a4f" stroke-width="3" marker-end="url(#ar)"/>
+  <path d="M890.0 490 L890.0 522" stroke="#3b7a4f" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="1148" y="384" class="r" text-anchor="end"> </text>
+  <path d="M890.0 622 L890.0 668 L424 668 L424 548" fill="none" stroke="#a8432f" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#ar2)"/>
+  <text x="810.0" y="708" text-anchor="middle" class="m">把道义带回每个人、每个道星的生活里去检验</text>
+  <path d="M424 272 L424 176 L634 176" fill="none" stroke="#3b7a4f" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="530" y="160" text-anchor="middle" class="m">把困惑和体会带出来</text>
+  <text x="600.0" y="780" text-anchor="middle" class="r">道星之间以连线相连，成为星座：交流经验，按项目一起做事；不管任何一个道星。</text>
+</svg>

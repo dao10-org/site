@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="t d">
+  <title id="t">修行之环：从生活来，回生活去</title>
+  <desc id="d">一个圆环上依次排列七步：生活、困惑、寻道、明理、实践、体察、反思，箭头顺时针相连，反思之后又回到生活，开始新的一轮。圆环中间写着：每一轮都带着新的认识回到生活。</desc>
+  <style>
+    text { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
+    .h { font-size: 34px; font-weight: 700; fill: #2c5e3c; }
+    .k { font-size: 25px; font-weight: 700; fill: #a8432f; }
+    .s { font-size: 23px; font-weight: 700; }
+    .m { font-size: 21px; }
+    .r { font-size: 18px; fill: #5e6b63; }
+    .n { font-size: 22px; font-weight: 700; fill: #faf8f2; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3b7a4f"/>
+    </marker>
+    <marker id="ar2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a8432f"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#faf8f2"/>
+  <rect x="16" y="16" width="1168" height="768" fill="none" stroke="#d9dfd9" stroke-width="2"/>
+  <text x="600.0" y="70" text-anchor="middle" class="h">修行之环：从生活来，回生活去</text>
+  <circle cx="600" cy="420" r="220" fill="#f1f4ef" stroke="none"/>
+  <path d="M642.0 204.0 A220 220 0 0 1 742.7 252.5" fill="none" stroke="#3b7a4f" stroke-width="3" marker-end="url(#ar)"/>
+  <path d="M795.0 318.2 A220 220 0 0 1 819.9 427.1" fill="none" stroke="#3b7a4f" stroke-width="3" marker-end="url(#ar)"/>
+  <path d="M801.2 509.0 A220 220 0 0 1 731.5 596.4" fill="none" stroke="#3b7a4f" stroke-width="3" marker-end="url(#ar)"/>
+  <path d="M655.9 632.8 A220 220 0 0 1 544.1 632.8" fill="none" stroke="#3b7a4f" stroke-width="3" marker-end="url(#ar)"/>
+  <path d="M468.5 596.4 A220 220 0 0 1 398.8 509.0" fill="none" stroke="#3b7a4f" stroke-width="3" marker-end="url(#ar)"/>
+  <path d="M380.1 427.1 A220 220 0 0 1 405.0 318.2" fill="none" stroke="#3b7a4f" stroke-width="3" marker-end="url(#ar)"/>
+  <path d="M457.3 252.5 A220 220 0 0 1 558.0 204.0" fill="none" stroke="#a8432f" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#ar2)"/>
+  <circle cx="600.0" cy="200.0" r="26" fill="#3b7a4f"/>
+  <text x="600.0" y="208.0" text-anchor="middle" class="n">1</text>
+  <text x="600.0" y="120.0" text-anchor="middle" class="s">生活</text>
+  <text x="600.0" y="146.0" text-anchor="middle" class="r">经历事情，面对关系</text>
+  <circle cx="772.0" cy="282.8" r="26" fill="#3b7a4f"/>
+  <text x="772.0" y="290.8" text-anchor="middle" class="n">2</text>
+  <text x="810.5" y="244.2" text-anchor="start" class="s">困惑</text>
+  <text x="810.5" y="270.2" text-anchor="start" class="r">看见问题，提出问题</text>
+  <circle cx="814.5" cy="469.0" r="26" fill="#3b7a4f"/>
+  <text x="814.5" y="477.0" text-anchor="middle" class="n">3</text>
+  <text x="864.9" y="482.8" text-anchor="start" class="s">寻道</text>
+  <text x="864.9" y="508.8" text-anchor="start" class="r">读道义，问同道，看经验</text>
+  <circle cx="695.5" cy="618.2" r="26" fill="#3b7a4f"/>
+  <text x="695.5" y="626.2" text-anchor="middle" class="n">4</text>
+  <text x="712.4" y="690.1" text-anchor="start" class="s">明理</text>
+  <text x="712.4" y="716.1" text-anchor="start" class="r">想清楚，形成自己的判断</text>
+  <circle cx="504.5" cy="618.2" r="26" fill="#3b7a4f"/>
+  <text x="504.5" y="626.2" text-anchor="middle" class="n">5</text>
+  <text x="487.6" y="690.1" text-anchor="end" class="s">实践</text>
+  <text x="487.6" y="716.1" text-anchor="end" class="r">在生活里去做</text>
+  <circle cx="385.5" cy="469.0" r="26" fill="#3b7a4f"/>
+  <text x="385.5" y="477.0" text-anchor="middle" class="n">6</text>
+  <text x="335.1" y="482.8" text-anchor="end" class="s">体察</text>
+  <text x="335.1" y="508.8" text-anchor="end" class="r">看结果，看关系和自己的变化</text>
+  <circle cx="428.0" cy="282.8" r="26" fill="#3b7a4f"/>
+  <text x="428.0" y="290.8" text-anchor="middle" class="n">7</text>
+  <text x="389.5" y="244.2" text-anchor="end" class="s">反思</text>
+  <text x="389.5" y="270.2" text-anchor="end" class="r">修正认识，写下新的体会</text>
+  <text x="600" y="398" text-anchor="middle" class="k">每一轮</text>
+  <text x="600" y="434" text-anchor="middle" class="m">都带着新的认识</text>
+  <text x="600" y="464" text-anchor="middle" class="m">回到生活</text>
+  <text x="600.0" y="760" text-anchor="middle" class="r">道义给人认识和方向；智慧，是在具体的事情里理解和运用道义的能力。修行没有终点，一轮接着一轮。</text>
+</svg>

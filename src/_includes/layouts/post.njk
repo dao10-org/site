@@ -9,7 +9,7 @@ layout: layouts/base.njk
     {{ author or "匿名作者" }} · <time datetime="{{ page.date | ymd }}">{{ page.date | ymd }}</time>
   </p>
   <h1>{{ title }}</h1>
-  {% if subtitle %}<p class="subtitle">——{{ subtitle }}</p>{% endif %}
+  {% if origin %}<p class="subtitle"><strong>{{ origin }}</strong>{% if subtitle %} —— {{ subtitle }}{% endif %}</p>{% elif subtitle %}<p class="subtitle">——{{ subtitle }}</p>{% endif %}
   {% if topics %}<p class="topics">{% for t in topics %}<a class="topic" href="/zh/library/?t={{ t | urlencode }}">{{ t }}</a>{% endfor %}</p>{% endif %}
   {% if link %}{% set x = link | ext(linkKind) %}
   <a class="ext-card" href="{{ x.url }}" target="_blank" rel="noopener nofollow">

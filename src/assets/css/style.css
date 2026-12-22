@@ -408,3 +408,9 @@ button.btn:disabled { opacity: .5; cursor: not-allowed; }
 .ask-eg .tag-btn { text-align: left; border-radius: 16px; }
 .acc-form .ask-ok { display: flex; gap: 8px; align-items: flex-start; }
 .acc-form .ask-ok input { width: auto; margin-top: 4px; flex: none; }
+.ask-q { margin: 14px 0 6px; padding: 8px 16px; border-left: 3px solid var(--accent); }
+.ask-q p { margin: 0; font: 600 18px/1.7 var(--serif); }
+.ask-q a { font: 14px var(--sans); }
+
+/* 正标题用大白话，原题作副标题 */
+.post-origin { display: block; color: var(--muted); font: 14.5px/1.5 var(--serif); }

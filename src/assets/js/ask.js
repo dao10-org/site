@@ -13,10 +13,11 @@
   const CRISIS_RE =
     /自[杀殺]|[轻輕]生|不想活|活不下去|活不了了|[结結]束(自己的?)?生命|想死(?!你)|去死|死了算了|割腕|跳[楼樓]|[带帶]着?(孩子|他|她)一起(死|走)|同[归歸]于[尽盡]|同歸於盡|[杀殺]了?(他|她|孩子|自己|我自己|全家)|自[残殘]|suicid|kill (myself|him|her|them)|end my life|want to die/i;
   let messages = [];
+  let used = []; // 已经引用过的句子，不重复
   let run = 0; // 清空以后，还在路上的回答不再显示
 
   // 全部用 textContent，不会执行回答里的任何代码
-  function bubble(role, text, articles) {
+  function bubble(role, text, articles, quote) {
     const box = document.createElement("div");
     box.className = "ask-b " + role;
     const who = document.createElement("small");
@@ -25,14 +26,24 @@
     head.className = "ask-head";
     head.append(who);
     // “听”放在回答最上面：想听的人不用先看完文字
-    if (role !== "user" && window.gdSpeak) head.append(window.gdSpeak.button(() => text.split(/\n+/)));
+    if (role !== "user" && window.gdSpeak) head.append(window.gdSpeak.button(() => [...text.split(/\n+/), ...(quote ? [quote.text] : [])]));
     box.append(head);
     text.split(/\n+/).forEach((t) => {
       const p = document.createElement("p");
       p.textContent = t;
       box.append(p);
     });
-    (articles || []).forEach((a) => {
+    if (quote) {
+      const q = document.createElement("div"), p = document.createElement("p"), from = document.createElement("a");
+      q.className = "ask-q";
+      p.textContent = quote.text;
+      from.href = quote.url;
+      from.target = "_blank";
+      from.textContent = "——共生之道《" + quote.title + "》";
+      q.append(p, from);
+      box.append(q);
+    }
+    (articles || []).filter((a) => !quote || a.url !== quote.url).forEach((a) => {
       const link = document.createElement("a");
       link.className = "ask-a";
       link.href = a.url;
@@ -70,14 +81,18 @@
         method: "POST",
         credentials: "omit",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: [...messages, { role: "user", content: q }].slice(-23) }),
+        body: JSON.stringify({ messages: [...messages.map(({ role, content }) => ({ role, content })), { role: "user", content: q }].slice(-23), used }),
       });
       const data = await res.json().catch(() => ({}));
       if (mine !== run) return;
       if (!res.ok || !data.text) throw new Error(data.error || "暂时没有回答，请稍后再试");
       messages.push({ role: "user", content: q }, { role: "assistant", content: data.text });
+      if (data.quote) {
+        used.push(data.quote.id);
+        messages.at(-1).quote = data.quote;
+      }
       if (data.crisis) help.hidden = false;
-      const b = bubble("ai", data.text, data.articles);
+      const b = bubble("ai", data.text, data.articles, data.quote);
       msg.textContent = "";
       $("ask-copy").hidden = $("ask-clear").hidden = false;
       b.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -93,13 +108,14 @@
   });
 
   $("ask-copy").addEventListener("click", async () => {
-    const t = messages.map((m) => (m.role === "user" ? "我：" : "理一理（人工智能）：") + m.content).join("\n\n");
+    const t = messages.map((m) => (m.role === "user" ? "我：" : "理一理（人工智能）：") + m.content + (m.quote ? "\n\n" + m.quote.text + "\n——共生之道《" + m.quote.title + "》" : "")).join("\n\n");
     try { await navigator.clipboard.writeText(t); msg.textContent = "已复制"; } catch { msg.textContent = "复制失败，请手动选择文字"; }
   });
   $("ask-clear").addEventListener("click", () => {
     if (window.gdSpeak) window.gdSpeak.stop();
     run++;
     messages = [];
+    used = [];
     log.textContent = msg.textContent = "";
     help.hidden = true;
     eg.hidden = false;

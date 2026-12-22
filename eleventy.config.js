@@ -169,7 +169,7 @@ export default function (eleventyConfig) {
         if (u === p.url || seen.has(u)) continue;
         seen.add(u);
         if (!m.has(u)) m.set(u, []);
-        m.get(u).push({ t: p.data.title, u: p.url });
+        m.get(u).push({ t: p.data.title + (p.data.origin ? `（${p.data.origin}）` : ""), u: p.url });
       }
     }
     citeKey = posts; citeCache = m;

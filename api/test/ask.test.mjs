@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
-import { tidy, isCrisis, checkMessages, CRISIS_TEXT } from "../src/ask.js";
+import { tidy, isCrisis, checkMessages, CRISIS_TEXT, QUOTES, ARTICLES } from "../src/ask.js";
 import { readFileSync } from "node:fs";
 import { makeD1, client } from "./helpers.mjs";
 
@@ -92,4 +92,22 @@ test("Gemini：可用地区用它，大陆、香港和未知地区不用，失�
 test("网页和后台识别危急的话用同一个规则", () => {
   const re = (p) => readFileSync(new URL(p, import.meta.url), "utf8").match(/const CRISIS_RE =\s*(\/.*\/i);/)[1];
   assert.equal(re("../../src/assets/js/ask.js"), re("../src/ask.js"));
+});
+
+test("最后一句话：在文章里真的有；标题和文章一致；只认代号，不重复，危急时不放", async () => {
+  const post = (slug) => readFileSync(new URL(`../../src/zh/posts/${slug}.md`, import.meta.url), "utf8");
+  for (const [text, slug] of Object.values(QUOTES)) assert.ok(post(slug).includes(text), text);
+  for (const slug of ["bounded-duties", "duty-without-depletion", "life-first-duties-in-order", "nature-holds-not-owns", "guarding-not-owning", "child-expectations"])
+    assert.ok(post(slug).includes(`\ntitle: ${ARTICLES[slug][0]}`), slug);
+  const r = tidy("好。\n[[q9]]\n[[q10]]\n[[q99]]");
+  assert.equal(r.text, "好。");
+  assert.equal(r.quote.id, "q9");
+  for (const k of Object.keys(QUOTES)) assert.ok(tidy(`[[${k}]]`).quote.title, k);
+  assert.equal(tidy("[[q9]]", ["q9"]).quote, null);
+  const { c, calls } = setup({});
+  await c("/api/ask", { ...q("很累"), used: ["q9"] });
+  assert.doesNotMatch(calls[0].messages[0].content, /\nq9：/);
+  assert.match(calls[0].messages[0].content, /\nq10：/);
+  const bad = setup({ AI: { run: async () => ({ response: "你安全吗？[[q12]]" }) } });
+  assert.equal((await bad.c("/api/ask", q("不想活了"))).data.quote, null);
 });

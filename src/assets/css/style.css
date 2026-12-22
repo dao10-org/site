@@ -398,6 +398,8 @@ button.btn:disabled { opacity: .5; cursor: not-allowed; }
 .ask-b { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 18px; margin: 12px 0; background: var(--card); }
 .ask-b.user { background: transparent; margin-left: 12%; }
 .ask-b small { color: var(--muted); font: 13px var(--sans); }
+.ask-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ask-b { scroll-margin-top: 12px; }
 .ask-b p { margin: 6px 0; overflow-wrap: anywhere; }
 .speak-btn { cursor: pointer; margin: 4px 0; }
 .ask-a { display: block; margin: 8px 0 4px; font: 600 15px var(--sans); }

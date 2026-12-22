@@ -21,7 +21,12 @@
     box.className = "ask-b " + role;
     const who = document.createElement("small");
     who.textContent = role === "user" ? "你" : "理一理 · 人工智能";
-    box.append(who);
+    const head = document.createElement("div");
+    head.className = "ask-head";
+    head.append(who);
+    // “听”放在回答最上面：想听的人不用先看完文字
+    if (role !== "user" && window.gdSpeak) head.append(window.gdSpeak.button(() => text.split(/\n+/)));
+    box.append(head);
     text.split(/\n+/).forEach((t) => {
       const p = document.createElement("p");
       p.textContent = t;
@@ -35,10 +40,6 @@
       link.textContent = "可以读：《" + a.title + "》";
       box.append(link);
     });
-    if (role !== "user" && window.gdSpeak) {
-      const b = window.gdSpeak.button(() => text.split(/\n+/));
-      if (b) box.append(b);
-    }
     log.append(box);
     if (role !== "user" && window.gdConvert && localStorage.getItem("gd-script") === "t") window.gdConvert(box);
     return box;
@@ -79,7 +80,7 @@
       const b = bubble("ai", data.text, data.articles);
       msg.textContent = "";
       $("ask-copy").hidden = $("ask-clear").hidden = false;
-      b.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      b.scrollIntoView({ block: "start", behavior: "smooth" });
     } catch (err) {
       if (mine !== run) return;
       sent.remove();

@@ -17,7 +17,9 @@
   ],
   // 限频：只在 Cloudflare 内存里按 IP 计数，不写入数据库
   "ratelimits": [
-    { "name": "AUTH_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
+    { "name": "AUTH_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    // 理一理：每人每分钟最多 4 次；全站每天总次数另有上限（ask.js 的 DAILY_CAP）
+    { "name": "ASK_LIMIT", "namespace_id": "1002", "simple": { "limit": 4, "period": 60 } }
   ],
   // Cloudflare 自带 AI（用于按两条底线审核投稿；稿件不发给第三方）
   "ai": { "binding": "AI" },

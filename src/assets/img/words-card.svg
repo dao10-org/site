@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-labelledby="t d">
   <title id="t">共生之道 · 难处时的一句话</title>
-  <desc id="d">平时说熟的四句：天爱我；顺道而行；人会爱人；照顾好自己，祝福别人。最难的时刻：先活过今晚，决定留给明天；孩子是他们自己的生命；我撑不住了，请帮帮我。</desc>
+  <desc id="d">平时说熟的四句：自然爱我；顺道而行；人会爱人；照顾好自己，祝福别人。最难的时刻：先活过今晚，决定留给明天；孩子是他们自己的生命；我撑不住了，请帮帮我。</desc>
   <style>
     text { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
     .h { font-size: 64px; font-weight: 700; fill: #2c5e3c; }
@@ -24,9 +24,9 @@
 
   <g>
     <circle cx="132" cy="397" r="22" fill="#3b7a4f"/><text x="132" y="406" text-anchor="middle" class="num">1</text>
-    <text x="180" y="414" class="v">天爱我</text>
+    <text x="180" y="414" class="v">自然爱我</text>
     <text x="420" y="398" class="w">觉得被世界抛弃时</text>
-    <text x="420" y="432" class="en">Heaven loves me.</text>
+    <text x="420" y="432" class="en">Nature loves me.</text>
   </g>
   <g>
     <circle cx="132" cy="507" r="22" fill="#3b7a4f"/><text x="132" y="516" text-anchor="middle" class="num">2</text>

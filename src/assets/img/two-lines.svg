@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
   <title id="t">天塌下来的那一夜：两道防线</title>
-  <desc id="d">第一道防线在心里：平时说熟的几句短话，难时自然浮上来，例如天爱我、先活过今晚、孩子是他们自己的生命、我撑不住了请帮帮我。第二道防线在身边：说中文、彼此认识、住得近、出事时能上门的共生小群体；最初三天不让人独处，帮忙照看孩子、陪着办事。</desc>
+  <desc id="d">第一道防线在心里：平时说熟的几句短话，难时自然浮上来，例如自然爱我、先活过今晚、孩子是他们自己的生命、我撑不住了请帮帮我。第二道防线在身边：说中文、彼此认识、住得近、出事时能上门的共生小群体；最初三天不让人独处，帮忙照看孩子、陪着办事。</desc>
   <style>
     text { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
     .h { font-size: 36px; font-weight: 700; fill: #2c5e3c; }
@@ -29,7 +29,7 @@
   <!-- 左：第一道 -->
   <text x="60" y="180" class="k">第一道 · 在心里</text>
   <text x="60" y="225" class="s">平时说熟，难时自然浮上来</text>
-  <text x="60" y="280" class="s">· 天爱我</text>
+  <text x="60" y="280" class="s">· 自然爱我</text>
   <text x="60" y="320" class="s">· 先活过今晚，</text>
   <text x="60" y="355" class="s">　决定留给明天</text>
   <text x="60" y="395" class="s">· 孩子是他们</text>

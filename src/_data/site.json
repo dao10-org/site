@@ -16,6 +16,10 @@
         "label": "首页"
       },
       {
+        "url": "/zh/start/",
+        "label": "从这里开始"
+      },
+      {
         "url": "/zh/library/",
         "label": "文库"
       },

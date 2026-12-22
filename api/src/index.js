@@ -15,6 +15,7 @@ import { recommend, myRecommends, recommendAction } from "./recommend.js";
 import { saveDaoxing, myDaoxing, daoxingAction, daoxingStatus } from "./daoxing.js";
 import { configuredProviders, oauthStart, oauthCallback, oauthRegister, oauthUnlink, linkedProviders } from "./oauth.js";
 import { relations, follow, followMany, joinRequest, joinCancel, leave, joinRespond, starRemoveMember, postNotice, deleteNotice, publicNotices, notifications, notificationsSeen, atomFeed, communityCron } from "./community.js";
+import { ask, purgeAskStats } from "./ask.js";
 import { pushKey, pushSubscribe, pushUnsubscribe, pushTest } from "./push.js";
 import { createXingzuo, editXingzuo, requestXingzuo, respondXingzuo, leaveXingzuo, unlinkXingzuo, removeXingzuo, myXingzuo } from "./xingzuo.js";
 
@@ -34,7 +35,7 @@ export default {
   },
   // 定时任务（每 30 分钟）：发布到期的匿名稿件
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(Promise.all([publishDue(env), purgeDue(env), purgeOldMessages(env), purgeOldHits(env), communityCron(env)]));
+    ctx.waitUntil(Promise.all([publishDue(env), purgeDue(env), purgeOldMessages(env), purgeOldHits(env), communityCron(env), purgeAskStats(env)]));
   },
 };
 
@@ -64,7 +65,7 @@ async function route(request, env, ctx) {
 
   checkOrigin(request, env);
   // 道场资料、共道推荐可能带图片，单独放宽大小限制
-  const max = path === "/api/dojo/save" ? 16 * 1024 * 1024 : path === "/api/recommend" ? 3 * 1024 * 1024 : 10000;
+  const max = path === "/api/dojo/save" ? 16 * 1024 * 1024 : path === "/api/recommend" ? 3 * 1024 * 1024 : path === "/api/ask" ? 60000 : 10000;
   const body = await readJson(request, max);
 
   switch (path) {
@@ -160,6 +161,8 @@ async function route(request, env, ctx) {
       return unlinkXingzuo(request, body, env);
     case "/api/xingzuo/remove":
       return removeXingzuo(request, body, env);
+    case "/api/ask":
+      return ask(request, body, env);
     case "/api/hit":
       return hit(request, body, env);
     case "/api/withdraw-anon":
@@ -388,10 +391,10 @@ async function readJson(request, max = 10000) {
   }
 }
 
-export async function limit(request, env, action) {
-  if (!env.AUTH_LIMIT) return;
+export async function limit(request, env, action, limiter = env.AUTH_LIMIT) {
+  if (!limiter) return;
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const { success } = await env.AUTH_LIMIT.limit({ key: `${action}:${ip}` });
+  const { success } = await limiter.limit({ key: `${action}:${ip}` });
   if (!success) throw new HttpError(429, "操作太频繁，请一分钟后再试");
 }
 

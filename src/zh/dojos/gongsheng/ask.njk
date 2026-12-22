@@ -1,0 +1,42 @@
+---
+title: 理一理
+navLabel: 理一理
+order: 0
+summary: 把生活里的困惑说出来，和人工智能一起把事情想清楚。不用注册，本站不保存对话。
+description: 孩子、父母、工作、感情，左右为难的时候，可以在这里和人工智能聊聊，一起把事情想清楚。不用注册，本站不保存对话。
+---
+<p class="lead">左右为难、心里很乱的时候，把事情说出来。它会先听，再和你一起把事情理清楚；决定始终由你自己做。</p>
+
+<div class="ask" id="ask">
+  <div class="ask-log" id="ask-log" role="log" aria-live="polite"></div>
+  <div class="ask-help" id="ask-help" hidden>{% include "partials/help-lines.njk" %}</div>
+  <div class="ask-eg" id="ask-eg">
+    <span class="meta">不知道怎么开口，可以从这些开始：</span>
+    <button type="button" class="tag-btn">我为孩子付出很多，她却没有达到期望，我很焦虑</button>
+    <button type="button" class="tag-btn">我想继续上学，父母要我先工作</button>
+    <button type="button" class="tag-btn">我一个人在国外，很孤独</button>
+    <button type="button" class="tag-btn">照顾家人，我快撑不住了</button>
+  </div>
+  <form class="acc-form wide" id="ask-form">
+    <label>你的困惑 <small>请不要写真实姓名、电话、住址</small>
+      <textarea class="short" name="q" rows="4" maxlength="2000" required></textarea></label>
+    <label class="ask-ok"><input type="checkbox" name="ok" required> <span>我已满 18 岁，知道回答来自人工智能，可能有错</span></label>
+    <p><button class="btn" type="submit">发送</button> <button type="button" class="btn ghost" id="ask-copy" hidden>复制对话</button> <button type="button" class="btn ghost" id="ask-clear" hidden>清空</button></p>
+    <p class="meta">人工智能只帮你理清思路，可能说错，不能代替医生、心理咨询师或其他专业的人。本站不保存对话。</p>
+    <p class="acc-msg" id="ask-msg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="meta" id="ask-offline" hidden>理一理只能在主站 <a href="https://dao10.org/zh/dojos/gongsheng/ask/">dao10.org</a> 上使用。</p>
+  <noscript><p>理一理需要打开浏览器的 JavaScript。也可以<a href="/zh/dojos/gongsheng/#contact">给道场留言</a>。</p></noscript>
+</div>
+
+<p class="meta">不想看字，可以点回答下面的“听”。不想打字，可以用手机输入法上的话筒说。</p>
+
+<h2>先说清楚几件事</h2>
+<ul>
+  <li><strong>它是人工智能，不是师父。</strong>它会说错。不合适的，你完全可以不听。医疗、法律的事，请找专业的人。</li>
+  <li><strong>本站不保存对话。</strong>你写的内容会发给 Cloudflare 的人工智能，在中国大陆、香港和澳门以外也可能发给谷歌 Gemini，用来生成回答。本站后台只记每天一共回答了多少次。关掉网页，对话就没有了。</li>
+  <li><strong>未满 18 岁</strong>，请找一位信得过的大人说，或者拨打<a href="/zh/start/#hard">求助电话</a>。</li>
+  <li><strong>它不代表道义的定论。</strong>理一理只陪人想清楚自己的事，不提出、也不决定道义。道义怎样形成，见《<a href="/zh/library/wisdom-star-without-committee/">慧星没有委员会</a>》。</li>
+</ul>
+<p>想和真人说？<a href="/zh/dojos/gongsheng/#contact">给道场留言</a>，或者<a href="/zh/start/#people">找同道</a>。</p>
+<script src="/assets/js/ask.js?v={{ v }}" defer></script>

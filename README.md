@@ -9,6 +9,16 @@ npm install      # 只需第一次
 npm start        # 然后浏览器打开 http://localhost:8080/
 ```
 
+## 本机预览（含后台：登录、留言、理一理）
+
+开两个窗口。后台用本机的测试数据库；“理一理”会真的调用 Cloudflare 的 AI，用一点每天的免费额度。
+
+```
+cd api && env -u CLOUDFLARE_API_TOKEN npx wrangler d1 migrations apply dao10-db --local   # 第一次
+cd api && env -u CLOUDFLARE_API_TOKEN npx wrangler dev --port 8787 --var ALLOWED_ORIGINS:http://localhost:8080
+npx eleventy && node scripts/preview.mjs                                                   # http://localhost:8080/zh/
+```
+
 ## 目录
 
 | 位置 | 内容 |

@@ -20,6 +20,7 @@ description: 孩子、父母、工作、感情，左右为难的时候，可以�
   <form class="acc-form wide" id="ask-form">
     <label>你的困惑 <small>请不要写真实姓名、电话、住址</small>
       <textarea class="short" name="q" rows="4" maxlength="2000" required></textarea></label>
+    <div class="ask-near" id="ask-near" hidden><strong>也许已经有现成的回答：</strong><ul></ul></div>
     <label class="ask-ok"><input type="checkbox" name="ok" required> <span>我已满 18 岁，知道回答来自人工智能，可能有错</span></label>
     <p><button class="btn" type="submit">发送</button> <button type="button" class="btn ghost" id="ask-copy" hidden>复制对话</button> <button type="button" class="btn ghost" id="ask-clear" hidden>清空</button></p>
     <p class="meta">人工智能只帮你理清思路，可能说错，不能代替医生、心理咨询师或其他专业的人。本站不保存对话。</p>
@@ -39,4 +40,5 @@ description: 孩子、父母、工作、感情，左右为难的时候，可以�
   <li><strong>它不代表道义的定论。</strong>理一理只陪人想清楚自己的事，不提出、也不决定道义。道义怎样形成，见《<a href="/zh/library/wisdom-star-without-committee/">慧星没有委员会</a>》。</li>
 </ul>
 <p>想和真人说？<a href="/zh/dojos/gongsheng/#contact">给道场留言</a>，或者<a href="/zh/start/#people">找同道</a>。</p>
+<script type="application/json" id="ask-qs">[{% for g in questions %}{% set last = loop.last %}{% for x in g.items %}{"id":{{ x.id | dump | safe }},"q":{{ x.q | dump | safe }},"k":{{ x.k | dump | safe }}}{% if not (last and loop.last) %},{% endif %}{% endfor %}{% endfor %}]</script>
 <script src="/assets/js/ask.js?v={{ v }}" defer></script>

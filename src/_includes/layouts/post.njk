@@ -19,6 +19,13 @@ layout: layouts/base.njk
   </a>
   <p class="meta">本页只收录标题、简介和链接，内容保存在外部平台，版权归原作者。外部平台可能需要登录或验证，也可能删除内容。{% if x.kind == "视频" %}为保护读者隐私，本站不嵌入外部播放器。{% endif %}</p>
   {% endif %}
+  {% if brief %}
+  <section class="brief" id="brief">
+    <h2>一分钟版</h2>
+    {% for t in brief %}<p>{{ t }}</p>
+    {% endfor %}
+  </section>
+  {% endif %}
   {% set ch = content | chapters %}
   {% set chapters = ch.toc %}
   {% if chapters.length >= 4 %}
@@ -28,6 +35,13 @@ layout: layouts/base.njk
   </nav>
   {% endif %}
   {{ ch.html | safe }}
+  {% set qs = questions | findBy("slug", page.fileSlug) %}
+  {% if qs %}
+  <aside class="cited-by">
+    <strong>这篇文章能帮你想清楚这些问题</strong>
+    <ul>{% for x in qs.items %}<li><a href="/zh/dojos/gongsheng/questions/#{{ x.id }}">{{ x.q }}</a></li>{% endfor %}</ul>
+  </aside>
+  {% endif %}
   {% set cites = collections.posts_zh | citedBy(page.url) %}
   {% if cites.length %}
   <aside class="cited-by">

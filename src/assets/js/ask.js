@@ -56,10 +56,28 @@
     return box;
   }
 
+  // 边写边找相近的“常见困惑”：只在这个网页里比对，文字不发出去
+  const near = $("ask-near"), QS = JSON.parse($("ask-qs").textContent);
+  function suggest() {
+    const t = form.elements.q.value;
+    const hit = QS.map((x) => [x.k.filter((k) => t.includes(k)).join("").length, x]).filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 3);
+    near.querySelector("ul").replaceChildren(...hit.map(([, x]) => {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = "/zh/dojos/gongsheng/questions/#" + x.id;
+      a.target = "_blank";
+      a.textContent = x.q;
+      li.append(a);
+      return li;
+    }));
+    near.hidden = !hit.length;
+  }
+  form.elements.q.addEventListener("input", suggest);
+
   eg.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     form.elements.q.value = b.textContent;
+    suggest();
     form.elements.q.focus();
   });
 
@@ -76,6 +94,7 @@
     const sent = bubble("user", q);
     if (CRISIS_RE.test(q)) { help.hidden = false; help.scrollIntoView({ block: "nearest" }); }
     form.elements.q.value = "";
+    near.hidden = true;
     try {
       const res = await fetch("/api/ask", {
         method: "POST",

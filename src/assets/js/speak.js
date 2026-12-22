@@ -19,7 +19,7 @@
   function stop() {
     run++;
     synth.cancel();
-    if (current) current.textContent = T.play;
+    if (current) current.textContent = current.dataset.play;
     current = null;
   }
   // 切成短句再读：有的浏览器读长段会中途停掉
@@ -47,11 +47,11 @@
     };
     next();
   }
-  function button(getParts) {
+  function button(getParts, label = T.play) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "tool-btn speak-btn";
-    b.textContent = T.play;
+    b.textContent = b.dataset.play = label;
     b.addEventListener("click", () => (current === b ? stop() : play(b, getParts())));
     return b;
   }
@@ -62,8 +62,10 @@
   const post = document.querySelector("article.post");
   const h1 = post && post.querySelector("h1");
   if (h1) {
+    const brief = post.querySelector(".brief");
     const b = button(() => [h1.textContent, ...[...post.querySelectorAll(":scope > p, :scope > h2, :scope > h3, :scope > blockquote, :scope > ul > li, :scope > ol > li")]
-      .filter((e) => !e.matches(".meta, .topics")).map((e) => e.textContent)]);
+      .filter((e) => !e.matches(".meta, .topics")).map((e) => e.textContent)], brief ? "🔊 听全文" : T.play);
     h1.after(b);
+    if (brief) brief.querySelector("h2").after(button(() => [...brief.querySelectorAll("p")].map((e) => e.textContent), "🔊 听一分钟版"));
   }
 })();

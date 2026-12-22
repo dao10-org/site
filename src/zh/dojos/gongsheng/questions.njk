@@ -1,0 +1,31 @@
+---
+title: 常见困惑
+navLabel: 常见困惑
+order: 0
+speak: true
+summary: 欠债、失业、离婚、撑不住了……先看一个简短的回答，想弄明白再读文章。
+description: 欠了债、失业、生意失败、离婚、累垮了，先顾什么？每个问题都有几句简短的回答，可以看，也可以听。
+---
+<p class="lead">找到和你最像的那一个，点开看。每个回答只有几句话，也可以听。</p>
+{% for g in questions %}{% set p = collections.posts_zh | findBy("fileSlug", g.slug) %}
+<h2>{{ g.group }}</h2>
+<div class="qa-list">
+{% for x in g.items %}
+<details class="qa" id="{{ x.id }}">
+  <summary>{{ x.q }}</summary>
+  <div class="qa-a">
+    {% for t in x.a %}<p>{{ t }}</p>
+    {% endfor %}
+    {% if x.help %}<p><a class="btn" href="#help">看求助电话</a></p>{% endif %}
+    <p><a href="{{ p.url }}">想弄明白道理：《{{ p.data.title }}》→</a></p>
+  </div>
+</details>
+{% endfor %}
+</div>
+{% endfor %}
+<h2>没有找到你的问题？</h2>
+<p><a class="btn" href="/zh/dojos/gongsheng/ask/">理一理：和人工智能聊聊</a></p>
+<p>想和真人说，可以<a href="/zh/dojos/gongsheng/#contact">给道场留言</a>。</p>
+{% include "partials/help-lines.njk" %}
+<p class="meta">这些问题是照生活里常见的处境写的，不是读者来信。回答只帮你理清先后，不能代替医生、律师和其他专业的人。</p>
+<script src="/assets/js/questions.js?v={{ v }}" defer></script>

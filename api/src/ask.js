@@ -22,7 +22,7 @@ export const ARTICLES = {
   "guarding-not-owning": ["孩子不是父母的，父母该管到哪里", "父母对孩子的责任和边界；孩子和父母意见不同"],
   "duty-without-depletion": ["责任太重，把自己累垮了怎么办", "为家人付出到自己撑不住"],
   "bounded-duties": ["几件事都要顾，顾不过来怎么办", "几种责任同时压来，无法都做到"],
-  "life-first-duties-in-order": ["欠了债、生意垮了，先顾什么", "欠债、经营失败、压力大到想放弃"],
+  "life-first-duties-in-order": ["遇到大难处，先顾什么，后顾什么", "欠债、经营失败、失业、离婚、压力大到想放弃"],
   "words-for-hard-times": ["难处时的一句话", "非常痛苦、害怕，听不进道理的时候"],
   "no-one-falls-alone": ["没有人应该独自坠落", "孤独，觉得被所有人抛弃"],
   "when-the-sky-falls": ["天塌下来的那一夜", "至亲离世，突然的重大打击"],

@@ -137,6 +137,6 @@ brief:
 
 **说明**：大脑的活动怎样变成一个人的感受，科学还没有完全弄清楚。至于思想或灵魂能否脱离身体独立存在，不同的信仰有不同的回答，共生之道保持开放，不替任何人下结论。本文只从看得见的事实出发。
 
-本文是共生之道的看法，不代表共道文明平台，也不代表其他道场。相关文章：《[怎样让孩子学会自己思考](/zh/library/raising-free-minds/)》《[肉体、思想与行为](/zh/library/ripples/)》《[靠得住的智慧，从真实的生活里来](/zh/library/wisdom-from-real-life/)》。
+本文是共生之道的看法，不代表共道文明平台，也不代表其他道场。相关文章：《[怎样让孩子学会自己思考](/zh/library/raising-free-minds/)》《[累了还停不下来，该怎么取舍](/zh/library/when-tired-what-to-choose/)》《[肉体、思想与行为](/zh/library/ripples/)》《[靠得住的智慧，从真实的生活里来](/zh/library/wisdom-from-real-life/)》。
 
 *本文的初稿借助 AI 整理，由共生之道修改定稿。*

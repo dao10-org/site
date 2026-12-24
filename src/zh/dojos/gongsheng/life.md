@@ -1,12 +1,12 @@
 ---
 title: 第二层 · 生命之道
-summary: 珍爱生命，认识自己，协调身心。
+summary: 珍爱生命，认识自己，珍惜身体，涵养思想。
 parent: structure
 order: 12
 layerPrev: { url: /zh/dojos/gongsheng/nature/, label: 第一层 · 自然之道 }
 layerNext: { url: /zh/dojos/gongsheng/relations/, label: 第三层 · 人际之道 }
 ---
-<p class="layer-motto">珍爱生命，认识自己，协调身心</p>
+<p class="layer-motto">珍爱生命，认识自己，珍惜身体，涵养思想</p>
 
 自然孕育了生命，而每一个人都需要学习如何生活。
 
@@ -25,11 +25,11 @@ layerNext: { url: /zh/dojos/gongsheng/relations/, label: 第三层 · 人际之�
 生命之道强调：
 
 - 珍惜生命，尊重自身存在的价值；
-- 照顾身体，保持身心协调；
+- 照顾身体，涵养思想；
 - 培养独立思考和判断能力；
 - 接纳现实，面对困难，持续成长；
 - 尊重自己的权利，也承担相应责任。
 
-**核心理念：珍爱生命，尊重自我，身心协调，持续成长。**
+**核心理念：珍爱生命，尊重自我，珍惜身体，涵养思想，持续成长。**
 
 详见总纲《[共生之道 · 第二章](/zh/library/the-way-of-symbiosis/#第二章)》。人生怎样由肉体、思想与行为构成，见《[肉体、思想与行为：人生是怎样构成的](/zh/library/ripples/)》。

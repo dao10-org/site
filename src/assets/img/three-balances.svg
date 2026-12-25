@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d"><title id="t">三种平衡</title><desc id="d">山顶的球靠手扶着，浅坑里的球停在半路，谷底的球停得最稳；下面是人权的基石。</desc>
+<style>text{font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',serif;text-anchor:middle}</style>
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebee"/><stop offset="1" stop-color="#fbf3df"/></linearGradient><radialGradient id="g"><stop offset="0" stop-color="#ffdc92" stop-opacity=".95"/><stop offset="1" stop-color="#ffdc92" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="700" fill="url(#s)"/>
+<circle cx="930" cy="470" r="230" fill="url(#g)"/>
+<path d="M0 470C70 440 110 250 200 250C290 250 330 402 440 402C540 402 545 322 610 322C700 322 730 540 930 540C1080 540 1130 420 1200 380V700H0Z" fill="#8fb08a"/>
+<path d="M0 470C70 440 110 250 200 250C290 250 330 402 440 402C540 402 545 322 610 322C700 322 730 540 930 540C1080 540 1130 420 1200 380" fill="none" stroke="#4f7a52" stroke-width="7"/>
+<rect y="618" width="1200" height="82" fill="#6f665a"/><path d="M0 618H1200M150 618V700M390 618V700M810 618V700M1050 618V700" stroke="#8b8172" stroke-width="4"/>
+<text x="600" y="672" font-size="36" font-weight="700" letter-spacing="8" fill="#fbf3df">人权是底线</text>
+<circle cx="200" cy="218" r="29" fill="#a8432f"/><path d="M92 176Q120 168 134 186L172 200Q182 208 172 216L130 214Q104 220 92 208Z" fill="#ecc9a8"/><rect x="42" y="172" width="54" height="42" rx="8" fill="#3f6b7d"/>
+<path d="M244 226Q292 244 316 300" fill="none" stroke="#a8432f" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>
+<circle cx="440" cy="369" r="29" fill="#c9973f"/>
+<path d="M484 342Q545 262 610 274Q690 288 745 400" fill="none" stroke="#2c5e3c" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/><path d="M752 380L749 408L727 392" fill="none" stroke="#2c5e3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="870" cy="503" r="29" fill="#a8432f"/><circle cx="930" cy="507" r="29" fill="#2c5e3c"/><circle cx="990" cy="503" r="29" fill="#3f6b7d"/>
+<g fill="#26302b"><text x="200" y="104" font-size="31" font-weight="700">靠压制</text><text x="200" y="143" font-size="24">一松手，就滚下来</text>
+<text x="428" y="254" font-size="31" font-weight="700">互相防备</text><text x="428" y="293" font-size="24">停得住，但不够好</text>
+<text x="640" y="228" font-size="24" fill="#2c5e3c">先伸出手，推过这道坎</text>
+<text x="960" y="352" font-size="36" font-weight="700" fill="#2c5e3c">共生</text><text x="960" y="396" font-size="24">停得稳，每个人也更好</text></g></svg>

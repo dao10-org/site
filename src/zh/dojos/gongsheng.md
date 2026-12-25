@@ -3,6 +3,7 @@
 # 这里只放手工制作的固定版块，显示在介绍之后。
 ---
 <div class="cards dojo-cards">
+  <a class="card" href="/zh/dojos/gongsheng/invite/"><strong>来坐坐吧</strong><span>一分钟视频：身体要锻炼，思想也要锻炼</span></a>
   <a class="card" href="/zh/dojos/gongsheng/ask/"><strong>理一理</strong><span>心里有事，和人工智能聊聊，把事情想清楚</span></a>
   <a class="card" href="/zh/dojos/gongsheng/practice/"><strong>每日修习</strong><span>早晚各几分钟，今天就能开始</span></a>
   <a class="card" href="/zh/dojos/gongsheng/#contact"><strong>给道场留言</strong><span>想找同道、有话想说，不用注册</span></a>

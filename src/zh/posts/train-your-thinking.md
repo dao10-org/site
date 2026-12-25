@@ -120,7 +120,7 @@ brief:
 
 **不用等到很难的时候才来。** 就像锻炼身体，趁平常的日子开始，最好。
 
-想知道这条路通向哪里，看《[共生：走向美好之路](/zh/library/path-of-symbiosis/)》，里面也写了参加的人要付出什么。想找几个人一起，看《[三到七人：怎样建立一个道星](/zh/library/how-a-dojo-is-built/)》，或者看看[现在有哪些道星](/zh/dojos/gongsheng/daoxing/)。不加入我们，自己找两三个朋友一起练，也一样好。
+想知道这条路通向哪里，看《[共生：走向美好之路](/zh/library/path-of-symbiosis/)》，里面也写了参加的人要付出什么。想找几个人一起，先看一分钟视频《[来坐坐吧](/zh/dojos/gongsheng/invite/)》，再看《[三到七人：怎样建立一个道星](/zh/library/how-a-dojo-is-built/)》，或者看看[现在有哪些道星](/zh/dojos/gongsheng/daoxing/)。不加入我们，自己找两三个朋友一起练，也一样好。
 
 ---
 

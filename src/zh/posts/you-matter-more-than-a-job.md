@@ -117,7 +117,7 @@ brief:
 
 关于这件事的情况，根据2026年12月25日以前的公开报道整理。以后如有新的调查结果，以调查结果为准。
 
-相关文章：《[没有人应该独自坠落](/zh/library/no-one-falls-alone/)》《[难处时的一句话](/zh/library/words-for-hard-times/)》《[天塌下来的那一夜](/zh/library/when-the-sky-falls/)》《[三到七人：怎样建立一个道星](/zh/library/how-a-dojo-is-built/)》。
+相关文章：《[有没有人，真心盼着你好？](/zh/library/we-want-to-hear-you/)》《[没有人应该独自坠落](/zh/library/no-one-falls-alone/)》《[难处时的一句话](/zh/library/words-for-hard-times/)》《[天塌下来的那一夜](/zh/library/when-the-sky-falls/)》《[三到七人：怎样建立一个道星](/zh/library/how-a-dojo-is-built/)》。
 
 本文是共生之道的看法，不代表共道文明平台，也不代表其他道场。
 

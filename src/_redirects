@@ -20,3 +20,6 @@
 /zh/daoxing      /zh/dojos/gongsheng/daoxing/   301
 /zh/xingzuo/*    /zh/dojos/gongsheng/xingzuo/:splat   301
 /zh/xingzuo      /zh/dojos/gongsheng/xingzuo/   301
+
+# 写给年轻人的邀请（视频和二维码都用它）
+/young           /zh/dojos/gongsheng/young/   302

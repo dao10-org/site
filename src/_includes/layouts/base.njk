@@ -45,9 +45,7 @@
   {# 不加载任何第三方字体、统计或脚本：大陆可访问，也不泄露读者信息 #}
 </head>
 <body data-dojo="{{ dojoSlug or (dojo if dojo is string else '') }}"{% if noHit %} data-nohit{% endif %}>
-  {% if site.prototype %}
-  <div class="proto-banner">{{ "试运行 · 《共道宪章》仍是草案，欢迎提出意见" if lang == 'zh' else "Trial run · the Charter is still a draft — feedback welcome" }}</div>
-  {% endif %}
+  <a class="welcome-banner" href="{{ '/zh/charter/' if lang == 'zh' else '/en/charter/' }}">{{ "欢迎同行 · 先看《共道宪章》，了解我们共同守护什么 →" if lang == 'zh' else "Walk with us · start with the Charter: what we share →" }}</a>
   {%- set dojoHome = (dojoSlug | dojo(collections.dojos_zh)) if dojoSlug else null -%}
   {% if dojoHome %}
   {# 道场二级网站的页头：以道场自己为主，平台只留右上角一个回主站的按钮 #}

@@ -18,7 +18,8 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-.proto-banner { background: var(--accent-2); color: #fff; text-align: center; font-size: 13px; padding: 4px 8px; }
+.welcome-banner { display: block; background: var(--accent); color: #fff; text-align: center; font: 14px/1.5 var(--sans); padding: 7px 12px; }
+.welcome-banner:hover, .welcome-banner:focus-visible { text-decoration: underline; }
 
 .site-header { background: var(--card); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 6px; gap: 16px; }

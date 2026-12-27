@@ -15,4 +15,10 @@
 <span>自然之道、生命之道、人际之道、人群之道，最终汇聚为共生之道；附六项实践原则与日常修习方法。</span>
 </a>
 
+<a class="featured" href="/zh/library/walk-beside-the-young/">
+<small>长期计划 · 刚刚开始，请提意见</small>
+<strong>青年生命成长与社会适应计划</strong>
+<span>帮助青年逐渐获得自我认识、自我成长、自我保护和相互支持的能力。四个目标，五条原则，三个成长层次。</span>
+</a>
+
 {% include "partials/gongsheng-layers.njk" %}

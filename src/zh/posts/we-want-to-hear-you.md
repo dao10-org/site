@@ -75,7 +75,7 @@ brief:
 - **你说得对，我们就改。** 也会写明是从大家那里学来的。
 - **你不用赞成共生之道。** 不同意的话，请直接说。
 
-我们为什么这样做，写在《[陪年轻人一段，不替他们走](/zh/library/walk-beside-the-young/)》里。如果工作正让你喘不过气，可以看《[工作可以丢，人要好好的](/zh/library/you-matter-more-than-a-job/)》。
+我们的目标和原则，写在《[青年生命成长与社会适应计划](/zh/library/walk-beside-the-young/)》里。如果工作正让你喘不过气，可以看《[工作可以丢，人要好好的](/zh/library/you-matter-more-than-a-job/)》。
 
 ---
 

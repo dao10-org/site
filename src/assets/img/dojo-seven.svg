@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="t d">
   <title id="t">一个道星：三到七人</title>
-  <desc id="d">左边是一个道星：七位正式成员围成一圈，彼此平等，没有中心；每位成员身后可以有家人一起参加聚会；圈外有两位附属成员或列席的人。右边是条件成熟后的拆分：九个人分成四人和五人两个道星，两个道星仍然彼此往来。</desc>
+  <desc id="d">左边是一个道星：七位正式成员围成一圈，彼此平等，没有中心；每位成员身后可以有家人一起参加聚会；圈外有两位附属成员或来交流的朋友。右边是条件成熟后的拆分：九个人分成四人和五人两个道星，两个道星仍然彼此往来。</desc>
   <style>
     text { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; fill: #24302a; }
     .h { font-size: 34px; font-weight: 700; fill: #2c5e3c; }
@@ -35,7 +35,7 @@
     <circle cx="168" cy="402" r="9"/>
     <circle cx="200" cy="268" r="9"/><circle cx="212" cy="252" r="9"/>
   </g>
-  <!-- 附属成员 / 列席 -->
+  <!-- 附属成员 / 来交流的朋友 -->
   <g fill="#faf8f2" stroke="#a8432f" stroke-width="2.5">
     <circle cx="560" cy="250" r="16"/>
     <circle cx="575" cy="300" r="16"/>
@@ -44,7 +44,7 @@
   <text x="330" y="395" text-anchor="middle" class="r">彼此平等，没有中心</text>
   <text x="330" y="610" text-anchor="middle" class="r">浅色小点：一起参加聚会的家人</text>
   <text x="600" y="215" class="r">附属成员</text>
-  <text x="600" y="240" class="r">或列席旁听</text>
+  <text x="600" y="240" class="r">或来交流的朋友</text>
 
   <!-- 箭头 -->
   <g stroke="#5e6b63" stroke-width="2.5" fill="none">

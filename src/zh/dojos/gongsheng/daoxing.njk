@@ -40,7 +40,7 @@ description: 道星是三到七人的自治小团体，可以在线上，也可�
         <span class="badge muted">{{ s.form | starForm }}</span>
         <span class="badge muted dx-size" hidden></span>
         {% if s.open %}<span class="badge joined">欢迎新人</span>{% else %}<span class="badge muted">暂不接收新人</span>{% endif %}
-        {% if s.visit %}<span class="badge joined">欢迎来旁听</span>{% endif %}
+        {% if s.visit %}<span class="badge joined">欢迎来交流</span>{% endif %}
       </div>
       <strong>{{ s.name }}</strong>
       <p class="dx-where">{% if s.country %}{{ s.country }}{% if s.city %} · {{ s.city }}{% endif %}{% else %}不限地区{% endif %} · {{ s.languages | join("、") }}</p>

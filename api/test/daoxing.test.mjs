@@ -70,6 +70,7 @@ test("登录才能登记；编号按顺序 S-0001、S-0002；页面不记登记�
   assert.equal(e.name, "敖德萨一星");
   assert.deepEqual(e.contacts, [{ label: "邮箱", value: "star@example.org" }], "空的联系方式去掉");
   assert.equal(e.open, true);
+  assert.equal(e.visit, false, "没有勾选，就不标“欢迎来旁听”");
   assert.equal(e.by, undefined);
   assert.ok(!JSON.stringify(e).includes("甲"));
 
@@ -112,9 +113,10 @@ test("修改：只有登记人和平台管理员；保留登记日期", async ()
   const { a, b, boss } = await setup();
   await a("/api/daoxing", STAR);
   assert.equal((await b("/api/daoxing", { ...STAR, code: "S-0001", name: "抢来的" })).status, 403);
-  let r = await a("/api/daoxing", { ...STAR, code: "S-0001", open: false });
+  let r = await a("/api/daoxing", { ...STAR, code: "S-0001", open: false, visit: true });
   assert.equal(r.data.status, "saved");
   assert.equal(entry("S-0001").open, false);
+  assert.equal(entry("S-0001").visit, true, "满员的道星也可以欢迎旁听");
   assert.equal(entry("S-0001").registered, entry("S-0001").updated);
   r = await boss("/api/daoxing", { ...STAR, code: "S-0001", name: "改名" });
   assert.equal(r.data.status, "saved");

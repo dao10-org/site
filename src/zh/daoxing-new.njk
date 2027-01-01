@@ -61,6 +61,7 @@ eleventyExcludeFromCollections: true
     <datalist id="dx-labels">{% for c in daoxingOptions.contactLabels %}<option value="{{ c }}">{% endfor %}</datalist>
 
     <label class="check"><input type="checkbox" name="open" checked> 欢迎新人加入 <small class="meta">满七人时可以取消，卡片上会显示“暂不接收新人”</small></label>
+    <label class="check"><input type="checkbox" name="visit"> 欢迎来旁听 <small class="meta">可选。满七人也可以勾选；什么时候合适，由你们和来的人商量</small></label>
     <label class="check"><input type="checkbox" name="agree" required> 我已阅读登记须知</label>
     <button class="btn" type="submit">提交登记</button>
   </form>

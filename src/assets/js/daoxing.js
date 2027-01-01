@@ -280,6 +280,7 @@
     form.querySelectorAll('input[name="languages"]').forEach((x) => (x.checked = s.languages.includes(x.value)));
     form.intro.value = s.intro;
     form.open.checked = s.open !== false;
+    form.visit.checked = s.visit === true;
     box$.textContent = "";
     (s.contacts.length ? s.contacts : [{}]).forEach((c) => addContact(c.label, c.value));
   }
@@ -321,6 +322,7 @@
         intro: form.intro.value,
         contacts,
         open: form.open.checked,
+        visit: form.visit.checked,
         agree: form.agree.checked,
       });
       if (d.status === "rejected") {

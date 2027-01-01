@@ -173,6 +173,7 @@ function check(b) {
     city: text(b.city, "城市", 0, 30),
     languages,
     open: b.open !== false, // 是否欢迎新人（满七人时可以关掉）
+    visit: b.visit === true, // 是否欢迎别人来旁听（默认不标，由道星自己勾选）
     intro: text(b.intro, "介绍", 10, 500),
     contacts,
   };
